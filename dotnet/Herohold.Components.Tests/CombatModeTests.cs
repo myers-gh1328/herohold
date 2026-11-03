@@ -29,8 +29,9 @@ public sealed class CombatModeTests
             using var ctx=new BunitContext();ctx.JSInterop.Mode=JSRuntimeMode.Loose;var cut=ctx.Render<GameplayDialogs>(p=>p.Add(x=>x.Character,session.Character!).Add(x=>x.Session,session).Add(x=>x.PreferredDiceMode,DiceMode.Digital).Add(x=>x.QuickRoll,true));
             var context=CombatRules.Context(session.Character!,"attack:longbow") with{AttackProfile=new(){Name="Longbow",Dice=new(1,8),Modifier=4,DamageType="Piercing"}};
             await cut.InvokeAsync(()=>cut.Instance.OpenRollAsync(new(){Kind=RollKind.Attack,AttackKind=AttackKind.Weapon,CombatContext=context},new(7,[]),new(1,8)));
-            Assert.IsNull(session.Character!.Play.LastRoll);Assert.AreEqual(1,cut.FindAll("[data-testid='arm-dreadful-strike']").Count);
+            Assert.IsNull(session.Character!.Play.LastRoll);Assert.AreEqual(0,cut.FindAll("[data-testid='arm-dreadful-strike']").Count);
             cut.Find("[data-testid='roll-digital']").Click();cut.WaitForAssertion(()=>Assert.IsNotNull(session.Character!.Play.LastRoll));Assert.IsNull(session.Error,session.Error);
+            Assert.IsFalse(cut.Find("#effect-dread").HasAttribute("disabled"));
             var id=session.Character!.Play.LastRoll!.Id;var remaining=session.Character.Combat.AttacksRemaining;await session.ReloadAsync();await cut.InvokeAsync(()=>cut.Instance.ResumeRollAsync());
             Assert.AreEqual(id,session.Character.Play.LastRoll!.Id);Assert.AreEqual(remaining,session.Character.Combat.AttacksRemaining);Assert.AreEqual(1,cut.FindAll("[data-testid='roll-result']").Count);
         }

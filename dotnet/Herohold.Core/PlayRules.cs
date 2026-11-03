@@ -30,7 +30,7 @@ public static partial class PlayRules
         var c = DomainCopy.Clone(w.Character);
         c = c with
         {
-            Exhaustion = r.Kind == RestKind.Long ? Math.Max(0, c.Exhaustion - 1) : c.Exhaustion,
+            Exhaustion = preview.Exhaustion,
             CurrentHp = preview.CurrentHp, TemporaryHp = r.Kind == RestKind.Long ? 0 : c.TemporaryHp,
             Resources = preview.Resources.Select(x => x with { }).ToList(),
             Effects = r.EndConcentration ? c.Effects.Where(x => !x.Concentration).ToList() : c.Effects,

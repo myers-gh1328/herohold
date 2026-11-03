@@ -164,7 +164,7 @@ public static class CombatRules
             if(profile?.Dice is null)throw new ArgumentException("This spell attack has no supported per-hit damage; resolve it at the table.");
             if(r.Hit&&(r.BaseDamage!=profile.Dice||r.DamageModifier!=profile.Modifier||!r.DamageType.Equals(profile.DamageType,StringComparison.OrdinalIgnoreCase)||r.BaseFixedDamage is not null))throw new ArgumentException("Use the per-hit damage captured from this spell's casting receipt.");
         }
-        if(r.HuntersMark&&!selection.ArmedEffects.Contains("hunters-mark")||r.DreadfulStrike&&!selection.ArmedEffects.Contains("dreadful-strike"))throw new ArgumentException("Choose this on-hit effect before the attack roll; unarmed effects cannot be added afterward.");
+        if(r.HuntersMark&&!selection.ArmedEffects.Contains("hunters-mark"))throw new ArgumentException("Choose Hunter’s Mark before the attack roll.");
         if(r.HuntersMark&&(string.IsNullOrWhiteSpace(r.Target)||!r.Target.Equals(selection.Target,StringComparison.OrdinalIgnoreCase)||!c.Play.HunterTarget.Equals(selection.Target,StringComparison.OrdinalIgnoreCase)||!c.Effects.Any(e=>e.Id==selection.MarkEffectId&&e.Concentration&&e.Source=="spell:hunters-mark")))throw new ArgumentException("This attack must hit the quarry and mark source recorded before the roll.");
     }
     public static CharacterState Transition(CharacterState character,CombatTransitionRequest request)

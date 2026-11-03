@@ -51,7 +51,7 @@ public static class RestRules
         if(r.ChangeCantrips)prepared.RemoveAll(id=>c.Play.Preparation.OwnedCantripSpellIds.Contains(id)&&!owned.Contains(id));
         return new()
         {
-            Exhaustion = r.Kind == RestKind.Long ? Math.Max(0, c.Exhaustion - 1) : c.Exhaustion,
+            Exhaustion = r.Kind == RestKind.Long || RangerRules.ClassLevel(c) >= 10 ? Math.Max(0, c.Exhaustion - 1) : c.Exhaustion,
             CurrentHp = hp, MaximumHp = c.MaximumHp, HitDiceSpent = r.HitDiceToSpend, HitDice = values, Resources = resources,
             PreparedSpellIds = prepared, KnownSpellIds=known,OwnedCantripSpellIds=owned,EndsConcentration = r.EndConcentration,
             Note = r.Kind == RestKind.Short ? "Only selected Hit Dice and short-rest pools recover; daily pools stay spent."

@@ -152,7 +152,7 @@ public partial class GameplayDialogs
     private Task RollAsync() => RunAsync(async () =>
     {
         var context=RollDraft.CombatContext;
-        if(context is not null&&(Current.Combat.Enabled&&RollDraft.Kind==RollKind.Attack||RollDraft.Kind==RollKind.SpellAttack))context=context with{TriggerConfirmed=context.ConfirmedFacts.Contains("reaction-attack")?ReactionAttackTrigger:context.TriggerConfirmed,ArmedEffects=[..(MarkDamage?new[]{"hunters-mark"}:[]),..(DreadDamage?new[]{"dreadful-strike"}:[])]};
+        if(context is not null&&(Current.Combat.Enabled&&RollDraft.Kind==RollKind.Attack||RollDraft.Kind==RollKind.SpellAttack))context=context with{TriggerConfirmed=context.ConfirmedFacts.Contains("reaction-attack")?ReactionAttackTrigger:context.TriggerConfirmed,ArmedEffects=[..(MarkDamage?new[]{"hunters-mark"}:[])]};
         await Session.RollAsync(RollDraft with { CombatContext=context,Mode = Mode, Advantage = Advantage, FlatBonus = FlatBonus,
             BonusDice = BonusCount > 0 ? new(BonusCount, BonusSides) : null,
             PhysicalD20 = Mode == DiceMode.Physical ? DiceList(PhysicalD20) : [],

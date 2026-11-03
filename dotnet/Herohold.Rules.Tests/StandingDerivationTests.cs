@@ -19,11 +19,11 @@ namespace Herohold.Rules.Tests;
         Assert.AreEqual(3,result.Saves[Ability.Constitution].Total);Assert.AreEqual(18,result.SkillProficiencies.Count);
         Assert.AreEqual(6,result.Skills["Stealth"].Total);Assert.IsTrue(result.Grants.Any(g=>g.Source=="Resilient"&&g.Target=="Constitution"));
     }
-    [TestMethod] public void AlertAndGloomUseFinalModifiersAndNegativeWisdom()
+    [TestMethod] public void AlertAndGloomDoNotApplyOptionalNegativeWisdom()
     {
         var scores=Scores();scores[Ability.Dexterity]=12;scores[Ability.Wisdom]=6;
         var result=StandingRules.Calculate(new(){ClassName="Ranger",Subclass="Gloom Stalker",Level=5,Scores=scores,OriginFeats=["Alert","Alert"]});
-        Assert.AreEqual(2,result.Initiative.Total);Assert.AreEqual(1,result.Initiative.Terms.Count(t=>t.Label.Contains("Alert")));
+        Assert.AreEqual(4,result.Initiative.Total);Assert.AreEqual(1,result.Initiative.Terms.Count(t=>t.Label.Contains("Alert")));
     }
     [TestMethod] public void JackOfAllTradesAddsHalfProficiencyOnlyToUntrainedSkills()
     {

@@ -77,7 +77,8 @@ casting has no payment and no upcast; a Wizard's book-only ritual is eligible
 without normal preparation. Setup/time passage remains table-managed.
 
 CharacterState.Exhaustion is 0–6 and is set explicitly with
-WorkspaceRules.SetExhaustion. Long rests reduce it by one; short rests retain it.
+WorkspaceRules.SetExhaustion. Long rests reduce it by one; short rests reduce it
+by one for Rangers with at least ten Ranger levels (Tireless).
 Other exhaustion penalties and death resolution are explicitly table-managed.
 Incapacitated, Paralyzed, Stunned, Petrified, and Unconscious end concentration
 and the marked target; removing/expiring a mark also clears its target.

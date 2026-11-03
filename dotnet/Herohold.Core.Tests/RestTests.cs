@@ -5,6 +5,18 @@ namespace Herohold.Core.Tests;
 [TestClass]
 public sealed class RestTests
 {
+    [TestMethod]
+    public void TirelessReducesExhaustionOnShortRestForRangerClassLevelTen()
+    {
+        var w = Workspace() with { Character = Workspace().Character with { ClassName = "Ranger", Level = 10, Exhaustion = 2 } };
+        var request = new RestRequest { OperationId = "tireless", SourceRevision = 1, Kind = RestKind.Short };
+        Assert.AreEqual(1, RestRules.Preview(w, request).Exhaustion);
+        Assert.AreEqual(1, PlayRules.Rest(w, request).Exhaustion);
+        var multiclass = w with { Character = w.Character with { Level = 12, Build = new() { ClassLevels = new() { ["Ranger"] = 9, ["Fighter"] = 3 } } } };
+        Assert.AreEqual(2, PlayRules.Rest(multiclass, request).Exhaustion);
+        var eligibleMulticlass = multiclass with { Character = multiclass.Character with { Build = new() { ClassLevels = new() { ["Ranger"] = 10, ["Fighter"] = 2 } } } };
+        Assert.AreEqual(1, PlayRules.Rest(eligibleMulticlass, request).Exhaustion);
+    }
     private static WorkspaceSnapshot Workspace() => new()
     {
         Revision = 1,

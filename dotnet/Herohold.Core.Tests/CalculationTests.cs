@@ -6,6 +6,14 @@ namespace Herohold.Core.Tests;
 public sealed class CalculationTests
 {
     [TestMethod]
+    public void GloomStalkerCanDeclineNegativeWisdomForInitiative()
+    {
+        var ranger = Fixtures.Ranger();
+        var scores = new Dictionary<Ability, int>(ranger.AbilityScores) { [Ability.Wisdom] = 8 };
+        ranger = ranger with { AbilityScores = scores, Equipment = [] };
+        Assert.AreEqual(CharacterCalculations.Ability(ranger, Ability.Dexterity).Total, CharacterCalculations.Initiative(ranger).Total);
+    }
+    [TestMethod]
     public void AbilityModifierFloorsNegativeOddScores()
     {
         Assert.AreEqual(-1, CharacterCalculations.AbilityModifier(9));

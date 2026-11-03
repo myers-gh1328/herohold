@@ -181,6 +181,17 @@ public sealed class CombatModeTests
         var after=CombatRules.Transition(c,new(){Kind=CombatTransitionKind.EndTurn});Assert.AreEqual(CombatPhase.BetweenTurns,after.Combat.Phase);
     }
     [TestMethod]
+    public void DreadfulStrikeCanBeChosenAfterAWeaponAttackHits()
+    {
+        var c = Started();
+        var request = new RollRequest { Kind = RollKind.Attack, AttackKind = AttackKind.Weapon, CombatContext = CombatRules.Context(c, "attack:longbow") };
+        var after = CombatRules.PrepareRoll(c, request);
+        var receipt = CombatRules.FinalizeRoll(after with { Play = after.Play with { LastRoll = new() { Id = "rolled", Kind = RollKind.Attack, AttackKind = AttackKind.Weapon } } }, request);
+        var resolved = PlayRules.ResolveAttack(new() { Character = receipt, Revision = 1 }, new() { OperationId = "hit", SourceRevision = 1, RollId = "rolled", Hit = true, DreadfulStrike = true, BaseDamage = new(1, 8), DamageType = "Piercing" }, _ => 4);
+        Assert.AreEqual(2, resolved.Resources.Single(x => x.Id == "dread").Remaining);
+        Assert.IsTrue(resolved.Play.LastRoll!.Damage.Any(x => x.Name == "Dreadful Strike"));
+    }
+    [TestMethod]
     public void AttackCostsOneOpportunityAndRejectsStaleOrUnarmedOnHitEffects()
     {
         var c=Started();

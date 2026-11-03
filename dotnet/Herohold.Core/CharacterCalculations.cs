@@ -72,7 +72,7 @@ public static class CharacterCalculations
     public static Calculation Initiative(CharacterState c)
     {
         var terms = Ability(c, Herohold.Core.Ability.Dexterity).Terms.ToList();
-        if (RangerRules.IsGloomStalker(c))
+        if (RangerRules.IsGloomStalker(c) && Ability(c, Herohold.Core.Ability.Wisdom).Total > 0)
             terms.AddRange(Ability(c, Herohold.Core.Ability.Wisdom).Terms.Select(x => x with { Label = "Dread Ambusher · " + x.Label }));
         AppendAdjustment(c, "initiative", terms);
         AppendExhaustion(c,terms);
