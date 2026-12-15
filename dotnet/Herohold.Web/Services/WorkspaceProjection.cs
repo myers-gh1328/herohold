@@ -97,7 +97,7 @@ public static partial class WorkspaceProjection
         var hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value)))[..10].ToLowerInvariant();
         return (slug.Length==0?"spell":slug[..Math.Min(45,slug.Length)])+"-"+hash;
     }
-    private static string NormalizeName(string name)=>Regex.Replace(name.ToLowerInvariant(),"[^a-z0-9]","");
+    internal static string NormalizeName(string name)=>Regex.Replace(name.ToLowerInvariant(),"[^a-z0-9]","");
     /// <summary>A catalog spell as the sheet uses it; a 2024 spell takes Herohold's modeled numbers for the same name.</summary>
     internal static SpellDefinition MapSpell(CatalogSpell spell,string castingSource)
     {

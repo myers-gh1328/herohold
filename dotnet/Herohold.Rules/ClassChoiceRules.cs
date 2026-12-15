@@ -5,7 +5,7 @@ namespace Herohold.Rules;
 /// <summary>Finite source-schema interpreter for builder class choices. Never executes descriptions or mutates selections.</summary>
 public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalogSnapshot catalog,BeastChoiceCatalog beasts,SpellCapabilityCatalog spells)
 {
-    private readonly IReadOnlyList<CatalogSpell> spellRecords=catalog.SpellRecords;
+    private IReadOnlyList<CatalogSpell> SpellRecords => catalog.SpellRecords;
     private static readonly string[] Languages=["Common","Common Sign Language","Draconic","Dwarvish","Elvish","Giant","Gnomish","Goblin","Halfling","Orc","Abyssal","Celestial","Deep Speech","Infernal","Primordial","Sylvan","Undercommon","Druidic","Thieves' Cant"];
     private static readonly string[] Scholar=["Arcana","History","Investigation","Medicine","Nature","Religion"];
     private static readonly string[] Metamagic=["Careful Spell","Distant Spell","Empowered Spell","Extended Spell","Heightened Spell","Quickened Spell","Seeking Spell","Subtle Spell","Transmuted Spell","Twinned Spell"];
@@ -81,7 +81,7 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
         }
         void Multi(int level,string key,string label,int count,IEnumerable<string> universe,ClassChoiceApplyTarget apply=ClassChoiceApplyTarget.None,IEnumerable<string>? fresh=null,ClassChoiceDependency? dependency=null)=>Add(level,key,label,BuildChoiceMode.Multi,count,universe,apply,fresh,dependency);
         void Single(int level,string key,string label,IEnumerable<string> universe,ClassChoiceApplyTarget apply=ClassChoiceApplyTarget.None,IEnumerable<string>? fresh=null,ClassChoiceDependency? dependency=null)=>Add(level,key,label,BuildChoiceMode.Single,1,universe,apply,fresh,dependency);
-        IReadOnlyList<string> Spells(IEnumerable<string> lists,IEnumerable<int> levels,bool sorted=true,string school="",IEnumerable<string>? excluded=null)=>SpellChoiceRules.Filter(spellRecords,new(){Classes=lists.ToList(),Levels=levels.ToList(),SchoolCode=school,SortByName=sorted,ExcludedNames=(excluded??[]).ToList()});
+        IReadOnlyList<string> Spells(IEnumerable<string> lists,IEnumerable<int> levels,bool sorted=true,string school="",IEnumerable<string>? excluded=null)=>SpellChoiceRules.Filter(SpellRecords,new(){Classes=lists.ToList(),Levels=levels.ToList(),SchoolCode=school,SortByName=sorted,ExcludedNames=(excluded??[]).ToList()});
         IReadOnlyList<string> Styles()
         {
             string[] fallback=name=="Fighter"?FighterStyles:name=="Paladin"?["Blessed Warrior",..FighterStyles]:["Druidic Warrior",..FighterStyles];
@@ -130,7 +130,7 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
             var book=context.Spellbook.Concat(context.SavantSpells.Select(source=>source.SpellName)).ToHashSet(StringComparer.Ordinal);
             foreach(var spellLevel in new[]{1,2})
             {
-                var eligible=SpellChoiceRules.Filter(spellRecords,new(){Classes=["Wizard"],Levels=[spellLevel],CastingTime="1 action"}).Where(book.Contains);
+                var eligible=SpellChoiceRules.Filter(SpellRecords,new(){Classes=["Wizard"],Levels=[spellLevel],CastingTime="1 action"}).Where(book.Contains);
                 Single(18,"spell_mastery_level_"+spellLevel,$"Choose Spell Mastery level {spellLevel} spell",eligible,ClassChoiceApplyTarget.SpellGrant);
             }
             Multi(20,"signature_spells","Choose 2 Signature Spells",2,Spells(["Wizard"],[3],false).Where(book.Contains),ClassChoiceApplyTarget.SpellGrant);
@@ -145,8 +145,8 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
                 var cantrips=context.CantripSources.Where(source=>source.SourceId!="class_options:pact_tome_cantrips").Select(source=>source.SpellName).ToHashSet(StringComparer.Ordinal);
                 var prepared=context.PreparedSpellSources.Where(source=>source.SourceId!="class_options:pact_tome_rituals").Select(source=>source.SpellName).ToHashSet(StringComparer.Ordinal);
                 var dependency=new ClassChoiceDependency("eldritch_invocations","Pact of the Tome");
-                Multi(1,"pact_tome_cantrips","Choose 3 Book of Shadows cantrips",3,spellRecords.Where(spell=>spell.Level==0&&!cantrips.Contains(spell.Name)).Select(spell=>spell.Name).Order(StringComparer.Ordinal),ClassChoiceApplyTarget.SpellGrant,dependency:dependency);
-                Multi(1,"pact_tome_rituals","Choose 2 Book of Shadows level 1 rituals",2,spellRecords.Where(spell=>spell.Level==1&&spell.Ritual&&!prepared.Contains(spell.Name)).Select(spell=>spell.Name).Order(StringComparer.Ordinal),ClassChoiceApplyTarget.SpellGrant,dependency:dependency);
+                Multi(1,"pact_tome_cantrips","Choose 3 Book of Shadows cantrips",3,SpellRecords.Where(spell=>spell.Level==0&&!cantrips.Contains(spell.Name)).Select(spell=>spell.Name).Order(StringComparer.Ordinal),ClassChoiceApplyTarget.SpellGrant,dependency:dependency);
+                Multi(1,"pact_tome_rituals","Choose 2 Book of Shadows level 1 rituals",2,SpellRecords.Where(spell=>spell.Level==1&&spell.Ritual&&!prepared.Contains(spell.Name)).Select(spell=>spell.Name).Order(StringComparer.Ordinal),ClassChoiceApplyTarget.SpellGrant,dependency:dependency);
             }
             foreach(var pair in new[]{(11,6),(13,7),(15,8),(17,9)})Multi(pair.Item1,"mystic_arcanum_"+pair.Item2,$"Choose Mystic Arcanum level {pair.Item2} spell",1,Spells(["Warlock"],[pair.Item2]),ClassChoiceApplyTarget.SpellGrant);
         }

@@ -10,7 +10,7 @@ namespace Herohold.Web.Services;
 /// <summary>The rules, catalogs and character workflow, built from the local rules data. Shared by the host and tests.</summary>
 public static class HeroholdServiceRegistration
 {
-    public static IServiceCollection AddHeroholdRules(this IServiceCollection services, string repositoryRoot, string pdfWorkerAssembly)
+    public static IServiceCollection AddHeroholdRules(this IServiceCollection services, string repositoryRoot, string pdfWorkerAssembly, string? customOptionPath = null)
     {
         var catalogDirectory = Path.Combine(repositoryRoot, "data", "imported", "5etools");
         var rawDirectory = Path.Combine(repositoryRoot, "data", "raw", "5etools");
@@ -28,8 +28,12 @@ public static class HeroholdServiceRegistration
         var speciesSources = SpeciesSourceCatalog.Parse(ReadRaw("races.json"));
         var tools = ToolCatalog.Parse(ReadRaw("items-base.json"), ReadRaw("items.json"));
 
+        var extraFeats = NativeSelectableFeatCatalog.Parse(ReadRaw("feats.json")).AdditionalDefinitions;
+        if (customOptionPath is not null)
+            services.AddSingleton(new CustomOptionPacks(snapshot, extraFeats, Path.GetFullPath(customOptionPath)));
+
         services.AddSingleton(classes);
-        services.AddSingleton(CharacterBuildCatalog.Parse(classes, backgroundsJson, speciesJson));
+        services.AddSingleton(CharacterBuildCatalog.Parse(classes, backgroundsJson, speciesJson, snapshot));
         services.AddSingleton(snapshot);
         services.AddSingleton<IScrollSpells>(new CatalogScrollSpells(snapshot));
         services.AddSingleton(choices);
@@ -41,7 +45,7 @@ public static class HeroholdServiceRegistration
         services.AddSingleton(new SpellGrantRules(classes, snapshot, RawSpeciesSpellCatalog.From(speciesSources, snapshot)));
         services.AddSingleton(new ClassResourceRules(classes));
         services.AddSingleton(WeaponCapabilityCatalog.Parse(ReadRaw("items-base.json"), snapshot));
-        services.AddSingleton(new FeatSelectionRules(snapshot, NativeSelectableFeatCatalog.Parse(ReadRaw("feats.json")).AdditionalDefinitions, tools));
+        services.AddSingleton(new FeatSelectionRules(snapshot, extraFeats, tools));
         services.AddSingleton<ExistingFeatValidationRules>();
         services.AddSingleton(new CharacterEditRules(snapshot));
         services.AddSingleton<NativeCharacterBuilder>();

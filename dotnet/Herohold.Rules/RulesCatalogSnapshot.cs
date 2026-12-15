@@ -20,28 +20,41 @@ public sealed class RulesCatalogSnapshot
     private RulesCatalogSnapshot(JsonObject catalogs)
     {
         this.catalogs=catalogs;
-        SpellRecords=catalogs["spells"]!.AsArray().OfType<JsonObject>().Select(Spell).ToList().AsReadOnly();
+        builtInSpells=catalogs["spells"]!.AsArray().OfType<JsonObject>().Select(Spell).ToList().AsReadOnly();
         WeaponRecords=catalogs["weapons"]!.AsArray().OfType<JsonObject>().Select(w=>new CatalogWeapon(Field(w["name"]),Field(w["category"]),Field(w["damage"]),Field(w["damage_type"]),Field(w["mastery"]))).ToList().AsReadOnly();
-        FeatRecords=catalogs["feats"]!.AsArray().OfType<JsonObject>().Select(CatalogFeat.From).ToList().AsReadOnly();
+        builtInFeats=catalogs["feats"]!.AsArray().OfType<JsonObject>().Select(CatalogFeat.From).ToList().AsReadOnly();
         BackgroundRecords=catalogs["backgrounds"]!.AsArray().OfType<JsonObject>().Select(CatalogBackground.From).ToList().AsReadOnly();
         SpeciesRecords=catalogs["species"]!.AsArray().OfType<JsonObject>().Select(CatalogSpecies.From).ToList().AsReadOnly();
         ClassRecords=catalogs["classes"]!.AsArray().OfType<JsonObject>().Select(CatalogClass.From).ToList().AsReadOnly();
-        spellsByName=SpellRecords.GroupBy(s=>s.Name,StringComparer.OrdinalIgnoreCase).ToDictionary(g=>g.Key,g=>g.First(),StringComparer.OrdinalIgnoreCase);
+        customOptions=new(builtInSpells,builtInFeats);
+        spellsByName=builtInSpells.GroupBy(s=>s.Name,StringComparer.OrdinalIgnoreCase).ToDictionary(g=>g.Key,g=>g.First(),StringComparer.OrdinalIgnoreCase);
     }
     private readonly Dictionary<string,CatalogSpell> spellsByName;
+    private readonly IReadOnlyList<CatalogSpell> builtInSpells;
+    private readonly IReadOnlyList<CatalogFeat> builtInFeats;
+    private CustomOptions customOptions;
+
+    public void SetCustomOptions(IReadOnlyList<CatalogSpell> spells, IReadOnlyList<CatalogFeat> feats)
+    {
+        Volatile.Write(ref customOptions, new(
+            Array.AsReadOnly(builtInSpells.Concat(spells).ToArray()),
+            Array.AsReadOnly(builtInFeats.Concat(feats).ToArray())));
+    }
+
+    private sealed record CustomOptions(IReadOnlyList<CatalogSpell> Spells, IReadOnlyList<CatalogFeat> Feats);
     /// <summary>The catalog's classes, in catalog order.</summary>
     public IReadOnlyList<CatalogClass> ClassRecords { get; }
     /// <summary>The catalog's backgrounds and species, in catalog order.</summary>
     public IReadOnlyList<CatalogBackground> BackgroundRecords { get; }
     public IReadOnlyList<CatalogSpecies> SpeciesRecords { get; }
     /// <summary>The catalog's feats, in catalog order.</summary>
-    public IReadOnlyList<CatalogFeat> FeatRecords { get; }
+    public IReadOnlyList<CatalogFeat> FeatRecords => Volatile.Read(ref customOptions).Feats;
     /// <summary>The catalog's weapons, in catalog order.</summary>
     public IReadOnlyList<CatalogWeapon> WeaponRecords { get; }
     /// <summary>The catalog's spells, in catalog order.</summary>
-    public IReadOnlyList<CatalogSpell> SpellRecords { get; }
+    public IReadOnlyList<CatalogSpell> SpellRecords => Volatile.Read(ref customOptions).Spells;
     /// <summary>A spell by its name, ignoring case.</summary>
-    public CatalogSpell? Spell(string name)=>spellsByName.GetValueOrDefault(name);
+    public CatalogSpell? Spell(string name)=>spellsByName.GetValueOrDefault(name) ?? SpellRecords.FirstOrDefault(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
     private static CatalogSpell Spell(JsonObject s)=>new()
     {
         Name=Field(s["name"]),Source=s["source"] is JsonValue source&&source.TryGetValue<string>(out var text)?text:"XPHB",Level=s["level"] is JsonValue level&&level.TryGetValue<int>(out var number)?number:0,

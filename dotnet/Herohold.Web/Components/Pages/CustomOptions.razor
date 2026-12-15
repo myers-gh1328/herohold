@@ -1,0 +1,98 @@
+@page "/custom-options"
+@inject CustomOptionPacks Packs
+
+<PageTitle>Custom options — Herohold</PageTitle>
+<main class="main-wrap">
+    <div class="panel">
+        <a href="/">← Back to Herohold</a>
+        <h1>Custom options</h1>
+        <label class="upload-control">
+            <span class="button">Choose a JSON pack</span>
+            <InputFile OnChange="ReadPack" accept=".json,application/json" disabled="@busy" />
+        </label>
+        <p>A pack can contain spells and general feats. Maximum file size is 256 KB.</p>
+        @if (error is not null)
+        {
+            <p role="alert">@error</p>
+        }
+        @if (notice is not null)
+        {
+            <p role="status">@notice</p>
+        }
+        @if (preview is not null)
+        {
+            <h2>@preview.Id · Revision @preview.Revision</h2>
+            @if (preview.Spells.Length > 0)
+            {
+                <h3>Spells</h3>
+                <ul>@foreach (var spell in preview.Spells) { <li>@spell</li> }</ul>
+            }
+            @if (preview.Feats.Length > 0)
+            {
+                <h3>Feats</h3>
+                <ul>@foreach (var feat in preview.Feats) { <li>@feat</li> }</ul>
+            }
+            @if (preview.AlreadyInstalled)
+            {
+                <p role="status">This revision is already installed.</p>
+            }
+            else
+            {
+                <button type="button" class="button primary" @onclick="Import" disabled="@busy">Import pack</button>
+            }
+            <button type="button" class="button" @onclick="Clear" disabled="@busy">Cancel</button>
+        }
+    </div>
+</main>
+
+@code {
+    private CustomOptionPacks.Preview? preview;
+    private string? pending;
+    private string? error;
+    private string? notice;
+    private bool busy;
+
+    private async Task ReadPack(InputFileChangeEventArgs args)
+    {
+        if (busy) return;
+        Clear();
+        busy = true;
+        try
+        {
+            if (args.File.Size > CustomOptionPacks.MaximumUploadBytes)
+                throw new InvalidDataException("Choose a JSON pack of 256 KB or less.");
+            await using var stream = args.File.OpenReadStream(CustomOptionPacks.MaximumUploadBytes);
+            using var reader = new StreamReader(stream);
+            var json = await reader.ReadToEndAsync();
+            preview = Packs.Inspect(json);
+            pending = json;
+        }
+        catch (System.Text.Json.JsonException e) { error = $"Check the JSON pack format. {e.Message}"; }
+        catch (Exception e) when (e is IOException or InvalidDataException) { error = e.Message; }
+        finally { busy = false; }
+    }
+
+    private void Import()
+    {
+        if (busy || pending is null) return;
+        try
+        {
+            var added = Packs.Import(pending);
+            Clear();
+            notice = added ? "Pack imported. Its options are available in the character builder." : "This revision is already installed.";
+        }
+        catch (InvalidDataException e) { error = e.Message; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            error = "The pack could not be saved. Check the data directory and try again.";
+        }
+    }
+
+    private void Clear()
+    {
+        preview = null;
+        pending = null;
+        error = null;
+        notice = null;
+    }
+}

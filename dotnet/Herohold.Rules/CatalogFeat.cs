@@ -13,6 +13,7 @@ public sealed record CatalogFeat
     public bool Repeatable { get; init; }
     public FeatPrerequisites Prerequisites { get; init; } = new();
     public FeatAbilityIncrease? AbilityIncrease { get; init; }
+    public IReadOnlyList<string> GrantedSkills { get; init; } = [];
     public IReadOnlyList<string> AutomaticFeatures { get; init; } = [];
     public IReadOnlyList<string> RequiredChoices { get; init; } = [];
     /// <summary>The spell list a Magic Initiate variant draws from.</summary>

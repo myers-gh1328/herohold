@@ -35,6 +35,12 @@ public sealed class ActiveFeatureRules(RulesCatalogSnapshot catalog,ClassProgres
         Feature(background?.Feature??"","background:"+(background?.Name??""));
         var originInstances=NativeOriginFeatInstances.Derive(facts,background,species);var origins=originInstances.Select(instance=>instance.Name).ToList();foreach(var origin in originInstances)Feature(origin.Name,origin.SourceId);
         if(progression is not null){foreach(var feature in progression.FeaturesUpToLevel)Feature(feature,"class:"+className);foreach(var feature in progression.SubclassFeaturesUpToLevel)Feature(feature,"subclass:"+subclassName);}
+        foreach (var feat in facts.Feats ?? [])
+        {
+            if (feat.FeatId.StartsWith("custom:", StringComparison.Ordinal) &&
+                catalog.FeatRecords.Any(definition => definition.Id == feat.FeatId && definition.Name == feat.Name))
+                Feature(feat.Name, "feat:" + (feat.InstanceId.Length > 0 ? feat.InstanceId : feat.FeatId));
+        }
         var configured=new List<FeatureConfiguration>();
         var report=cls is null?new ClassChoiceReport():choices.Describe(choiceContext with{ClassName=className,SubclassName=subclassName},level);
         var selectedDefinitions=report.Definitions.Where(d=>d.Status==BuildChoiceStatus.Resolved).ToArray();

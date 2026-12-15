@@ -8,21 +8,22 @@ namespace Herohold.Rules;
 public sealed class CharacterBuildCatalog
 {
     private readonly ClassProgressionCatalog classes;
+    private readonly RulesCatalogSnapshot? catalog;
     private readonly Dictionary<string,CatalogBackground> backgrounds;
     private readonly Dictionary<string,CatalogSpecies> species;
-    private CharacterBuildCatalog(ClassProgressionCatalog classes,Dictionary<string,CatalogBackground> backgrounds,Dictionary<string,CatalogSpecies> species)
-    {this.classes=classes;this.backgrounds=backgrounds;this.species=species;}
-    public static CharacterBuildCatalog Parse(ClassProgressionCatalog classes,string backgroundsJson,string speciesJson)
+    private CharacterBuildCatalog(ClassProgressionCatalog classes,Dictionary<string,CatalogBackground> backgrounds,Dictionary<string,CatalogSpecies> species, RulesCatalogSnapshot? catalog)
+    {this.classes=classes;this.backgrounds=backgrounds;this.species=species;this.catalog=catalog;}
+    public static CharacterBuildCatalog Parse(ClassProgressionCatalog classes,string backgroundsJson,string speciesJson, RulesCatalogSnapshot? catalog=null)
     {
         ArgumentNullException.ThrowIfNull(classes);
-        return new(classes,Records(backgroundsJson).ToDictionary(p=>p.Key,p=>CatalogBackground.From(p.Value),StringComparer.OrdinalIgnoreCase),Records(speciesJson).ToDictionary(p=>p.Key,p=>CatalogSpecies.From(p.Value),StringComparer.OrdinalIgnoreCase));
+        return new(classes,Records(backgroundsJson).ToDictionary(p=>p.Key,p=>CatalogBackground.From(p.Value),StringComparer.OrdinalIgnoreCase),Records(speciesJson).ToDictionary(p=>p.Key,p=>CatalogSpecies.From(p.Value),StringComparer.OrdinalIgnoreCase),catalog);
     }
     /// <summary>The build catalog over a parsed rules catalog's backgrounds and species.</summary>
     public static CharacterBuildCatalog From(ClassProgressionCatalog classes,RulesCatalogSnapshot catalog)
     {
         ArgumentNullException.ThrowIfNull(classes);ArgumentNullException.ThrowIfNull(catalog);
         Dictionary<string,T> Unique<T>(IEnumerable<T> records,Func<T,string> name){var result=new Dictionary<string,T>(StringComparer.OrdinalIgnoreCase);foreach(var r in records)if(name(r).Length==0||!result.TryAdd(name(r),r))throw new ArgumentException("Build catalog identities must be unique nonempty names.");return result;}
-        return new(classes,Unique(catalog.BackgroundRecords,b=>b.Name),Unique(catalog.SpeciesRecords,s=>s.Name));
+        return new(classes,Unique(catalog.BackgroundRecords,b=>b.Name),Unique(catalog.SpeciesRecords,s=>s.Name),catalog);
     }
     public DependentResourceSummary DependentResources(BuildFacts build,StandingSummary standing)
     {
@@ -109,6 +110,11 @@ public sealed class CharacterBuildCatalog
         var originSkills=originInstances.Where(instance=>instance.Name=="Skilled").SelectMany(instance=>ChoiceReading.Names(instance.Choices.Get("skills")));
         var skills=new HashSet<string>(background.SkillProficiencies.Concat(ChoiceReading.Names(spOptions.Get("skill_proficiencies"),true))
             .Concat(ChoiceReading.Names(options.Get("class_skills"),true)).Concat(originSkills).Concat(manualSkills));
+        var skillGrants = (build.Feats ?? []).SelectMany(feat =>
+            (catalog?.FeatRecords.FirstOrDefault(definition => definition.Id == feat.FeatId && definition.Name == feat.Name)?.GrantedSkills ?? [])
+            .Select(skill => new ChoiceProficiencySource(
+                "feat:" + (feat.InstanceId.Length > 0 ? feat.InstanceId : feat.FeatId), ProficiencySourceKind.Skill, skill))).ToArray();
+        skills.UnionWith(skillGrants.Select(grant => grant.Target));
         var expertise=new HashSet<string>(manualExpertise);skills.UnionWith(manualExpertise);
         var saves=new HashSet<Ability>(cls.SavingThrowProficiencies.Select(RequiredAbility).Concat(manualSaves));
         var shortName=level>=3?cls.SubclassNamed(progression.SubclassName)?.ShortName??"":"";
@@ -182,7 +188,7 @@ public sealed class CharacterBuildCatalog
         foreach(var skill in manualExpertise)skills.Add(skill);
         var final=StandingRules.Calculate(input with{SkillProficiencies=skills.ToList(),Expertise=expertise.ToList(),SaveProficiencies=saves.ToList()});
         var summary=new NativeBuildSummary{ClassName=progression.ClassName,SubclassName=progression.SubclassName,Scores=scores,Standing=final,ManualSources=new(){Skills=manualSkills.ToList().AsReadOnly(),Expertise=manualExpertise.ToList().AsReadOnly(),Saves=manualSaves.ToList().AsReadOnly()},Issues=issues.Distinct().ToList().AsReadOnly()};
-        var proficiencySources=ClassChoiceProficiencySources.Build(build,cls,background,kind,summary);
+        var proficiencySources=ClassChoiceProficiencySources.Build(build,cls,background,kind,summary).Concat(skillGrants).Distinct();
         var languages=LanguageRules.Derive(build,proficiencySources.Where(source=>source.Kind==ProficiencySourceKind.Language).ToArray(),allowUnresolved,observed.Languages,observed.PreviousLanguages);
         return summary with{Languages=languages,ProficiencySources=proficiencySources.Where(source=>source.Kind!=ProficiencySourceKind.Language).Concat(languages.Sources).ToList().AsReadOnly(),Issues=summary.Issues.Concat(languages.Issues).Distinct().ToList().AsReadOnly()};
     }

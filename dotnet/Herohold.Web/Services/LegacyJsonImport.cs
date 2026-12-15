@@ -93,7 +93,7 @@ public static class LegacyImportCommand
             return 2;
         }
         using var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
-            .AddHeroholdRules(repositoryRoot, pdfWorkerAssembly).AddHeroholdStorage(paths[1]).AddSingleton<LegacyJsonImport>().BuildServiceProvider();
+            .AddHeroholdRules(repositoryRoot, pdfWorkerAssembly, paths[1] + ".custom-options.json").AddHeroholdStorage(paths[1]).AddSingleton<LegacyJsonImport>().BuildServiceProvider();
         var results = await services.GetRequiredService<LegacyJsonImport>().ImportAsync(paths[0], options.Contains("--accept-recalculated"));
         foreach (var result in results)
         {

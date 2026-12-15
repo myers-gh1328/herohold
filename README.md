@@ -102,3 +102,52 @@ Run the full suite locally before merging. A new test that reads the rules data 
 | `*.Tests` | MSTest suites (unit, rules, component, HTTP, documents, integration, parity, browser) |
 
 Rules contracts live beside the code (`dotnet/Herohold.Rules/*CONTRACT.md`, `dotnet/Herohold.Core/*.md`).
+
+## Custom option packs
+
+Open **Character library → Custom options**, choose a JSON file, review its contents, and select
+**Import pack**. The pack adds spells to the listed class spell lists and general feats to the
+level-up picker. Spell descriptions and feat text are references for the table. Herohold
+handles spell preparation and casting resources, plus the optional feat skill proficiencies and
++1 ability increase shown below.
+
+```json
+{
+  "formatVersion": 1,
+  "id": "table-extras",
+  "revision": 1,
+  "spells": [
+    {
+      "id": "lantern-spark",
+      "name": "Lantern Spark",
+      "description": "Light a nearby unattended candle.",
+      "level": 0,
+      "classes": ["Wizard"],
+      "school": "Evocation",
+      "castingTime": "1 action",
+      "range": "30 feet",
+      "duration": "Instantaneous",
+      "components": ["V", "S"]
+    }
+  ],
+  "feats": [
+    {
+      "id": "trail-reader",
+      "name": "Trail Reader",
+      "description": "Increase Wisdom by 1 and gain proficiency in Survival.",
+      "abilityIncrease": "Wisdom",
+      "skillProficiencies": ["Survival"]
+    }
+  ]
+}
+```
+
+Use distinct lowercase IDs with letters, digits, and hyphens. Both lists are optional if the pack
+contains at least one option. Spell packs can also include `ritual`, `material`, `materialCostCp`
+(cost in copper pieces), and `materialConsumed`. Use the exact class, school, skill, and ability
+names shown in Herohold.
+
+Increase `revision` when changing a pack. Herohold retains installed revisions so existing
+characters continue to use the options they selected. Back up the `.custom-options.json` file next
+to the character database along with the database. When sharing a character with custom options,
+share the original pack and have the recipient import the same revision before importing the character.

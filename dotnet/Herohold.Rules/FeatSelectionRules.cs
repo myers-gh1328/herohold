@@ -3,20 +3,22 @@ namespace Herohold.Rules;
 
 public sealed class FeatSelectionRules
 {
-    private readonly IReadOnlyList<CatalogFeat> feats;
-    public IReadOnlyList<CatalogFeat> AvailableDefinitions=>feats;
-    private readonly IReadOnlyList<CatalogSpell> spells;
+    private readonly RulesCatalogSnapshot catalog;
+    private readonly IReadOnlyList<CatalogFeat> extraDefinitions;
+    public IReadOnlyList<CatalogFeat> AvailableDefinitions=>[..catalog.FeatRecords.Concat(extraDefinitions)];
     private readonly ToolCatalog? tools;
     private static readonly string[] Skills=["Acrobatics","Animal Handling","Arcana","Athletics","Deception","History","Insight","Intimidation","Investigation","Medicine","Nature","Perception","Performance","Persuasion","Religion","Sleight of Hand","Stealth","Survival"];
     private static readonly string[] Rituals=["Alarm","Comprehend Languages","Detect Magic","Detect Poison and Disease","Find Familiar","Identify","Illusory Script","Purify Food and Drink","Speak with Animals","Tenser's Floating Disk","Unseen Servant"];
     public FeatSelectionRules(RulesCatalogSnapshot catalog, IReadOnlyList<CatalogFeat>? extraDefinitions=null, ToolCatalog? tools=null)
     {
         if(extraDefinitions is not null&&(extraDefinitions.Count>100||extraDefinitions.Any(d=>d.Description.Length>65536)))throw new ArgumentException("Additional feat definitions exceed their supported bounds.");
-        feats=[..catalog.FeatRecords.Concat(extraDefinitions??[])];
+        this.catalog=catalog;
+        this.extraDefinitions=extraDefinitions?.ToArray()??[];
+        var feats=AvailableDefinitions;
         if(feats.Select(d=>d.Id).Distinct(StringComparer.Ordinal).Count()!=feats.Count)throw new ArgumentException("Feat identities must be unique.");
-        spells=catalog.SpellRecords;this.tools=tools;
+        this.tools=tools;
     }
-    private CatalogFeat? Find(string id)=>feats.FirstOrDefault(f=>f.Id==id);
+    private CatalogFeat? Find(string id)=>AvailableDefinitions.FirstOrDefault(f=>f.Id==id);
     private static BuildIssue Issue(string id,string code,string message,string? field=null)=>new(code,field is null?["general_feats",id]:["general_feats",id,field],message);
     private static IEnumerable<OwnedFeatSelection> Others(FeatRuleContext c)=>c.OwnedFeats.Where(f=>c.EditingSourceId.Length==0||f.SourceId!=c.EditingSourceId);
     private static HashSet<string> Proficiencies(FeatRuleContext c,ProficiencySourceKind kind)=>c.ProficiencySources.Where(p=>p.Kind==kind&&(c.EditingSourceId.Length==0||p.SourceId!=c.EditingSourceId)).Select(p=>p.Target).ToHashSet(StringComparer.Ordinal);
@@ -49,6 +51,7 @@ public sealed class FeatSelectionRules
     }
     public IReadOnlyList<FeatChoiceField> DescribeChoices(string featId,FeatRuleContext context)
     {
+        var spells=catalog.SpellRecords;
         var definition=Find(featId);var name=definition?.Name??"";var fields=new List<FeatChoiceField>();
         void Field(string key,string label,IEnumerable<string> options,int choose=1)=>fields.Add(new(key,label,choose==1?BuildChoiceMode.Single:BuildChoiceMode.Multi,choose,options.Distinct(StringComparer.Ordinal).ToArray()));
         if(definition?.MagicInitiateClass is {Length:>0} spellClass)

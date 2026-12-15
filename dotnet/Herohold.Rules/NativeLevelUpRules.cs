@@ -8,7 +8,7 @@ namespace Herohold.Rules;
 public sealed partial class NativeLevelUpRules(RulesCatalogSnapshot catalog, ClassProgressionCatalog classes,
     FeatSelectionRules feats, CharacterEditRules edits, ICharacterDraftRules characters)
 {
-    private readonly IReadOnlyList<CatalogFeat> featRecords = ReadFeatDefinitions(catalog, feats);
+    private IReadOnlyList<CatalogFeat> FeatRecords => ReadFeatDefinitions(catalog, feats);
     private static IReadOnlyList<CatalogFeat> ReadFeatDefinitions(RulesCatalogSnapshot catalog, FeatSelectionRules feats)
     { ArgumentNullException.ThrowIfNull(catalog); return feats.AvailableDefinitions; }
     private static readonly string[] Abilities = ["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"];
@@ -258,7 +258,7 @@ public sealed partial class NativeLevelUpRules(RulesCatalogSnapshot catalog, Cla
             var existing = ChoiceReading.Names(feat.Choices.Get("spells")).Distinct(StringComparer.Ordinal).ToArray(); var needed = targetCount - existing.Length;
             if (needed <= 0) continue;
             var instance = feat.InstanceId; var featId = feat.FeatId;
-            if (featId.Length == 0) featId = featRecords.SingleOrDefault(f => f.Name == "Ritual Caster")?.Id ?? "";
+            if (featId.Length == 0) featId = FeatRecords.SingleOrDefault(f => f.Name == "Ritual Caster")?.Id ?? "";
             var id = "ritual_caster_" + draft.TargetLevel + "_ritual_spells" + (owned.Length > 1 ? "_" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(instance)))[..8].ToLowerInvariant() : "");
             var context = characters.FeatContext(candidate) with { EditingSourceId = "feat:" + instance };
             var field = feats.DescribeChoices(featId, context).SingleOrDefault(f => f.Key == "spells");
@@ -329,7 +329,7 @@ public sealed partial class NativeLevelUpRules(RulesCatalogSnapshot catalog, Cla
         if (selected is null) issues.Add(Issue(id, "missing_selection", "Choose an ability score improvement or an eligible feat."));
         else ApplyImprovement(probe, draft, id, selected, issues);
         var candidates = new List<BuildChoiceOption>();
-        foreach (var feat in featRecords.Where(f => f.Name != "Ability Score Improvement"))
+        foreach (var feat in FeatRecords.Where(f => f.Name != "Ability Score Improvement"))
         {
             var featId = feat.Id; var eligibility = feats.Evaluate(featId, context);
             candidates.Add(new()
@@ -398,7 +398,7 @@ public sealed partial class NativeLevelUpRules(RulesCatalogSnapshot catalog, Cla
         }
         else if (mode == "feat")
         {
-            var featId = Text(value.At(["feat_id"])); chosenFeat = featRecords.FirstOrDefault(f => f.Id == featId);
+            var featId = Text(value.At(["feat_id"])); chosenFeat = FeatRecords.FirstOrDefault(f => f.Id == featId);
             if (chosenFeat is null) { issues.Add(Issue(id, "unknown_feat", "Choose a known eligible feat.")); return character; }
             var ability = Text(value.At(["feat_ability_choice"])); var increase = chosenFeat.AbilityIncrease;
             if (increase?.Mode == "fixed") ability = increase.From.FirstOrDefault() ?? "";

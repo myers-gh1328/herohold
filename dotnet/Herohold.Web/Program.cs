@@ -32,7 +32,8 @@ builder.WebHost.UseUrls(addresses);
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 var dataDirectory = builder.Configuration["Herohold:DataDirectory"]
     ?? Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "..", ".tmp", "herohold-dotnet-data"));
-builder.Services.AddHeroholdStorage(builder.Configuration["Herohold:DatabasePath"] ?? Path.Combine(dataDirectory, "herohold.db"));
+var databasePath = builder.Configuration["Herohold:DatabasePath"] ?? Path.Combine(dataDirectory, "herohold.db");
+builder.Services.AddHeroholdStorage(databasePath);
 builder.Services.AddSingleton(new HeroholdFeatures(Combat: builder.Configuration.GetValue("Herohold:Features:Combat", false)));
 string FindRepositoryRoot(string start)
 {
@@ -41,7 +42,7 @@ string FindRepositoryRoot(string start)
     throw new InvalidOperationException("Configure Herohold:RepositoryRoot for the installed character rules data.");
 }
 var repositoryRoot=builder.Configuration["Herohold:RepositoryRoot"]??(File.Exists(Path.Combine(AppContext.BaseDirectory,"data","imported","5etools","classes.json"))?AppContext.BaseDirectory:FindRepositoryRoot(builder.Environment.ContentRootPath));
-builder.Services.AddHeroholdRules(repositoryRoot,builder.Configuration["Herohold:PdfWorkerAssembly"]??Path.Combine(AppContext.BaseDirectory,"pdf-worker","Herohold.PdfWorker.dll"));
+builder.Services.AddHeroholdRules(repositoryRoot,builder.Configuration["Herohold:PdfWorkerAssembly"]??Path.Combine(AppContext.BaseDirectory,"pdf-worker","Herohold.PdfWorker.dll"), databasePath + ".custom-options.json");
 builder.Services.AddScoped<WorkspaceSession>();
 var app = builder.Build();
 if (!app.Environment.IsDevelopment()) app.UseExceptionHandler("/Error", createScopeForErrors: true);

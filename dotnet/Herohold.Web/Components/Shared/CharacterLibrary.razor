@@ -1,4 +1,4 @@
-<div class="library-toolbar"><div><div class="section-kicker">Your collection</div><h2>Characters, ready for the table.</h2></div><div class="library-toolbar-actions"><button class="button" disabled="@Session.IsBusy" @onclick="Session.RefreshLibraryAsync">Refresh list ↻</button><button class="button primary" data-testid="create-character" disabled="@Session.IsBusy" @onclick="StartCreate">Create character +</button></div></div>
+<div class="library-toolbar"><div><div class="section-kicker">Your collection</div><h2>Characters, ready for the table.</h2></div><div class="library-toolbar-actions"><a class="button" href="custom-options">Custom options</a><button class="button" disabled="@Session.IsBusy" @onclick="Session.RefreshLibraryAsync">Refresh list ↻</button><button class="button primary" data-testid="create-character" disabled="@Session.IsBusy" @onclick="StartCreate">Create character +</button></div></div>
 @if(Session.LibraryNotice is { } notice) { <p class="reference-line" role="status">@notice</p> }
 <div class="library-grid">
     @foreach(var character in Session.Library)

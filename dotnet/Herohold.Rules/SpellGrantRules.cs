@@ -4,14 +4,14 @@ namespace Herohold.Rules;
 /// <summary>Active source-owned grants and payment metadata. No description parsing, slot spending or state mutation.</summary>
 public sealed class SpellGrantRules(ClassProgressionCatalog classes,RulesCatalogSnapshot catalog,RawSpeciesSpellCatalog species)
 {
-    private readonly IReadOnlyList<CatalogSpell> spellList=catalog.SpellRecords;
-    private readonly Dictionary<string,CatalogSpell> spellLookup=catalog.SpellRecords.ToDictionary(spell=>spell.Name,StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string,CatalogBackground> backgroundLookup=catalog.BackgroundRecords.ToDictionary(record=>record.Name,StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string,CatalogSpecies> speciesLookup=catalog.SpeciesRecords.ToDictionary(record=>record.Name,StringComparer.OrdinalIgnoreCase);
     /// <param name="automaticSpeciesBefore">The species spells granted automatically last time (see <see cref="RawSpeciesSpellCatalog.Derive"/>).</param>
     public SpellGrantSummary Derive(BuildFacts facts,IReadOnlyDictionary<Ability,int> finalModifiers,IReadOnlyList<string>? automaticSpeciesBefore=null)
     {
-        ArgumentNullException.ThrowIfNull(facts);ArgumentNullException.ThrowIfNull(finalModifiers);
+        ArgumentNullException.ThrowIfNull(facts);
+        var spellList=catalog.SpellRecords;
+        var spellLookup=spellList.ToDictionary(spell=>spell.Name,StringComparer.OrdinalIgnoreCase);ArgumentNullException.ThrowIfNull(finalModifiers);
         if(finalModifiers.Count!=6||finalModifiers.Any(pair=>!Enum.IsDefined(pair.Key)||pair.Value is <-100000 or >100000))throw new ArgumentException("Spell grant modifiers must contain all six bounded ability modifiers.");
         var level=facts.Level;var profile=ClassProgressionRules.AtLevel(classes,facts.ClassName,level,facts.Subclass);
         var className=profile.ClassName;var subclassName=profile.SubclassName;var classData=classes.Find(className);var classAbility=profile.Spellcasting?.Ability;

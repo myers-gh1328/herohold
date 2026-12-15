@@ -5,7 +5,7 @@ namespace Herohold.Rules;
 /// <summary>Validates owned feat selections without treating the feat's own grants as prerequisites.</summary>
 public sealed class ExistingFeatValidationRules(RulesCatalogSnapshot catalog, FeatSelectionRules selectionRules)
 {
-    private readonly IReadOnlyList<CatalogFeat> definitions = selectionRules.AvailableDefinitions;
+    private IReadOnlyList<CatalogFeat> Definitions => selectionRules.AvailableDefinitions;
     /// <summary>Gives each recognised feat its catalog name and id.</summary>
     public BuildFacts NormalizeIdentities(BuildFacts build)
     {
@@ -24,8 +24,8 @@ public sealed class ExistingFeatValidationRules(RulesCatalogSnapshot catalog, Fe
         ClassProgressionCatalog.From(catalog.ClassRecords), catalog));
     private static BuildIssue Issue(string instance, string code, string message, BuildIssueSeverity severity = BuildIssueSeverity.Error, string? key = null) =>
         new(code, key is null ? ["general_feats", instance] : ["general_feats", instance, "choices", key], message, severity);
-    private CatalogFeat? Find(FeatFact f) => definitions.FirstOrDefault(d => d.Id.Equals(f.FeatId, StringComparison.OrdinalIgnoreCase))
-        ?? definitions.FirstOrDefault(d => d.Name.Equals(f.Name, StringComparison.OrdinalIgnoreCase));
+    private CatalogFeat? Find(FeatFact f) => Definitions.FirstOrDefault(d => d.Id.Equals(f.FeatId, StringComparison.OrdinalIgnoreCase))
+        ?? Definitions.FirstOrDefault(d => d.Name.Equals(f.Name, StringComparison.OrdinalIgnoreCase));
     private static bool Conflicts(FeatFact f, CatalogFeat definition)
         => f.FeatId.Length > 0 && !f.FeatId.Equals(definition.Id, StringComparison.OrdinalIgnoreCase)
         || f.Name.Length > 0 && !f.Name.Equals(definition.Name, StringComparison.OrdinalIgnoreCase);

@@ -3,7 +3,7 @@ using Herohold.Core;
 namespace Herohold.Rules;
 public static class StandingRules
 {
-    internal static bool IsSupportedSkill(string name)=>SkillAbilities.ContainsKey(name);
+    public static bool IsSupportedSkill(string name)=>SkillAbilities.ContainsKey(name);
     internal static IEnumerable<string> SupportedSkills=>SkillAbilities.Keys;
     public static readonly IReadOnlyDictionary<string,Ability> SkillAbilities=new ReadOnlyDictionary<string,Ability>(new Dictionary<string,Ability>{
         ["Acrobatics"]=Ability.Dexterity,["Animal Handling"]=Ability.Wisdom,["Arcana"]=Ability.Intelligence,["Athletics"]=Ability.Strength,
