@@ -68,6 +68,7 @@
 
 @code {
     [Parameter, EditorRequired] public CharacterState Character { get; set; } = default!;
+    [Parameter] public IReadOnlyList<ResolvedAlly> Allies { get; set; } = [];
     [Parameter] public EventCallback<string> OnSource { get; set; }
     [Parameter] public EventCallback<(string Question, JournalAssistant.Answer Answer)> OnSave { get; set; }
 
@@ -114,7 +115,7 @@
         ScrollToLatest = true;
         try
         {
-            message.Answer = await assistant.AskAsync(Character, question, history, lifetime.Token);
+            message.Answer = await assistant.AskAsync(Character, question, history, Allies, lifetime.Token);
         }
         catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
         catch (Exception error) when (error is InvalidDataException or InvalidOperationException or ArgumentException)

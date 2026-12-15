@@ -132,6 +132,16 @@
         finally { Busy = false; }
     }
 
+    public void StartAllyNote(ResolvedAlly ally)
+    {
+        if (ally.Name is not { Length: > 0 } name) return;
+        NewSubject();
+        Topic = new(JournalTopicKind.Person, name[..Math.Min(100, name.Length)],
+            ally.Link.Source == AllySource.JournalNote ? [ally.Link.Id] : []);
+        Title = name;
+        StateHasChanged();
+    }
+
     public void ReviewAnswer(string question, JournalAssistant.Answer answer)
     {
         Cancel();

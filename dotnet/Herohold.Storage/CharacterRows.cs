@@ -100,6 +100,8 @@ public sealed class CharacterRows
         rows.Names(0, Self, "custom_journal_categories", b.CustomJournal?.Categories);
         rows.Pairs(0, Self, "custom_journal_notes", b.CustomJournal?.Notes.Select(p => ((string?)p.Key, (string?)p.Value, (int?)null)));
         rows.Names(0, Self, "archived_journal_notes", b.ArchivedJournalNotes);
+        rows.Pairs(0, Self, "ally_links", b.AllyLinks?.Select(link =>
+            ((string?)link.Source.ToString(), (string?)link.Id, (int?)link.Role)));
         rows.Pairs(0, Self, "journal_topics", b.JournalTopics?.Select(item =>
             ((string?)item.Key, (string?)item.Value.Name, (int?)item.Value.Kind)));
         foreach (var (noteId, topic) in b.JournalTopics ?? [])
@@ -478,6 +480,8 @@ public sealed class CharacterRows
             ClassTracksVersion = c.ClassTracksVersion, InitialClassTrackId = c.InitialClassTrackId,
             Journal = c.JournalVersion is { } journalVersion ? new JournalCategoryFacts { Version = journalVersion, Categories = TextMap(0, Self, "journal_categories") ?? new(StringComparer.Ordinal) } : null,
             CustomJournal = c.CustomJournalVersion is { } customVersion ? new CustomJournalFacts { Version = customVersion, Categories = NamesOf(0, Self, "custom_journal_categories") ?? [], Notes = TextMap(0, Self, "custom_journal_notes") ?? new(StringComparer.Ordinal) } : null,
+            AllyLinks = PairsOf(0, Self, "ally_links")?.Select(row =>
+                new AllyLink(Enum.Parse<AllySource>(row.Key!), row.Value!, (AllyRole)row.Number!.Value)).ToList(),
             JournalTopics = PairsOf(0, Self, "journal_topics")?.ToDictionary(
                 row => row.Key!, row => new JournalTopic((JournalTopicKind)row.Number!.Value, row.Value!, NamesOf(0, "journal:" + row.Key, "links") ?? []),
                 StringComparer.Ordinal),

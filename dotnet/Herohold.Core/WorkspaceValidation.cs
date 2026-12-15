@@ -49,6 +49,7 @@ internal static partial class WorkspaceValidation
         }
         foreach (var note in c.Notes) { Text(note.Title, 200, true); Text(note.Text, 12000, true); }
         JournalRules.ValidateMetadata(c);
+        AllyLinks.Validate(c);
         foreach (var effect in c.Effects)
         {
             Text(effect.Name, 200, true); Text(effect.Source, 500); Text(effect.Note, 2000);

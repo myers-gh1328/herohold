@@ -177,3 +177,14 @@ instruction and prepares an editable note. **Ask Herohold** opens a chat about
 the active sheet and journal. Answers can use recorded allies and companions,
 matching active notes, and recent turns from the current chat. The Journal shows the configured
 destination before sending. Review drafts and save them explicitly.
+
+## Allies and party members
+
+Open **Allies**, choose an existing saved character or a Journal Friends/Person
+entry, and choose **Ally** or **Party member**. The link points to the existing
+entry. Related notes appear when they share the ally’s Person subject or link to
+the original Journal entry. Use **Add note about…** to preset the subject and,
+for a journal-backed ally, link the original note.
+
+Movement is on **Play → Edit travel**. **Companions** has its own tab for
+familiars, summons, and mounts.

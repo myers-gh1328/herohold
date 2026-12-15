@@ -105,8 +105,9 @@ public sealed class PlayerPresentationTests
             Assert.AreEqual(0,cut.FindAll("[data-testid=enter-combat]").Count);Assert.AreEqual(0,cut.FindAll(".combat-workspace").Count);
             await cut.Find("[data-testid=nav-equipment]").ClickAsync(new());Assert.IsNotNull(cut.Find(".inventory-view [data-testid=inventory-weight]"),"Inventory replaces the middle section.");
             Assert.AreEqual(0,cut.FindAll("[data-testid=adventure-magic]").Count);
-            await cut.Find("[data-testid=nav-companions]").ClickAsync(new());Assert.IsNotNull(cut.Find(".companions-view [data-testid=open-adventure-facts]"));
-            await cut.Find("[data-testid=nav-adventure]").ClickAsync(new());Assert.IsNotNull(cut.Find("[data-testid=adventure-magic]"));
+            await cut.Find("[data-testid=nav-companions]").ClickAsync(new());Assert.IsNotNull(cut.Find(".companions-view [data-testid=add-companion]"));
+            Assert.AreEqual(0,cut.FindAll("[data-testid=open-adventure-facts]").Count);
+            await cut.Find("[data-testid=nav-adventure]").ClickAsync(new());Assert.IsNotNull(cut.Find("[data-testid=adventure-magic]"));Assert.IsNotNull(cut.Find("[data-testid=open-adventure-facts]"));
         }
         finally{if(Directory.Exists(folder))Directory.Delete(folder,true);}
     }

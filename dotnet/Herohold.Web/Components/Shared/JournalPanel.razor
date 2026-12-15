@@ -78,6 +78,7 @@
     private JournalComposer? Composer;
     public Task RefreshAssistantAsync() => Composer?.RefreshConnectionAsync() ?? Task.CompletedTask;
     public Task OpenDraftAsync() => Composer?.OpenFromMainAsync() ?? Task.CompletedTask;
+    public void StartAllyNote(ResolvedAlly ally) => Composer?.StartAllyNote(ally);
     public void ReviewAnswer(string question, JournalAssistant.Answer answer) => Composer?.ReviewAnswer(question, answer);
     public Task OpenSourceAsync(string id) => InvokeAsync(() => { ShowSource(id); StateHasChanged(); });
     private bool ShowArchive;

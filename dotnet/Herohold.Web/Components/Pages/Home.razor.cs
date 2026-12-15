@@ -29,6 +29,7 @@ public partial class Home
     private AdventureDialog? Adventure;
     private HealthDialog? Health;
     private Task OpenAdventure()=>Adventure?.OpenAsync()??Task.CompletedTask;
+    private Task OpenCompanions() => Adventure?.OpenCompanionsAsync() ?? Task.CompletedTask;
     private static string HealthTone(CharacterState c)=>c.CurrentHp==0?"health-empty":c.CurrentHp*4<=c.MaximumHp?"health-critical":c.CurrentHp*2<=c.MaximumHp?"health-low":"health-full";
     private SpellInspector? SpellDetails;
     private ProfileDialog? Profile;
@@ -41,7 +42,7 @@ public partial class Home
     private CharacterState? Character => Session.Character;
     private bool IsSample => Character?.Id == SampleWorkspace.CharacterId;
     private static readonly (string Key, string Title, string Symbol)[] Destinations =
-    [ ("adventure", "Play", "sheet"), ("equipment", "Inventory", "pack"), ("companions", "Travel & companions", "compass"), ("journal", "Journal", "book") ];
+    [ ("adventure", "Play", "sheet"), ("equipment", "Inventory", "pack"), ("companions", "Companions", "compass"), ("allies", "Allies", "book"), ("journal", "Journal", "book") ];
     private Task OpenSpellLibrary()=>JS.InvokeVoidAsync("heroholdUi.openDialog","spell-library-dialog").AsTask();
     private static readonly (string Name,Ability Ability)[] AllSkills = [("Acrobatics",Ability.Dexterity),("Animal Handling",Ability.Wisdom),("Arcana",Ability.Intelligence),("Athletics",Ability.Strength),("Deception",Ability.Charisma),("History",Ability.Intelligence),("Insight",Ability.Wisdom),("Intimidation",Ability.Charisma),("Investigation",Ability.Intelligence),("Medicine",Ability.Wisdom),("Nature",Ability.Intelligence),("Perception",Ability.Wisdom),("Performance",Ability.Charisma),("Persuasion",Ability.Charisma),("Religion",Ability.Intelligence),("Sleight of Hand",Ability.Dexterity),("Stealth",Ability.Dexterity),("Survival",Ability.Wisdom)];
     private static string SkillKey(string name)=>name.ToLowerInvariant().Replace(' ','-');
@@ -150,6 +151,19 @@ public partial class Home
         await CloseMenus();
         await CloseDialog("journal-sheet-dialog");
         await AssistantChat.OpenAsync();
+    }
+
+    private async Task OpenAllyCharacterAsync(string id)
+    {
+        await Session.SwitchCharacterAsync(id);
+        if (Session.Error is null) await WorkflowFinished();
+    }
+
+    private async Task OpenAllyNoteAsync(ResolvedAlly ally)
+    {
+        if (Journal is null || ally.Name is null) return;
+        await JS.InvokeVoidAsync("heroholdUi.openDialog", "journal-sheet-dialog");
+        Journal.StartAllyNote(ally);
     }
 
     private async Task OpenAssistantSourceAsync(string id)

@@ -1,0 +1,115 @@
+<section class="allies-view" aria-labelledby="allies-title">
+    <h2 id="allies-title" class="view-title">Allies</h2>
+    @if (Session.Character is { } owner)
+    {
+        var linked = Session.LinkedAllies;
+        var archived = JournalRules.ArchivedNoteIds(owner);
+        var sheets = Session.Library.Where(sheet => sheet.Id != owner.Id &&
+            !linked.Any(ally => ally.Link.Source == AllySource.Character && ally.Link.Id == sheet.Id)).ToArray();
+        var notes = JournalRules.NamedEntries(owner).Where(entry =>
+            !archived.Contains(entry.Note.Id) && (entry.Category == "Friends" || entry.Topic?.Kind == JournalTopicKind.Person) &&
+            !linked.Any(ally => ally.Link.Source == AllySource.JournalNote && ally.Link.Id == entry.Note.Id)).ToArray();
+
+        <form class="panel" @onsubmit="() => LinkAsync(owner.Id)" @onsubmit:preventDefault>
+            <h3>Link someone already recorded</h3>
+            @if (sheets.Length > 0 || notes.Length > 0)
+            {
+                <div class="field-grid">
+                    <label class="field">Character or journal entry
+                        <select @bind="Selection" disabled="@Session.IsBusy">
+                            <option value="">Choose an entry</option>
+                            @if (sheets.Length > 0)
+                            {
+                                <optgroup label="Saved characters">
+                                    @foreach (var sheet in sheets)
+                                    {
+                                        <option value="@($"Character:{sheet.Id}")">@sheet.Name · @sheet.ClassName @sheet.Level</option>
+                                    }
+                                </optgroup>
+                            }
+                            @if (notes.Length > 0)
+                            {
+                                <optgroup label="Journal people and friends">
+                                    @foreach (var entry in notes)
+                                    {
+                                        <option value="@($"JournalNote:{entry.Note.Id}")">@entry.Note.Title</option>
+                                    }
+                                </optgroup>
+                            }
+                        </select>
+                    </label>
+                    <label class="field">Relationship
+                        <select @bind="Role" disabled="@Session.IsBusy">
+                            <option value="@AllyRole.Ally">Ally</option>
+                            <option value="@AllyRole.PartyMember">Party member</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="submit" class="button primary" disabled="@(Session.IsBusy || Selection.Length == 0)">Link ally</button>
+            }
+            else
+            {
+                <p>There are no unlinked saved characters or Friends and Person entries.</p>
+            }
+        </form>
+
+        @if (Session.Error is { } error) { <p role="alert">@error</p> }
+        @foreach (var ally in linked)
+        {
+            var name = ally.Name ?? "Unavailable entry";
+            <article class="panel ally-card" @key="(ally.Link.Source, ally.Link.Id)">
+                <div class="panel-heading">
+                    <div><h3>@name</h3><p class="small muted">@ally.Details</p></div>
+                    <button class="text-link" type="button" disabled="@Session.IsBusy" @onclick="() => Session.SetAllyAsync(ally.Link, owner.Id, remove: true)">Unlink</button>
+                </div>
+                <label class="field">Relationship for @name
+                    <select value="@ally.Link.Role" @onchange="args => ChangeRole(ally.Link, owner.Id, args)" disabled="@Session.IsBusy">
+                        <option value="@AllyRole.Ally">Ally</option>
+                        <option value="@AllyRole.PartyMember">Party member</option>
+                    </select>
+                </label>
+                @if (ally.Name is not null)
+                {
+                    <div class="sheet-shortcuts">
+                        @if (ally.Link.Source == AllySource.Character)
+                        {
+                            <button type="button" class="text-link" @onclick="() => OnCharacter.InvokeAsync(ally.Link.Id)">Open character sheet</button>
+                        }
+                        <button type="button" class="text-link" @onclick="() => OnAddNote.InvokeAsync(ally)">Add note about @ally.Name</button>
+                    </div>
+                }
+                @if (ally.Notes.Count > 0)
+                {
+                    <h4>Journal notes</h4>
+                    <ul>
+                        @foreach (var note in ally.Notes)
+                        {
+                            <li><button type="button" class="text-link" @onclick="() => OnNote.InvokeAsync(note.Id)">@note.Title</button></li>
+                        }
+                    </ul>
+                }
+            </article>
+        }
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public WorkspaceSession Session { get; set; } = default!;
+    [Parameter] public EventCallback<string> OnCharacter { get; set; }
+    [Parameter] public EventCallback<string> OnNote { get; set; }
+    [Parameter] public EventCallback<ResolvedAlly> OnAddNote { get; set; }
+    private string Selection = "";
+    private AllyRole Role;
+
+    private async Task LinkAsync(string owner)
+    {
+        var parts = Selection.Split(':', 2);
+        if (Session.IsBusy || parts.Length != 2 || !Enum.TryParse<AllySource>(parts[0], out var source)) return;
+        await Session.SetAllyAsync(new(source, parts[1], Role), owner);
+        if (Session.Error is null) Selection = "";
+    }
+
+    private Task ChangeRole(AllyLink link, string owner, ChangeEventArgs args) =>
+        Enum.TryParse<AllyRole>(args.Value?.ToString(), out var role) && Enum.IsDefined(role)
+            ? Session.SetAllyAsync(link with { Role = role }, owner) : Task.CompletedTask;
+}
