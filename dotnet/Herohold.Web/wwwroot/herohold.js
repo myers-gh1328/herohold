@@ -51,6 +51,18 @@ window.heroholdUi = (() => {
     function selectedCharacter() { try { const current = sessionStorage.getItem('folio.selectedCharacter'); if (current) return current; } catch { } try { return localStorage.getItem('folio.selectedCharacter') || ''; } catch { return ''; } }
     function rememberCharacter(id) { try { sessionStorage.setItem('folio.selectedCharacter', id); } catch { } try { localStorage.setItem('folio.selectedCharacter', id); } catch { } }
     function focusJournalNote(id) { document.querySelector(`[data-note-id="${CSS.escape(id)}"]`)?.focus(); }
-    return { focusJournalNote, closeMenus, initializeTheme, applyTheme, openDialog, closeDialog, showCalculation, hideCalculation, download, selectedCharacter, rememberCharacter };
+    function dicePreference() { try { return localStorage.getItem("folio.dicePreference"); } catch { return null; } }
+    function rememberDicePreference(mode) { try { localStorage.setItem("folio.dicePreference", mode); } catch { } }
+    function nextRollOptions(characterId) {
+        try { return JSON.parse(sessionStorage.getItem("folio.nextRoll:" + characterId)); } catch { return null; }
+    }
+    function rememberNextRollOptions(characterId, options) {
+        try {
+            const key = "folio.nextRoll:" + characterId;
+            if (options === null) sessionStorage.removeItem(key);
+            else sessionStorage.setItem(key, JSON.stringify(options));
+        } catch { }
+    }
+    return { dicePreference, rememberDicePreference, nextRollOptions, rememberNextRollOptions, focusJournalNote, closeMenus, initializeTheme, applyTheme, openDialog, closeDialog, showCalculation, hideCalculation, download, selectedCharacter, rememberCharacter };
 })();
 window.heroholdUi.initializeTheme();

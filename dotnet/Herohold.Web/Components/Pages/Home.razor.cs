@@ -116,6 +116,8 @@ public partial class Home
         if (firstRender)
         {
             Theme = await JS.InvokeAsync<string>("heroholdUi.initializeTheme");
+            var dicePreference = await JS.InvokeAsync<string?>("heroholdUi.dicePreference");
+            if (dicePreference == nameof(DiceMode.Physical)) PreferredDiceMode = DiceMode.Physical;
             var selected=await JS.InvokeAsync<string>("heroholdUi.selectedCharacter");
             if(!string.IsNullOrWhiteSpace(selected)&&selected!=Character?.Id)
             {
@@ -127,8 +129,18 @@ public partial class Home
             await InvokeAsync(StateHasChanged);
         }
     }
+    private Task RememberDicePreference() => JS.InvokeVoidAsync("heroholdUi.rememberDicePreference", PreferredDiceMode.ToString()).AsTask();
     private void SessionChanged() => _ = InvokeAsync(() => { var key=Session.Workflow?.Stamp??""; if(key!=WorkflowKey) { WorkflowKey=key; if(key.Length>0)ShowWorkflow=true; } StateHasChanged(); });
     private JournalPanel? Journal;
+    private bool JournalAssistantConnected;
+
+    private async Task OpenJournalAssistantAsync(bool draft)
+    {
+        if (Journal is null) return;
+        await CloseMenus();
+        await JS.InvokeVoidAsync("heroholdUi.openDialog", "journal-sheet-dialog");
+        await Journal.OpenAssistantAsync(draft);
+    }
     private async Task Navigate(string view) { await CloseMenus(); if(view=="journal"){await JS.InvokeVoidAsync("heroholdUi.openDialog","journal-sheet-dialog");if(Journal is not null)await Journal.RefreshAssistantAsync();return;} View = view; ShowWorkflow=false; if (view == "library") { await CloseDialog("app-drawer"); await Session.RefreshLibraryAsync(); } }
     private async Task Reload() { await CloseMenus(); await Session.ReloadAsync(); }
     private async Task ChangeTheme(ChangeEventArgs e)

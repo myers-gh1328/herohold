@@ -24,7 +24,7 @@
         <p class="small">Sends your prompt@(DraftMode ? "" : " and relevant sheet facts and note excerpts") to @Assistant!.Destination.</p>
         <label class="field">
             @(DraftMode ? "What happened?" : "Question")
-            <textarea rows="3" maxlength="1000" @bind="Prompt" @bind:event="oninput" disabled="@Busy"></textarea>
+            <textarea @ref="PromptInput" rows="3" maxlength="1000" @bind="Prompt" @bind:event="oninput" disabled="@Busy"></textarea>
         </label>
         <div class="form-footer">
             <button class="button" @onclick="Cancel" disabled="@Busy">Cancel</button>
@@ -62,22 +62,37 @@
     [Parameter, EditorRequired] public IReadOnlyList<NamedJournalEntry> Entries { get; set; } = [];
     [Parameter] public EventCallback<string> OnSource { get; set; }
     [Parameter] public EventCallback OnSaved { get; set; }
+    [Parameter] public EventCallback<bool> OnConnectionChanged { get; set; }
 
     private JournalAssistant? Assistant => Services.GetService(typeof(JournalAssistant)) as JournalAssistant;
     private readonly CancellationTokenSource lifetime = new();
-    private bool Connected, ShowAi, DraftMode, ShowEditor, AiDraft, Busy;
+    private bool Connected, ShowAi, DraftMode, ShowEditor, AiDraft, Busy, FocusPrompt;
+    private ElementReference PromptInput;
     private string Prompt = "", Title = "", Text = "";
     private string? Error, Notice;
     private JournalTopic? Topic;
     private JournalAssistant.Answer? Answer;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await RefreshConnectionAsync();
+        if (FocusPrompt && ShowAi && Connected)
+        {
+            FocusPrompt = false;
+            await PromptInput.FocusAsync();
+        }
+    }
 
     public async Task RefreshConnectionAsync()
     {
         if (Assistant is not { Configured: true } assistant) return;
         try
         {
-            Connected = await assistant.ConnectedAsync(lifetime.Token);
-            StateHasChanged();
+            var connected = await assistant.ConnectedAsync(lifetime.Token);
+            var changed = Connected != connected;
+            Connected = connected;
+            await OnConnectionChanged.InvokeAsync(connected);
+            if (changed) StateHasChanged();
         }
         catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
     }
@@ -90,12 +105,20 @@
         ShowEditor = true;
     }
 
+    public async Task OpenFromMainAsync(bool draft)
+    {
+        await RefreshConnectionAsync();
+        OpenAi(draft);
+        StateHasChanged();
+    }
+
     private void OpenAi(bool draft)
     {
         if (Busy || Session.IsBusy || !Connected) return;
         Cancel();
         DraftMode = draft;
         ShowAi = true;
+        FocusPrompt = true;
     }
 
     private async Task Send()
@@ -154,7 +177,7 @@
 
     private void Cancel()
     {
-        ShowAi = ShowEditor = AiDraft = false;
+        ShowAi = ShowEditor = AiDraft = FocusPrompt = false;
         Prompt = Title = Text = "";
         Topic = null;
         Answer = null;

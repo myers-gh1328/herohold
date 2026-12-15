@@ -19,7 +19,7 @@
 .health-full svg{fill:#4f796d1a;stroke:#739e85}.health-low svg{fill:#ba891b22;stroke:#b49557}.health-critical svg{fill:#a63f3322;stroke:#cf7568}.health-empty svg{fill:#72727233;stroke:#727272}
 .ac-emblem{width:43px;height:57px}.ac-emblem strong{font-size:23px}
 .health-buttons{display:grid;gap:3px;justify-items:start;font-size:12px}.health-buttons small{font-size:10px;color:var(--muted)}
-.player-actions{grid-column:1/3;grid-row:2;display:flex;justify-content:flex-start;align-items:center;gap:6px}
+.player-actions{grid-column:1/3;grid-row:2;display:flex;flex-wrap:wrap;min-width:0;justify-content:flex-start;align-items:center;gap:6px}
 .player-actions>.button,.player-actions .player-menu>summary{min-height:28px;padding:4px 9px;font-size:11px}
 .player-state{grid-column:3;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:11px;color:var(--muted);min-width:0}
 .player-state>button{white-space:nowrap;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--muted);text-decoration:none}.player-state>button:hover{border-color:var(--gold);color:var(--ink)}

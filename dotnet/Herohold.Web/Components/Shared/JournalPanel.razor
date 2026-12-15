@@ -4,7 +4,7 @@
 @{ var ownerId=Session.Character?.Id??""; var entries=Entries; var visible=Filter(entries).ToArray(); var archived=ArchivedIds; var active=entries.Where(e=>!archived.Contains(e.Note.Id)).ToArray(); }
 <section data-testid="journal-panel" aria-label="Campaign journal">
     <div class="journal-tools"><label class="journal-search"><span class="sr-only">Search journal titles and notes</span><input data-testid="journal-search" type="search" maxlength="200" placeholder="Search journal…" @bind="Search" @bind:event="oninput" /></label><button class="button" data-testid="journal-add" disabled="@Session.IsBusy" @onclick="AddEntry">Add @Singular(SelectedCategory??"Notes") +</button></div>
-    <JournalComposer @key="ownerId" @ref="Composer" Session="Session" Entries="active" OnSource="ShowSource" OnSaved="ShowAllAfterSave" />
+    <JournalComposer @key="ownerId" @ref="Composer" Session="Session" Entries="active" OnSource="ShowSource" OnSaved="ShowAllAfterSave" OnConnectionChanged="OnAssistantConnectionChanged" />
     @if (active.Any(entry => entry.Topic is not null))
     {
         <details class="journal-subjects">
@@ -71,10 +71,12 @@
     [Parameter,EditorRequired] public WorkspaceSession Session {get;set;}=default!;
     [Parameter] public EventCallback<JournalCategory> OnAdd {get;set;}
     [Parameter] public EventCallback<string> OnAddCategory {get;set;}
+    [Parameter] public EventCallback<bool> OnAssistantConnectionChanged { get; set; }
     private string? SelectedCategory,ExpandedId;
     private JournalTopic? SelectedTopic, EditTopic;
     private JournalComposer? Composer;
     public Task RefreshAssistantAsync() => Composer?.RefreshConnectionAsync() ?? Task.CompletedTask;
+    public Task OpenAssistantAsync(bool draft) => Composer?.OpenFromMainAsync(draft) ?? Task.CompletedTask;
     private bool ShowArchive;
     private IReadOnlySet<string> CachedArchived=new HashSet<string>();
     private IReadOnlySet<string> ArchivedIds{get{_ = Entries;return CachedArchived;}}

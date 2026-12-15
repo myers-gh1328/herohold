@@ -13,6 +13,8 @@ public partial class GameplayDialogs
     [Parameter] public DiceMode PreferredDiceMode {get;set;}=DiceMode.Digital;
     [Parameter] public bool QuickRoll {get;set;}
     [Parameter] public EventCallback OnRollOptionsChanged {get;set;}
+    private sealed record StoredRollOptions(RollAdvantage Advantage, int Flat, int Count, int Sides, string? LastRollId);
+    private string? LoadedOptionsFor;
     private RollAdvantage PresetAdvantage,OptionsAdvantage;
     private int PresetFlat, PresetCount, PresetSides=4,OptionsFlat,OptionsCount,OptionsSides=4;
     public string NextRollSummary=>PresetAdvantage==RollAdvantage.Normal&&PresetFlat==0&&PresetCount==0?"Roll options":"Next: "+string.Join(" · ",new[]{PresetAdvantage==RollAdvantage.Normal?null:PresetAdvantage.ToString(),PresetFlat==0?null:Signed(PresetFlat),PresetCount==0?null:$"{PresetCount}d{PresetSides}"}.Where(s=>s is not null));
@@ -23,8 +25,14 @@ public partial class GameplayDialogs
     }
     private async Task SaveRollOptionsAsync()
     {
-        if(!Enum.IsDefined(OptionsAdvantage)||OptionsFlat is < -100 or >100||OptionsCount is <0 or >10||!new[]{4,6,8,10,12,20}.Contains(OptionsSides)){LocalError="Choose a valid advantage, adjustment and bonus-dice preset.";return;}
+        if (!ValidOptions(OptionsAdvantage, OptionsFlat, OptionsCount, OptionsSides))
+        {
+            LocalError = "Choose a valid advantage, adjustment and bonus-dice preset.";
+            return;
+        }
         PresetAdvantage=OptionsAdvantage;PresetFlat=OptionsFlat;PresetCount=OptionsCount;PresetSides=OptionsSides;
+        var options = new StoredRollOptions(PresetAdvantage, PresetFlat, PresetCount, PresetSides, Current.Play.LastRoll?.Id);
+        await JS.InvokeVoidAsync("heroholdUi.rememberNextRollOptions", Current.Id, options);
         await OnRollOptionsChanged.InvokeAsync();await CloseAsync("next-roll-options-dialog");
     }
     [Parameter] public EventCallback<int> OnHealingRequested { get; set; }
@@ -100,7 +108,7 @@ public partial class GameplayDialogs
     {
         if(BoundCharacterId!=Current.Id)
         {
-            BoundCharacterId=Current.Id;CastSpell=null;ActiveCastId=null;ActiveRollId=null;RestSource=null;RestPreview=null;
+            BoundCharacterId=Current.Id;PresetAdvantage=RollAdvantage.Normal;PresetFlat=PresetCount=0;PresetSides=4;CastSpell=null;ActiveCastId=null;ActiveRollId=null;RestSource=null;RestPreview=null;
             RollDraft=new();CastDraft=new();RestDraft=new();MoveMarkDraft=new();MoveMarkTarget="";PreviousQuarryDefeated=false;StagedHitDice.Clear();PreparedDraft=[];LocalError=null;
         }
         else if(CastSpell is not null&&!Current.Play.Spells.Any(s=>s.Id==CastSpell.Id))
@@ -108,6 +116,27 @@ public partial class GameplayDialogs
             CastSpell=null;ActiveCastId=null;
         }
     }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!QuickRoll || LoadedOptionsFor == Current.Id) return;
+        var owner = Current.Id;
+        LoadedOptionsFor = owner;
+        StoredRollOptions? options;
+        try { options = await JS.InvokeAsync<StoredRollOptions?>("heroholdUi.nextRollOptions", owner); }
+        catch (System.Text.Json.JsonException) { return; }
+        if (Current.Id != owner || options is null || options.LastRollId != Current.Play.LastRoll?.Id ||
+            !ValidOptions(options.Advantage, options.Flat, options.Count, options.Sides)) return;
+        PresetAdvantage = options.Advantage;
+        PresetFlat = options.Flat;
+        PresetCount = options.Count;
+        PresetSides = options.Sides;
+        await OnRollOptionsChanged.InvokeAsync();
+    }
+
+    private static bool ValidOptions(RollAdvantage advantage, int flat, int count, int sides) =>
+        Enum.IsDefined(advantage) && flat is >= -100 and <= 100 && count is >= 0 and <= 10 &&
+        sides is 4 or 6 or 8 or 10 or 12 or 20;
+
     private static string Signed(int n) => n >= 0 ? "+" + n : n.ToString();
     private static string DiceText(DiceFormula dice) => $"{dice.Count}d{dice.Sides}";
     private static string SpellName(CharacterState c, string id) => c.Play.Spells.FirstOrDefault(s => s.Id == id)?.Name ?? SpellCatalog.All.FirstOrDefault(s => s.Id == id)?.Name ?? id;
@@ -161,7 +190,12 @@ public partial class GameplayDialogs
         {
             ActiveRollId = Session.Character?.Play.LastRoll?.Id;
             if(context?.ArmedEffects.Contains("hunters-mark")==true)DamageTarget=Current.Play.HunterTarget;
-            if(QuickRoll){PresetAdvantage=RollAdvantage.Normal;PresetFlat=PresetCount=0;PresetSides=4;await OnRollOptionsChanged.InvokeAsync();}
+            if (QuickRoll)
+            {
+                PresetAdvantage = RollAdvantage.Normal; PresetFlat = PresetCount = 0; PresetSides = 4;
+                await JS.InvokeVoidAsync("heroholdUi.rememberNextRollOptions", Current.Id, (StoredRollOptions?)null);
+                await OnRollOptionsChanged.InvokeAsync();
+            }
         }
     });
     private Task LuckyAsync() => RunAsync(async () =>
