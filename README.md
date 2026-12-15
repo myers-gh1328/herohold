@@ -183,7 +183,10 @@ destination before sending. Review drafts and save them explicitly.
 Open **Allies**, choose an existing saved character or a Journal Friends/Person
 entry, and choose **Ally** or **Party member**. The link points to the existing
 entry. Related notes appear when they share the ally’s Person subject or link to
-the original Journal entry. Use **Add note about…** to preset the subject and,
+the original Journal entry. Use **Player name** on a linked entry to record who
+plays that character. An explicit `Player:` label in a source note suggests a
+name for review. Mark **NPC** separately when a character is controlled by the
+GM. Use **Add note about…** to preset the subject and,
 for a journal-backed ally, link the original note.
 
 Movement is on **Play → Edit travel**. **Companions** has its own tab for

@@ -45,6 +45,7 @@
                         </select>
                     </label>
                 </div>
+                <label class="inline-option"><input type="checkbox" @bind="IsNpc" disabled="@Session.IsBusy" /> NPC</label>
                 <button type="submit" class="button primary" disabled="@(Session.IsBusy || Selection.Length == 0)">Link ally</button>
             }
             else
@@ -60,7 +61,7 @@
             <article class="panel ally-card" @key="(ally.Link.Source, ally.Link.Id)">
                 <div class="panel-heading">
                     <div><h3>@name</h3><p class="small muted">@ally.Details</p></div>
-                    <button class="text-link" type="button" disabled="@Session.IsBusy" @onclick="() => Session.SetAllyAsync(ally.Link, owner.Id, remove: true)">Unlink</button>
+                    <button class="text-link" type="button" disabled="@Session.IsBusy" @onclick="() => UnlinkAsync(ally.Link, owner.Id)">Unlink</button>
                 </div>
                 <label class="field">Relationship for @name
                     <select value="@ally.Link.Role" @onchange="args => ChangeRole(ally.Link, owner.Id, args)" disabled="@Session.IsBusy">
@@ -68,6 +69,17 @@
                         <option value="@AllyRole.PartyMember">Party member</option>
                     </select>
                 </label>
+                <label class="inline-option">
+                    <input type="checkbox" checked="@ally.Link.IsNpc" @onchange="args => ChangeNpc(ally.Link, owner.Id, args)"
+                           disabled="@Session.IsBusy" /> NPC
+                </label>
+                <form class="ally-player-form" @onsubmit="() => SavePlayerNameAsync(ally, owner.Id)" @onsubmit:preventDefault>
+                    <label class="field">Player name for @name
+                        <input value="@PlayerName(ally)" maxlength="200" @oninput="args => DraftPlayerName(ally.Link, args)"
+                               disabled="@Session.IsBusy" />
+                    </label>
+                    <button type="submit" class="button" disabled="@(Session.IsBusy || PlayerName(ally).Trim() == (ally.Link.PlayerName ?? ""))">Save player name</button>
+                </form>
                 @if (ally.Name is not null)
                 {
                     <div class="sheet-shortcuts">
@@ -100,14 +112,43 @@
     [Parameter] public EventCallback<ResolvedAlly> OnAddNote { get; set; }
     private string Selection = "";
     private AllyRole Role;
+    private bool IsNpc;
+    private readonly Dictionary<(AllySource, string), string> PlayerNameDrafts = [];
+
+    private string PlayerName(ResolvedAlly ally) =>
+        PlayerNameDrafts.GetValueOrDefault((ally.Link.Source, ally.Link.Id)) ??
+        ally.Link.PlayerName ?? ally.SuggestedPlayerName ?? "";
+
+    private void DraftPlayerName(AllyLink link, ChangeEventArgs args) =>
+        PlayerNameDrafts[(link.Source, link.Id)] = args.Value?.ToString() ?? "";
+
+    private async Task SavePlayerNameAsync(ResolvedAlly ally, string owner)
+    {
+        if (Session.IsBusy) return;
+        await Session.SetAllyAsync(ally.Link with { PlayerName = PlayerName(ally) }, owner);
+        if (Session.Error is null) PlayerNameDrafts.Remove((ally.Link.Source, ally.Link.Id));
+    }
 
     private async Task LinkAsync(string owner)
     {
         var parts = Selection.Split(':', 2);
         if (Session.IsBusy || parts.Length != 2 || !Enum.TryParse<AllySource>(parts[0], out var source)) return;
-        await Session.SetAllyAsync(new(source, parts[1], Role), owner);
-        if (Session.Error is null) Selection = "";
+        await Session.SetAllyAsync(new AllyLink(source, parts[1], Role) { IsNpc = IsNpc }, owner);
+        if (Session.Error is not null) return;
+        Selection = "";
+        Role = AllyRole.Ally;
+        IsNpc = false;
     }
+
+    private async Task UnlinkAsync(AllyLink link, string owner)
+    {
+        if (Session.IsBusy) return;
+        await Session.SetAllyAsync(link, owner, remove: true);
+        if (Session.Error is null) PlayerNameDrafts.Remove((link.Source, link.Id));
+    }
+
+    private Task ChangeNpc(AllyLink link, string owner, ChangeEventArgs args) =>
+        Session.SetAllyAsync(link with { IsNpc = args.Value is true }, owner);
 
     private Task ChangeRole(AllyLink link, string owner, ChangeEventArgs args) =>
         Enum.TryParse<AllyRole>(args.Value?.ToString(), out var role) && Enum.IsDefined(role)

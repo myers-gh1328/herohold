@@ -3,12 +3,17 @@ namespace Herohold.Core;
 public enum AllySource { Character, JournalNote }
 public enum AllyRole { Ally, PartyMember }
 
-public sealed record AllyLink(AllySource Source, string Id, AllyRole Role);
+public sealed record AllyLink(AllySource Source, string Id, AllyRole Role)
+{
+    public string? PlayerName { get; init; }
+    public bool IsNpc { get; init; }
+}
 
 public static class AllyLinks
 {
     public static CharacterState Set(CharacterState character, AllyLink link, bool remove = false)
     {
+        link = link with { PlayerName = link.PlayerName?.Trim() };
         var build = character.Build ?? new();
         var links = (build.AllyLinks ?? []).ToList();
         var index = links.FindIndex(item => item.Source == link.Source && item.Id == link.Id);
@@ -34,6 +39,8 @@ public static class AllyLinks
             if (link is null || !Enum.IsDefined(link.Source) || !Enum.IsDefined(link.Role))
                 throw new ArgumentException("Choose a valid ally and relationship.");
             WorkspaceValidation.Id(link.Id);
+            if (link.PlayerName is { } name && (name.Length > 200 || name != name.Trim() || name.Any(char.IsControl)))
+                throw new ArgumentException("Enter a player name of up to 200 characters.");
             if (!keys.Add((link.Source, link.Id)) ||
                 (link.Source == AllySource.Character ? link.Id == character.Id : !notes.Contains(link.Id)))
                 throw new ArgumentException("An ally link must identify a different saved character or an existing journal note.");

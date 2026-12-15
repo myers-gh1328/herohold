@@ -127,6 +127,8 @@ public sealed class JournalAssistant : IDisposable
             character.CurrentHp, character.MaximumHp, character.ArmorClass, character.AbilityScores,
             linkedPartyMembers = partyMembers,
             linkedOtherAllies = otherAllies,
+            linkedNpcs = alliesLinks.Where(ally => ally.Name is not null && ally.Link.IsNpc)
+                .Select(ally => ally.Name).Distinct(StringComparer.OrdinalIgnoreCase).Take(30),
             recordedAllies = allies[..Math.Min(1200, allies.Length)],
             recordedCompanions = companions,
             attacks = character.Derived.Attacks.Take(20).Select(attack => new

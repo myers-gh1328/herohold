@@ -102,6 +102,9 @@ public sealed class CharacterRows
         rows.Names(0, Self, "archived_journal_notes", b.ArchivedJournalNotes);
         rows.Pairs(0, Self, "ally_links", b.AllyLinks?.Select(link =>
             ((string?)link.Source.ToString(), (string?)link.Id, (int?)link.Role)));
+        rows.Pairs(0, Self, "ally_player_names", b.AllyLinks?.Where(link => link.PlayerName is not null)
+            .Select(link => ((string?)$"{link.Source}:{link.Id}", link.PlayerName, (int?)null)));
+        rows.Names(0, Self, "ally_npcs", b.AllyLinks?.Where(link => link.IsNpc).Select(link => $"{link.Source}:{link.Id}"));
         rows.Pairs(0, Self, "journal_topics", b.JournalTopics?.Select(item =>
             ((string?)item.Key, (string?)item.Value.Name, (int?)item.Value.Kind)));
         foreach (var (noteId, topic) in b.JournalTopics ?? [])
@@ -411,6 +414,8 @@ public sealed class CharacterRows
     {
         var c = Character;
         var lists = Lists.ToLookup(l => (l.Slot, l.Owner, l.List));
+        var allyNames = TextMap(0, Self, "ally_player_names");
+        var npcAllies = NamesOf(0, Self, "ally_npcs")?.ToHashSet(StringComparer.Ordinal);
         bool Has(int slot, string owner, string list) => lists.Contains((slot, owner, list));
         List<string>? NamesOf(int slot, string owner, string list) => Has(slot, owner, list) ? [.. lists[(slot, owner, list)].Where(l => l.Position >= 0).OrderBy(l => l.Position).Select(l => l.Value ?? "")] : null;
         List<int>? NumbersOf(int slot, string owner, string list) => Has(slot, owner, list) ? [.. lists[(slot, owner, list)].Where(l => l.Position >= 0).OrderBy(l => l.Position).Select(l => l.Number ?? 0)] : null;
@@ -481,7 +486,11 @@ public sealed class CharacterRows
             Journal = c.JournalVersion is { } journalVersion ? new JournalCategoryFacts { Version = journalVersion, Categories = TextMap(0, Self, "journal_categories") ?? new(StringComparer.Ordinal) } : null,
             CustomJournal = c.CustomJournalVersion is { } customVersion ? new CustomJournalFacts { Version = customVersion, Categories = NamesOf(0, Self, "custom_journal_categories") ?? [], Notes = TextMap(0, Self, "custom_journal_notes") ?? new(StringComparer.Ordinal) } : null,
             AllyLinks = PairsOf(0, Self, "ally_links")?.Select(row =>
-                new AllyLink(Enum.Parse<AllySource>(row.Key!), row.Value!, (AllyRole)row.Number!.Value)).ToList(),
+                new AllyLink(Enum.Parse<AllySource>(row.Key!), row.Value!, (AllyRole)row.Number!.Value)
+                {
+                    PlayerName = allyNames?.GetValueOrDefault($"{row.Key}:{row.Value}"),
+                    IsNpc = npcAllies?.Contains($"{row.Key}:{row.Value}") == true
+                }).ToList(),
             JournalTopics = PairsOf(0, Self, "journal_topics")?.ToDictionary(
                 row => row.Key!, row => new JournalTopic((JournalTopicKind)row.Number!.Value, row.Value!, NamesOf(0, "journal:" + row.Key, "links") ?? []),
                 StringComparer.Ordinal),

@@ -1,11 +1,16 @@
+using System.Text.RegularExpressions;
 using Herohold.Core;
 
 namespace Herohold.Web.Services;
 
-public sealed record ResolvedAlly(AllyLink Link, string? Name, string Details, IReadOnlyList<JournalNote> Notes);
+public sealed record ResolvedAlly(AllyLink Link, string? Name, string Details, IReadOnlyList<JournalNote> Notes, string? SuggestedPlayerName);
 
 public sealed partial class WorkspaceSession
 {
+    private static readonly Regex PlayerNameInNote = new(
+        @"(?:^|[.\r\n])[ \t]*Player[ \t]*:[ \t]*([^\r\n.]{1,200})",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+
     public IReadOnlyList<ResolvedAlly> LinkedAllies
     {
         get
@@ -24,7 +29,9 @@ public sealed partial class WorkspaceSession
                     .Select(entry => entry.Note).OrderByDescending(note => note.CreatedAt).ToArray();
                 var details = link.Source == AllySource.JournalNote ? "Journal entry"
                     : sheet is null ? "Character sheet unavailable" : $"{sheet.ClassName} {sheet.Level} · Character sheet";
-                return new ResolvedAlly(link, name, details, notes);
+                var match = anchor is null ? null : PlayerNameInNote.Match(anchor.Note.Text);
+                var suggestedPlayer = match is { Success: true } ? match.Groups[1].Value.Trim() : null;
+                return new ResolvedAlly(link, name, details, notes, suggestedPlayer);
             }).ToArray();
         }
     }
