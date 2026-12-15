@@ -134,13 +134,38 @@ public partial class Home
     private JournalPanel? Journal;
     private bool JournalAssistantConnected;
 
-    private async Task OpenJournalAssistantAsync(bool draft)
+    private JournalChat? AssistantChat;
+
+    private async Task OpenJournalDraftAsync()
     {
         if (Journal is null) return;
         await CloseMenus();
         await JS.InvokeVoidAsync("heroholdUi.openDialog", "journal-sheet-dialog");
-        await Journal.OpenAssistantAsync(draft);
+        await Journal.OpenDraftAsync();
     }
+
+    private async Task OpenAssistantChatAsync()
+    {
+        if (AssistantChat is null) return;
+        await CloseMenus();
+        await CloseDialog("journal-sheet-dialog");
+        await AssistantChat.OpenAsync();
+    }
+
+    private async Task OpenAssistantSourceAsync(string id)
+    {
+        if (Journal is null) return;
+        await JS.InvokeVoidAsync("heroholdUi.openDialog", "journal-sheet-dialog");
+        await Journal.OpenSourceAsync(id);
+    }
+
+    private async Task ReviewAssistantAnswerAsync((string Question, JournalAssistant.Answer Answer) turn)
+    {
+        if (Journal is null) return;
+        await JS.InvokeVoidAsync("heroholdUi.openDialog", "journal-sheet-dialog");
+        Journal.ReviewAnswer(turn.Question, turn.Answer);
+    }
+
     private async Task Navigate(string view) { await CloseMenus(); if(view=="journal"){await JS.InvokeVoidAsync("heroholdUi.openDialog","journal-sheet-dialog");if(Journal is not null)await Journal.RefreshAssistantAsync();return;} View = view; ShowWorkflow=false; if (view == "library") { await CloseDialog("app-drawer"); await Session.RefreshLibraryAsync(); } }
     private async Task Reload() { await CloseMenus(); await Session.ReloadAsync(); }
     private async Task ChangeTheme(ChangeEventArgs e)

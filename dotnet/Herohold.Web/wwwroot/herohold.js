@@ -63,6 +63,7 @@ window.heroholdUi = (() => {
             else sessionStorage.setItem(key, JSON.stringify(options));
         } catch { }
     }
-    return { dicePreference, rememberDicePreference, nextRollOptions, rememberNextRollOptions, focusJournalNote, closeMenus, initializeTheme, applyTheme, openDialog, closeDialog, showCalculation, hideCalculation, download, selectedCharacter, rememberCharacter };
+    function scrollToEnd(element) { if (element) element.scrollTop = element.scrollHeight; }
+    return { scrollToEnd, dicePreference, rememberDicePreference, nextRollOptions, rememberNextRollOptions, focusJournalNote, closeMenus, initializeTheme, applyTheme, openDialog, closeDialog, showCalculation, hideCalculation, download, selectedCharacter, rememberCharacter };
 })();
 window.heroholdUi.initializeTheme();
