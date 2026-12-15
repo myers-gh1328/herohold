@@ -353,6 +353,7 @@ public sealed record BuildFacts
     [JsonPropertyName("initial_class_track_id")] public string? InitialClassTrackId { get; init; }
     [JsonPropertyName("folio_journal")] public JournalCategoryFacts? Journal { get; init; }
     [JsonPropertyName("folio_journal_custom")] public CustomJournalFacts? CustomJournal { get; init; }
+    [JsonPropertyName("folio_journal_topics")] public Dictionary<string, JournalTopic>? JournalTopics { get; init; }
     [JsonPropertyName("folio_journal_archived")] public List<string>? ArchivedJournalNotes { get; init; }
     [JsonPropertyName("folio_journal_cleanup_v1")] public bool? JournalCleanupV1 { get; init; }
     /// <summary>Sheet values brought in by an import and used while the sheet has no value of its own.</summary>

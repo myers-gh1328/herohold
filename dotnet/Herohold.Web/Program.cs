@@ -44,6 +44,8 @@ string FindRepositoryRoot(string start)
 var repositoryRoot=builder.Configuration["Herohold:RepositoryRoot"]??(File.Exists(Path.Combine(AppContext.BaseDirectory,"data","imported","5etools","classes.json"))?AppContext.BaseDirectory:FindRepositoryRoot(builder.Environment.ContentRootPath));
 builder.Services.AddHeroholdRules(repositoryRoot,builder.Configuration["Herohold:PdfWorkerAssembly"]??Path.Combine(AppContext.BaseDirectory,"pdf-worker","Herohold.PdfWorker.dll"), databasePath + ".custom-options.json");
 builder.Services.AddScoped<WorkspaceSession>();
+builder.Services.AddSingleton<JournalAssistant>();
+
 var app = builder.Build();
 if (!app.Environment.IsDevelopment()) app.UseExceptionHandler("/Error", createScopeForErrors: true);
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);

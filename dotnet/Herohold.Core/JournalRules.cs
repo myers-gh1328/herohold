@@ -1,7 +1,9 @@
 namespace Herohold.Core;
 
 public enum JournalCategory { Notes, Quests, Friends, Foes, Locations, Lore }
-public sealed record NamedJournalEntry(JournalNote Note,string Category);
+public enum JournalTopicKind { Person, Place, Enemy, Other }
+public sealed record JournalTopic(JournalTopicKind Kind, string Name, IReadOnlyList<string> Links);
+public sealed record NamedJournalEntry(JournalNote Note,string Category,JournalTopic? Topic=null);
 public sealed record JournalEntry(JournalNote Note,JournalCategory Category);
 
 /// <summary>Journal organization is kept in the build's optional journal facts, preserving the strict note/workspace shape.</summary>
@@ -37,7 +39,7 @@ public static class JournalRules
     }
     public static IReadOnlyList<string> CategoryNames(CharacterState character)=>Categories.OrderBy(c=>c==JournalCategory.Notes?99:(int)c).Select(c=>c.ToString()).Concat(ReadCustom(character).Categories).ToList().AsReadOnly();
     public static IReadOnlyList<NamedJournalEntry> NamedEntries(CharacterState character)
-    {var custom=ReadCustom(character);return Entries(character).Select(entry=>new NamedJournalEntry(entry.Note,custom.Notes.GetValueOrDefault(entry.Note.Id,entry.Category.ToString()))).ToList().AsReadOnly();}
+    {var custom=ReadCustom(character);return Entries(character).Select(entry=>new NamedJournalEntry(entry.Note,custom.Notes.GetValueOrDefault(entry.Note.Id,entry.Category.ToString()),character.Build?.JournalTopics?.GetValueOrDefault(entry.Note.Id))).ToList().AsReadOnly();}
     private static CharacterState WriteCustom(CharacterState character,CustomJournal custom)
     {
         if(custom.Categories.Count==0&&character.Build?.CustomJournal is null)return character;
@@ -110,7 +112,51 @@ public static class JournalRules
         if(archived)ids.Add(noteId);else ids.Remove(noteId);
         updated=updated with{Build=(updated.Build??new()) with{ArchivedJournalNotes=[..ids.Order(StringComparer.Ordinal)]}};WorkspaceRules.Validate(updated);return updated;
     }
-    public static void ValidateMetadata(CharacterState character){_ = Read(character);_ = ReadCustom(character);_ = ArchivedNoteIds(character);}
+    public static CharacterState AddTopicNote(CharacterState character, string title, string text, JournalTopic? topic)
+    {
+        var category = topic?.Kind switch
+        {
+            JournalTopicKind.Person => JournalCategory.Friends,
+            JournalTopicKind.Place => JournalCategory.Locations,
+            JournalTopicKind.Enemy => JournalCategory.Foes,
+            _ => JournalCategory.Notes
+        };
+        var updated = Add(character, title, text, category);
+        return SetTopic(updated, updated.Notes[^1].Id, topic);
+    }
+
+    public static CharacterState EditTopicNote(CharacterState character, string noteId, string title, string text, string category, JournalTopic? topic)
+        => SetTopic(Edit(character, noteId, title, text, category), noteId, topic);
+
+    private static CharacterState SetTopic(CharacterState character, string noteId, JournalTopic? topic)
+    {
+        if (topic is null && character.Build?.JournalTopics?.ContainsKey(noteId) != true) return character;
+        var build = character.Build ?? new();
+        var topics = new Dictionary<string, JournalTopic>(build.JournalTopics ?? [], StringComparer.Ordinal);
+        if (topic is null) topics.Remove(noteId);
+        else topics[noteId] = topic with { Name = topic.Name.Trim(), Links = topic.Links.ToArray() };
+        var updated = character with { Build = build with { JournalTopics = topics.Count == 0 ? null : topics } };
+        WorkspaceRules.Validate(updated);
+        return updated;
+    }
+
+    public static void ValidateMetadata(CharacterState character)
+    {
+        _ = Read(character); _ = ReadCustom(character); _ = ArchivedNoteIds(character);
+        if (character.Build?.JournalTopics is not { } topics) return;
+        var notes = character.Notes.Select(note => note.Id).ToHashSet(StringComparer.Ordinal);
+        if (topics.Count > notes.Count) throw new ArgumentException("Journal subjects must belong to existing notes.");
+        foreach (var (id, topic) in topics)
+        {
+            if (!notes.Contains(id) || topic is null || !Enum.IsDefined(topic.Kind) ||
+                string.IsNullOrWhiteSpace(topic.Name) || topic.Name.Length > 100 ||
+                topic.Name != topic.Name.Trim() || topic.Name.Any(char.IsControl))
+                throw new ArgumentException("Enter a subject name of up to 100 characters and choose its type.");
+            if (topic.Links is null || topic.Links.Count > 12 || topic.Links.Distinct().Count() != topic.Links.Count ||
+                topic.Links.Any(link => link is null || link == id || !notes.Contains(link)))
+                throw new ArgumentException("Link up to 12 different notes from this character's journal.");
+        }
+    }
     public static IReadOnlyList<JournalEntry> Entries(CharacterState character)
     {
         var categories=Read(character);

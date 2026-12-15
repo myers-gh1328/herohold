@@ -50,6 +50,7 @@ window.heroholdUi = (() => {
     function download(name, mediaType, base64) { const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0)); const blob = new Blob([bytes], { type: mediaType }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     function selectedCharacter() { try { const current = sessionStorage.getItem('folio.selectedCharacter'); if (current) return current; } catch { } try { return localStorage.getItem('folio.selectedCharacter') || ''; } catch { return ''; } }
     function rememberCharacter(id) { try { sessionStorage.setItem('folio.selectedCharacter', id); } catch { } try { localStorage.setItem('folio.selectedCharacter', id); } catch { } }
-    return { closeMenus, initializeTheme, applyTheme, openDialog, closeDialog, showCalculation, hideCalculation, download, selectedCharacter, rememberCharacter };
+    function focusJournalNote(id) { document.querySelector(`[data-note-id="${CSS.escape(id)}"]`)?.focus(); }
+    return { focusJournalNote, closeMenus, initializeTheme, applyTheme, openDialog, closeDialog, showCalculation, hideCalculation, download, selectedCharacter, rememberCharacter };
 })();
 window.heroholdUi.initializeTheme();

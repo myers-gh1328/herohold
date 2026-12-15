@@ -100,6 +100,10 @@ public sealed class CharacterRows
         rows.Names(0, Self, "custom_journal_categories", b.CustomJournal?.Categories);
         rows.Pairs(0, Self, "custom_journal_notes", b.CustomJournal?.Notes.Select(p => ((string?)p.Key, (string?)p.Value, (int?)null)));
         rows.Names(0, Self, "archived_journal_notes", b.ArchivedJournalNotes);
+        rows.Pairs(0, Self, "journal_topics", b.JournalTopics?.Select(item =>
+            ((string?)item.Key, (string?)item.Value.Name, (int?)item.Value.Kind)));
+        foreach (var (noteId, topic) in b.JournalTopics ?? [])
+            rows.Names(0, "journal:" + noteId, "links", topic.Links);
         var manual = b.ManualFacts;
         rows.Names(0, Self, "manual.tool_proficiencies", manual?.ToolProficiencies);
         rows.Names(0, Self, "manual.armor_proficiencies", manual?.ArmorProficiencies);
@@ -474,6 +478,9 @@ public sealed class CharacterRows
             ClassTracksVersion = c.ClassTracksVersion, InitialClassTrackId = c.InitialClassTrackId,
             Journal = c.JournalVersion is { } journalVersion ? new JournalCategoryFacts { Version = journalVersion, Categories = TextMap(0, Self, "journal_categories") ?? new(StringComparer.Ordinal) } : null,
             CustomJournal = c.CustomJournalVersion is { } customVersion ? new CustomJournalFacts { Version = customVersion, Categories = NamesOf(0, Self, "custom_journal_categories") ?? [], Notes = TextMap(0, Self, "custom_journal_notes") ?? new(StringComparer.Ordinal) } : null,
+            JournalTopics = PairsOf(0, Self, "journal_topics")?.ToDictionary(
+                row => row.Key!, row => new JournalTopic((JournalTopicKind)row.Number!.Value, row.Value!, NamesOf(0, "journal:" + row.Key, "links") ?? []),
+                StringComparer.Ordinal),
             ArchivedJournalNotes = NamesOf(0, Self, "archived_journal_notes"), JournalCleanupV1 = c.JournalCleanupV1,
             ManualFacts = c.HasManualFacts ? new ManualBuildFacts
             {

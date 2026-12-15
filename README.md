@@ -151,3 +151,28 @@ Increase `revision` when changing a pack. Herohold retains installed revisions s
 characters continue to use the options they selected. Back up the `.custom-options.json` file next
 to the character database along with the database. When sharing a character with custom options,
 share the original pack and have the recipient import the same revision before importing the character.
+
+## Journal subjects and optional AI
+
+Open **Journal → Add subject note** to file a dated note about a person, place,
+enemy, or other subject. Use the same name and type to group notes in **Browse
+subjects**. Link related notes when adding or editing an entry. Subject notes work
+with no model configured.
+
+Set these environment variables on the Herohold server to use your own
+OpenAI-compatible model. The base URL should point to the API root that serves
+`models` and `chat/completions`.
+
+```sh
+export Herohold__JournalAI__Enabled=true
+export Herohold__JournalAI__BaseUrl=http://127.0.0.1:8080/v1
+export Herohold__JournalAI__Model=your-model-id
+# Optional for a provider that requires authentication
+export Herohold__JournalAI__ApiKey=your-api-key
+```
+
+Restart Herohold after changing the configuration. The assistant buttons appear
+when the endpoint reports the configured model. **Draft with AI** sends your
+instruction and prepares an editable note. **Ask AI** also sends a summary of
+the active sheet and matching note excerpts. The Journal shows the configured
+destination before sending. Review drafts and save them explicitly.

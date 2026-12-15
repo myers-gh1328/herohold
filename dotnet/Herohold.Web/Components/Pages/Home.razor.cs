@@ -128,7 +128,8 @@ public partial class Home
         }
     }
     private void SessionChanged() => _ = InvokeAsync(() => { var key=Session.Workflow?.Stamp??""; if(key!=WorkflowKey) { WorkflowKey=key; if(key.Length>0)ShowWorkflow=true; } StateHasChanged(); });
-    private async Task Navigate(string view) { await CloseMenus(); if(view=="journal"){await JS.InvokeVoidAsync("heroholdUi.openDialog","journal-sheet-dialog");return;} View = view; ShowWorkflow=false; if (view == "library") { await CloseDialog("app-drawer"); await Session.RefreshLibraryAsync(); } }
+    private JournalPanel? Journal;
+    private async Task Navigate(string view) { await CloseMenus(); if(view=="journal"){await JS.InvokeVoidAsync("heroholdUi.openDialog","journal-sheet-dialog");if(Journal is not null)await Journal.RefreshAssistantAsync();return;} View = view; ShowWorkflow=false; if (view == "library") { await CloseDialog("app-drawer"); await Session.RefreshLibraryAsync(); } }
     private async Task Reload() { await CloseMenus(); await Session.ReloadAsync(); }
     private async Task ChangeTheme(ChangeEventArgs e)
     {

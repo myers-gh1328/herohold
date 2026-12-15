@@ -22,6 +22,40 @@ public sealed class JournalSessionTests
         }
         finally{if(Directory.Exists(folder))Directory.Delete(folder,true);}
     }
+    [TestMethod]
+    public async Task NamedSubjectsAndLinksSurviveStorageAndCharacterExport()
+    {
+        var directory = Directory.CreateTempSubdirectory("herohold-journal-topics-");
+        try
+        {
+            var session = new WorkspaceSession(TestStores.Open(directory.FullName));
+            await session.InitializeAsync();
+            var owner = session.Character!.Id;
+            await session.AddTopicNoteAsync("North Gate", "The guards change at dusk.", new(JournalTopicKind.Place, "North Gate", []), owner);
+            var gate = session.Character!.Notes.Single(note => note.Title == "North Gate");
+            await session.AddTopicNoteAsync("Captain Voss", "Met the captain at the gate.", new(JournalTopicKind.Person, "Captain Voss", [gate.Id]), owner);
+            var captain = session.Character!.Notes.Single(note => note.Title == "Captain Voss");
+            await session.AddTopicNoteAsync("Bad link", "Invalid target", new(JournalTopicKind.Enemy, "Other", ["missing"]), owner);
+            Assert.IsNotNull(session.Error);
+            Assert.IsFalse(session.Character!.Notes.Any(note => note.Title == "Bad link"));
+            await session.ReloadAsync();
+
+            var exported = WorkspaceProjection.ToCanonical(session.Character!);
+            var projected = TestStores.Restored(CanonicalCharacterRules.Migrate(exported));
+            foreach (var character in new[] { session.Character!, projected })
+            {
+                var entries = JournalRules.NamedEntries(character);
+                var subject = entries.Single(entry => entry.Note.Id == captain.Id).Topic;
+                Assert.IsNotNull(subject);
+                Assert.AreEqual(JournalTopicKind.Person, subject.Kind);
+                Assert.AreEqual("Captain Voss", subject.Name);
+                CollectionAssert.AreEqual(new[] { gate.Id }, subject.Links.ToArray());
+                Assert.AreEqual(JournalTopicKind.Place, entries.Single(entry => entry.Note.Id == gate.Id).Topic?.Kind);
+            }
+        }
+        finally { directory.Delete(recursive: true); }
+    }
+
     [TestMethod] public async Task AStaleCircuitOrWrongCharacterCannotOverwriteTheSavedJournal()
     {
         var folder=Path.Combine(Path.GetTempPath(),"herohold-journal-conflict-"+Guid.NewGuid().ToString("N"));

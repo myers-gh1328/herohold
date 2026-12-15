@@ -1,0 +1,60 @@
+<label class="field">
+    Subject type
+    <select value="@(Topic?.Kind.ToString() ?? "")" @onchange="ChangeKind" disabled="@Disabled">
+        <option value="">General note</option>
+        @foreach (var kind in Enum.GetValues<JournalTopicKind>())
+        {
+            <option value="@kind">@kind</option>
+        }
+    </select>
+</label>
+@if (Topic is { } topic)
+{
+    <label class="field">
+        Subject name
+        <input maxlength="100" value="@topic.Name" @oninput="ChangeName" list="@suggestionsId" disabled="@Disabled" />
+    </label>
+    <datalist id="@suggestionsId">
+        @foreach (var name in Entries.Where(entry => entry.Topic?.Kind == topic.Kind).Select(entry => entry.Topic!.Name).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            <option value="@name"></option>
+        }
+    </datalist>
+    @if (Entries.Any(entry => entry.Note.Id != ExcludeNoteId))
+    {
+        <details>
+            <summary>Link related notes</summary>
+            @foreach (var entry in Entries.Where(entry => entry.Note.Id != ExcludeNoteId))
+            {
+                var id = entry.Note.Id;
+                <label class="field">
+                    <span><input type="checkbox" checked="@topic.Links.Contains(id)" @onchange="args => ChangeLink(id, args)" disabled="@(Disabled || topic.Links.Count >= 12 && !topic.Links.Contains(id))" /> @entry.Note.Title · @entry.Note.CreatedAt.ToString("d MMM yyyy")</span>
+                </label>
+            }
+        </details>
+    }
+}
+
+@code {
+    [Parameter] public JournalTopic? Topic { get; set; }
+    [Parameter] public EventCallback<JournalTopic?> TopicChanged { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<NamedJournalEntry> Entries { get; set; } = [];
+    [Parameter] public string? ExcludeNoteId { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    private readonly string suggestionsId = $"journal-subject-{Guid.NewGuid():N}";
+
+    private Task ChangeKind(ChangeEventArgs args) => TopicChanged.InvokeAsync(
+        Enum.TryParse<JournalTopicKind>(args.Value?.ToString(), out var kind) && Enum.IsDefined(kind)
+            ? new JournalTopic(kind, Topic?.Name ?? "", Topic?.Links ?? []) : null);
+
+    private Task ChangeName(ChangeEventArgs args) =>
+        TopicChanged.InvokeAsync(Topic is { } topic ? topic with { Name = args.Value?.ToString() ?? "" } : null);
+
+    private Task ChangeLink(string id, ChangeEventArgs args)
+    {
+        if (Topic is not { } topic) return Task.CompletedTask;
+        var links = topic.Links.Where(link => link != id);
+        if (args.Value is true) links = links.Append(id);
+        return TopicChanged.InvokeAsync(topic with { Links = links.Take(12).ToArray() });
+    }
+}
