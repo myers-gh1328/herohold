@@ -173,6 +173,6 @@ export Herohold__JournalAI__ApiKey=your-api-key
 
 Restart Herohold after changing the configuration. The assistant buttons appear
 when the endpoint reports the configured model. **Draft with AI** sends your
-instruction and prepares an editable note. **Ask AI** also sends a summary of
+instruction and prepares an editable note. **Ask Herohold** also sends a summary of
 the active sheet and matching note excerpts. The Journal shows the configured
 destination before sending. Review drafts and save them explicitly.
