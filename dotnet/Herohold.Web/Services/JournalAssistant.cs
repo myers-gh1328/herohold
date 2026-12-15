@@ -1,5 +1,5 @@
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Herohold.Core;
@@ -156,11 +156,13 @@ public sealed class JournalAssistant : IDisposable
             throw new InvalidOperationException("The configured model server is unavailable.");
         try
         {
-            using var response = await client.PostAsJsonAsync(new Uri(endpoint, "chat/completions"), new
+            var json = JsonSerializer.Serialize(new
             {
                 model, max_tokens = 400, temperature = 0,
                 messages = new[] { new { role = "system", content = prompt }, new { role = "user", content = input } }
-            }, cancellationToken);
+            });
+            using var body = new StringContent(json, Encoding.UTF8, "application/json");
+            using var response = await client.PostAsync(new Uri(endpoint, "chat/completions"), body, cancellationToken);
             response.EnsureSuccessStatusCode();
             using var document = await ReadJson(response, cancellationToken);
             var content = document.RootElement.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString()?.Trim();
