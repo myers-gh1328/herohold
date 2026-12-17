@@ -139,7 +139,7 @@ public sealed class CharacterWorkflowTests
         Assert.AreEqual("Fifty feet of hempen rope.",cut.Find("#equipment-dialog textarea").GetAttribute("value")??cut.Find("#equipment-dialog textarea").TextContent);
         Assert.IsTrue(cut.Find("#item-unit-weight").HasAttribute("disabled"));
         cut.Find("#item-name").Input("Fictional Moonrope");Assert.AreEqual("Fictional Moonrope",cut.Find("#item-name").GetAttribute("value"));
-        StringAssert.Contains(cut.Find("[data-testid=item-catalog-note]").TextContent,"enter a custom item");
+        StringAssert.Contains(cut.Find("[data-testid=item-catalog-note]").TextContent,"add a custom item");
         Assert.IsFalse(cut.Find("#equipment-dialog textarea").HasAttribute("disabled"),"A custom item's text is the player's.");
         Assert.IsFalse(cut.Find("#equipment-dialog .button.primary").HasAttribute("disabled"));
     }
