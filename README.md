@@ -68,6 +68,41 @@ The rules catalogs and the official character sheet are Wizards of the Coast con
 Without them the app does not start and PDF export reports the missing sheet. The solution still
 builds; tests that need these files are tagged `[TestCategory("RulesData")]`.
 
+### Bring your own rules bundle
+
+The current importer accepts a directory containing the normalized and raw JSON
+catalogs in the layout above. It validates the same parsers used by the running
+app. It does not convert arbitrary raw catalogs or PDFs.
+
+With the .NET 11 SDK installed, run:
+
+```sh
+dotnet run --project dotnet/Herohold.Web -- validate-rules /path/to/content
+dotnet run --project dotnet/Herohold.Web -- import-rules /path/to/content .
+```
+
+Import creates the destination's data directory only after validation succeeds.
+If the destination already has data, use a separate empty directory and
+configure `Herohold:RepositoryRoot` to point there. Supply content you have
+permission to use.
+
+### Local Docker Compose
+
+Install Docker with Compose. After importing the rules into the checkout, run:
+
+```sh
+docker compose up --build -d
+```
+
+Open http://127.0.0.1:8510. The named volume retains characters across container
+restarts. The application listens on a dedicated container network; if its
+subnet overlaps an existing network, change the network, static IP and listener
+together. The published port is local to the machine.
+
+The SRD starter catalog is still under development. The commands above require
+a user-supplied bundle today. PDF export additionally requires a user-supplied
+fillable sheet. See the Container section for its optional runtime mount.
+
 ## Test
 
 ```sh
@@ -208,3 +243,12 @@ The default listener is loopback. For a private container network, set
 and set `Herohold__AllowLan=true`. Restrict access to trusted clients. Set
 `AllowedHosts` and `Herohold__TrustedOrigins` to the exact hosts and origins
 of any trusted reverse proxy. The proxy must support WebSockets.
+
+
+## License
+
+Herohold application code is available under the MIT license. Third-party
+dependencies and assets retain their respective licenses. User-provided rules
+and character sheet files have their own terms and are excluded from releases.
+The planned starter catalog will use permitted SRD 5.2.1 content with its own
+CC BY 4.0 attribution. See the [official SRD](https://www.dndbeyond.com/srd).

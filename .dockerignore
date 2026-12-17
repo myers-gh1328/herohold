@@ -1,5 +1,6 @@
 **
 !global.json
+!LICENSE
 !dotnet/
 !dotnet/Herohold.Core/**
 !dotnet/Herohold.Rules/**

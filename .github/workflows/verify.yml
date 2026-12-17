@@ -60,6 +60,7 @@ jobs:
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}:sha-$GITHUB_SHA"
           echo "IMAGE=$image" >> "$GITHUB_ENV"
+          docker compose config --quiet
           docker build -t "$image" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" .
           echo '{"version":1,"operation":"probe"}' | docker run --rm -i --network none --entrypoint /app/pdf-worker/Herohold.PdfWorker "$image" | grep -q pdf_unsupported_operation
       - name: Publish the tested image

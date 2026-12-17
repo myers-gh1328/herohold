@@ -12,6 +12,9 @@ public static class HeroholdServiceRegistration
 {
     public static IServiceCollection AddHeroholdRules(this IServiceCollection services, string repositoryRoot, string pdfWorkerAssembly, string? customOptionPath = null)
     {
+        var missing = RulesContentCommand.CatalogFiles.Where(file => !File.Exists(Path.Combine(repositoryRoot, file))).ToArray();
+        if (missing.Length > 0)
+            throw new InvalidOperationException("Rules content is incomplete. Run validate-rules on your content directory. Missing files: " + string.Join(", ", missing));
         var catalogDirectory = Path.Combine(repositoryRoot, "data", "imported", "5etools");
         var rawDirectory = Path.Combine(repositoryRoot, "data", "raw", "5etools");
         string ReadCatalog(string file) => File.ReadAllText(Path.Combine(catalogDirectory, file + ".json"));
