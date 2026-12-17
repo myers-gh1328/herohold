@@ -292,6 +292,10 @@ public static partial class WorkspaceProjection
             AttackActionCount = c.AttackActionCount is >= 1 and <= 4 ? c.AttackActionCount : null,
             FeatureDetails = details, FeatureDescriptions = [], SpeciesTraits = traits, OriginFeats = origins,
             Senses = [.. c.Senses.Where(s => s.Type.Length > 0).Select(s => s with { Sources = [.. s.Sources] })], ArmorClass = c.Armor, SpellcastingSources = [.. c.CastingSources],
+            MovementModes = [.. new[]{("Climb", "climb_speed"), ("Swim", "swim_speed")}
+                .Where(mode => c.DerivedResources.TryGetValue(mode.Item2, out var value) && value.Number is not null)
+                .Select(mode => new MovementMode { Kind = mode.Item1, Speed = c.DerivedResources[mode.Item2].Number!.Value, Source = "Class feature" })],
+            WalkSpeedCalculation = new(c.Speed, [new("Species base speed", c.BaseSpeed), .. c.SpeedTerms.Where(term => term.Applies).Select(term => new CalculationTerm(term.Name, term.Amount))]),
             Size = c.Size, AbilityAdjustmentBonuses = Enum.GetValues<Ability>().Where(c.AdjustmentBonuses.ContainsKey).ToDictionary(a => a, a => c.AdjustmentBonuses[a]),
             Languages = [.. c.Languages.Where(s => !string.IsNullOrWhiteSpace(s)).Distinct(StringComparer.OrdinalIgnoreCase)],
             ArmorProficiencies = Profile("armor_proficiencies"), WeaponProficiencies = Profile("weapon_proficiencies"), ToolProficiencies = Profile("tool_proficiencies"),

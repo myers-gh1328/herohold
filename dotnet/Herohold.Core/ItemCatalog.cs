@@ -61,7 +61,7 @@ public static class ItemLinking
     /// charges, effects, defenses, or a different weapon) stays homebrew so nothing it does is lost.
     /// </summary>
     public static bool FitsOfficial(EquipmentItem item, CatalogItem official)
-        => item.AttackBonus == 0 && item.DamageBonus == 0 && item.ModifierBonuses.Count == 0 && item.Defenses.Count == 0
+        => item.AttackBonus == 0 && item.DamageBonus == 0 && item.AbilityScoreBonuses.Count == 0 && item.ModifierBonuses.Count == 0 && item.Defenses.Count == 0
            && item.PassiveEffects.Count == 0 && item.UseEffects.Count == 0 && item.Charges is null
            && (item.BaseWeapon.Length == 0 || string.Equals(item.BaseWeapon, official.Definition.Name, StringComparison.OrdinalIgnoreCase))
            && (item.HealingDice is null || item.HealingDice == official.Definition.HealingDice && item.HealingBonus == official.Definition.HealingBonus)

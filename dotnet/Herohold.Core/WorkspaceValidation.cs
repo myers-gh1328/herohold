@@ -35,7 +35,8 @@ internal static partial class WorkspaceValidation
         {
             Text(item.Name, 200, true); Text(item.Description, 10000); Text(item.CatalogItemId, 200); Text(item.ScrollSpell, 200);
             if (item.Quantity is < 0 or > 100000 || !item.Carried&&(item.Equipped||item.Attuned) || item.Quantity == 0 && (item.Equipped || item.Attuned)
-                || item.Attuned && !item.RequiresAttunement || item.ModifierBonuses is null
+                || item.Attuned && !item.RequiresAttunement || item.AbilityScoreBonuses is null
+                || item.AbilityScoreBonuses.Any(x => !Enum.IsDefined(x.Key) || x.Value is < -30 or > 30) || item.ModifierBonuses is null
                 || item.ModifierBonuses.Any(x => !Enum.IsDefined(x.Key) || x.Value is < -30 or > 30))
                 throw new ArgumentException("An inventory quantity, activation, or modifier is invalid.");
         }

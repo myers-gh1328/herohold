@@ -8,11 +8,12 @@ else if(Character.Effects.Count>0)
     <div class="effect-list">
         @foreach (var effect in Character.Effects)
         {
-            <div class="tracked-effect"><div><strong class="context-chip">@effect.Name</strong>@if(effect.Concentration) { <span class="tag source">Concentration</span> }<p class="small muted">@effect.Source @if(effect.RemainingRounds is int rounds) { <span>· @rounds round@(rounds == 1 ? "" : "s") remaining</span> } else { <span>· Until ended</span> }</p>@if(!string.IsNullOrWhiteSpace(effect.Note)) { <p class="small muted">@effect.Note</p> }</div><button class="text-link" aria-label="@($"End {effect.Name}")" @onclick="() => OnRemove.InvokeAsync(effect.Id)">End</button></div>
+            <div class="tracked-effect"><div><strong class="context-chip">@effect.Name</strong>@if(effect.Concentration) { <span class="tag source">Concentration</span> }<p class="small muted">@effect.Source @if(effect.RemainingRounds is int rounds) { <span>· @rounds round@(rounds == 1 ? "" : "s") remaining</span> } else { <span>· Until ended</span> }</p>@if(effect.AbilityScoreAdjustments.Count>0){<p class="small muted">@string.Join(" · ",effect.AbilityScoreAdjustments.Select(x=>$"{x.Key} score {Signed(x.Value)}"))</p>}@if(!string.IsNullOrWhiteSpace(effect.Note)) { <p class="small muted">@effect.Note</p> }</div><button class="text-link" aria-label="@($"End {effect.Name}")" @onclick="() => OnRemove.InvokeAsync(effect.Id)">End</button></div>
         }
     </div>
 }
 @code {
+    private static string Signed(int value)=>value>=0?"+"+value:value.ToString();
     [Parameter, EditorRequired] public CharacterState Character { get; set; } = default!;
     [Parameter] public EventCallback<string> OnRemove { get; set; }
 }

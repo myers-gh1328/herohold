@@ -13,7 +13,7 @@ public partial class Home
     [Inject] private IServiceProvider Services { get; set; } = default!;
     private HeroholdFeatures Features => Services.GetService(typeof(HeroholdFeatures)) as HeroholdFeatures ?? HeroholdFeatures.Default;
     /// <summary>Combat screens show only when the feature is on and the character is in combat.</summary>
-    private bool CombatActive(CharacterState c) => Features.Combat && c.Combat.Enabled;
+    private bool CombatActive(CharacterState c) => c.Combat.Enabled && (Features.Combat || c.Combat.EncounterActive);
     private string Theme { get; set; } = "system";
     private string SpellSearch { get; set; } = "";
     private string SpellLevelFilter { get; set; } = "all";

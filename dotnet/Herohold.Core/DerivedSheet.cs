@@ -20,6 +20,8 @@ public sealed record DerivedSheet
     public List<string> OriginFeats { get; init; } = [];
     public List<CharacterSense> Senses { get; init; } = [];
     public ArmorClassDetail? ArmorClass { get; init; }
+    public Calculation WalkSpeedCalculation { get; init; } = new(0, []);
+    public List<MovementMode> MovementModes { get; init; } = [];
     public List<SpellcastingSource> SpellcastingSources { get; init; } = [];
     /// <summary>The spellbook the sheet shows, including spells the rules add automatically.</summary>
     public List<string> Spellbook { get; init; } = [];

@@ -37,6 +37,7 @@ public sealed record EquipmentItem
     public string ThrownDamageType { get; init; } = string.Empty;
     public int AttackBonus { get; init; }
     public int DamageBonus { get; init; }
+    public Dictionary<Ability, int> AbilityScoreBonuses { get; init; } = [];
     public Dictionary<Ability, int> ModifierBonuses { get; init; } = [];
     public List<DamageDefense> Defenses { get; init; } = [];
     public List<ActiveEffect> PassiveEffects { get; init; } = [];
@@ -72,6 +73,7 @@ public sealed record ActiveEffect
     public string Note { get; init; } = string.Empty;
     public int? RemainingRounds { get; init; }
     public bool Concentration { get; init; }
+    public Dictionary<Ability, int> AbilityScoreAdjustments { get; init; } = [];
 }
 
 public sealed record CharacterState

@@ -7,6 +7,7 @@ public sealed record AllyLink(AllySource Source, string Id, AllyRole Role)
 {
     public string? PlayerName { get; init; }
     public bool IsNpc { get; init; }
+    public bool IsDead { get; init; }
 }
 
 public static class AllyLinks

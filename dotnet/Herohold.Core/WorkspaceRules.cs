@@ -119,6 +119,8 @@ public static class WorkspaceRules
         if (effect.Name.Length > 200 || effect.Source is null || effect.Source.Length > 500 || effect.Note is null || effect.Note.Length > 2000)
             throw new ArgumentException("Effect text is too long or missing.");
         if (effect.RemainingRounds is <= 0 or > 10000) throw new ArgumentOutOfRangeException(nameof(effect), "Counted effects need 1–10,000 remaining rounds; use manual duration otherwise.");
+        if (effect.AbilityScoreAdjustments is null || effect.AbilityScoreAdjustments.Any(x => !Enum.IsDefined(x.Key) || x.Value is < -30 or > 30))
+            throw new ArgumentException("Ability score adjustments must be between −30 and 30.", nameof(effect));
         var updated = DomainCopy.Clone(c);
         if (updated.Effects.Any(x => x.Id == effect.Id)) throw new ArgumentException("That effect ID already exists.");
         if (effect.Concentration && updated.CurrentHp == 0) throw new ArgumentException("Concentration cannot be started at zero HP; resolve recovery from unconsciousness first.");

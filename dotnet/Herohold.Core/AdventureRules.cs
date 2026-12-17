@@ -6,7 +6,7 @@ public static class AdventureRules
     public static CarryingSummary Carrying(CharacterState c)
     {
         var multiplier=SheetRules.Profile(c).Size?.Trim().ToLowerInvariant() switch{"tiny"=>.5m,"large"=>2m,"huge"=>4m,"gargantuan"=>8m,_=>1m};
-        var capacity=c.Sheet.Adventure.CapacityOverrideLb??15m*c.AbilityScores.GetValueOrDefault(Ability.Strength,10)*multiplier;
+        var capacity=c.Sheet.Adventure.CapacityOverrideLb??15m*CharacterCalculations.EffectiveAbilityScore(c,Ability.Strength)*multiplier;
         var items=c.Equipment.Where(i=>i.Carried&&i.Quantity>0).ToList();
         var weight=items.Sum(i=>(i.UnitWeightLb??0)*i.Quantity);
         if(c.Sheet.Adventure.CarryCoins&&!SheetRules.HasUnresolvedCoins(c)){var coins=SheetRules.Purse(c);weight+=((decimal)coins.Cp+coins.Sp+coins.Ep+coins.Gp+coins.Pp)/50;}
@@ -28,7 +28,9 @@ public static class AdventureRules
 
     public static IReadOnlyList<MovementMode> Movement(CharacterState c)
     {
-        var modes=c.Sheet.Adventure.Movement.Select(m=>m with{}).ToList();
+        var modes=c.Derived.MovementModes.Select(m=>m with{}).ToList();
+        foreach(var mode in c.Sheet.Adventure.Movement)
+            if(!modes.Any(m=>m.Kind.Equals(mode.Kind,StringComparison.OrdinalIgnoreCase)))modes.Add(mode with{});
         if(c.Build?.ImportedMovementModes is {} imported)
             foreach(var (key,value) in imported)
                 if(value.Number is {} speed&&speed>=0&&speed<=10000&&!modes.Any(m=>m.Kind.Equals(key,StringComparison.OrdinalIgnoreCase)))

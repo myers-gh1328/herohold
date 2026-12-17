@@ -15,15 +15,29 @@ public static class CharacterCalculations
         return 2 + (level - 1) / 4;
     }
 
+    public static int EffectiveAbilityScore(CharacterState c,Ability ability)
+    {
+        if(!c.AbilityScores.TryGetValue(ability,out var score))throw new ArgumentException("The character must have a score for that ability.",nameof(ability));
+        var adjustment=c.Equipment.Where(item=>item.Quantity>0&&item.Equipped&&(!item.RequiresAttunement||item.Attuned))
+            .Sum(item=>item.AbilityScoreBonuses.GetValueOrDefault(ability))
+            +c.Effects.Sum(effect=>effect.AbilityScoreAdjustments.GetValueOrDefault(ability));
+        return Math.Clamp(score+adjustment,1,30);
+    }
+
     public static Calculation Ability(CharacterState c, Ability ability)
     {
         ArgumentNullException.ThrowIfNull(c);
         if (!Enum.IsDefined(ability) || !c.AbilityScores.TryGetValue(ability, out var score))
             throw new ArgumentException("The character must have a score for that ability.", nameof(ability));
-        var terms = new List<CalculationTerm> { new($"{ability} score {score}", AbilityModifier(score)) };
+        var active=c.Equipment.Where(item=>item.Quantity>0&&item.Equipped&&(!item.RequiresAttunement||item.Attuned)).ToArray();
+        var effectiveScore=EffectiveAbilityScore(c,ability);
+        var terms = new List<CalculationTerm>();
         if (c.Equipment.Select(x => x.Id).Distinct(StringComparer.Ordinal).Count() != c.Equipment.Count)
             throw new ArgumentException("Inventory item IDs must be unique.", nameof(c));
-        foreach (var item in c.Equipment.Where(x => x.Quantity > 0 && x.Equipped && (!x.RequiresAttunement || x.Attuned)))
+        var scoreAdjustment=effectiveScore-score;
+        terms.Add(new(scoreAdjustment==0?$"{ability} score {score}":$"Base {ability} score {score}",AbilityModifier(score)));
+        if(scoreAdjustment!=0)terms.Add(new($"Equipment and condition {ability} score adjustment ({(scoreAdjustment>=0?"+":"")}{scoreAdjustment})",AbilityModifier(effectiveScore)-AbilityModifier(score)));
+        foreach (var item in active)
             if (item.ModifierBonuses.TryGetValue(ability, out var value) && value != 0)
                 terms.Add(new($"{item.Name} · modifier bonus", value));
         AppendAdjustment(c, "ability:" + ability, terms);
@@ -35,6 +49,20 @@ public static class CharacterCalculations
     public static Calculation SpellAttack(CharacterState c,Ability ability)
     {var terms=Ability(c,ability).Terms.ToList();terms.Add(new("Spell attack proficiency",ProficiencyBonus(c.Level)));AppendExhaustion(c,terms);return Sum(terms);}
     public static int Speed(CharacterState c)=>Math.Max(0,c.Speed-5*c.Exhaustion);
+    public static Calculation SpeedCalculation(CharacterState c)
+    {
+        var baseCalculation=c.Derived.WalkSpeedCalculation;
+        if(baseCalculation.Total==0&&c.Speed>0)baseCalculation=new(c.Speed,[new("Recorded walking speed",c.Speed)]);
+        var terms=baseCalculation.Terms.ToList();
+        if(c.Exhaustion>0)terms.Add(new("Exhaustion",-5*c.Exhaustion));
+        return new(Speed(c),terms);
+    }
+    public static Calculation MovementSpeedCalculation(CharacterState c,MovementMode mode)
+    {
+        if(mode.Source.Equals("Class feature",StringComparison.OrdinalIgnoreCase)&&mode.Kind is "Climb" or "Swim")
+            return SpeedCalculation(c) with{Total=mode.Speed};
+        return new(mode.Speed,[new(string.IsNullOrWhiteSpace(mode.Source)?$"Recorded {mode.Kind.ToLowerInvariant()} speed":mode.Source,mode.Speed)]);
+    }
     private static void AppendExhaustion(CharacterState c,List<CalculationTerm> terms)
     {if(c.Exhaustion>0)terms.Add(new("Exhaustion · level "+c.Exhaustion,-2*c.Exhaustion));}
 

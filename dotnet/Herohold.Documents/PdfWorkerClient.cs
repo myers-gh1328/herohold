@@ -33,8 +33,8 @@ public sealed class PdfWorkerClient(string workerAssemblyPath,TimeSpan? timeout=
             await Slots.WaitAsync(deadline.Token);acquired=true;
             var path=Path.GetFullPath(workerAssemblyPath);
             if(!File.Exists(path))throw new PdfFormatException("pdf_worker_unavailable","The PDF service is unavailable.");
-            var start=new ProcessStartInfo("dotnet"){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardInputEncoding=new UTF8Encoding(false),StandardOutputEncoding=new UTF8Encoding(false),StandardErrorEncoding=new UTF8Encoding(false),WorkingDirectory=Path.GetDirectoryName(path)!};
-            start.ArgumentList.Add(path);
+            var workerExecutable = Path.Combine(Path.GetDirectoryName(path)!, "Herohold.PdfWorker");
+            var start=new ProcessStartInfo(workerExecutable){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardInputEncoding=new UTF8Encoding(false),StandardOutputEncoding=new UTF8Encoding(false),StandardErrorEncoding=new UTF8Encoding(false),WorkingDirectory=Path.GetDirectoryName(path)!};
             start.Environment.Clear();
             foreach(var key in new[]{"PATH","DOTNET_ROOT","SystemRoot","WINDIR","TMPDIR","TMP","TEMP"})if(Environment.GetEnvironmentVariable(key) is {} value)start.Environment[key]=value;
             start.Environment["DOTNET_GCHeapHardLimit"]="10000000";start.Environment["DOTNET_EnableDiagnostics"]="0";

@@ -285,6 +285,7 @@ public sealed class ItemBonusRow
     public long Id { get; set; }
     public string ItemId { get; set; } = "";
     public int Position { get; set; }
+    public string Kind { get; set; } = "modifier";
     public string Ability { get; set; } = "";
     public int Value { get; set; }
 }

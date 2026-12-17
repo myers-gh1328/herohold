@@ -72,7 +72,7 @@ public static class SheetRules
     }
     public static CharacterState CloseInspirationWindows(CharacterState c)=>c with{Play=c.Play with{LastRoll=c.Play.LastRoll is{} roll?roll with{InspirationWindowId=null}:null,LastCast=c.Play.LastCast is{} cast?cast with{InspirationWindowId=null}:null}};
     internal static CharacterSheetState Clone(CharacterSheetState state)=>JsonSerializer.Deserialize<CharacterSheetState>(JsonSerializer.Serialize(state))!;
-    internal static EquipmentItem CloneItem(EquipmentItem item)=>item with{ModifierBonuses=new(item.ModifierBonuses),Defenses=item.Defenses.Select(d=>d with{}).ToList(),PassiveEffects=item.PassiveEffects.Select(e=>e with{}).ToList(),UseEffects=item.UseEffects.Select(e=>e with{}).ToList()};
+    internal static EquipmentItem CloneItem(EquipmentItem item)=>item with{AbilityScoreBonuses=new(item.AbilityScoreBonuses),ModifierBonuses=new(item.ModifierBonuses),Defenses=item.Defenses.Select(d=>d with{}).ToList(),PassiveEffects=item.PassiveEffects.Select(e=>e with{}).ToList(),UseEffects=item.UseEffects.Select(e=>e with{}).ToList()};
     public static CharacterState UpdateProfile(CharacterState c,CharacterProfile profile,int? experiencePoints)
     {
         ArgumentNullException.ThrowIfNull(profile);var result=DomainCopy.Clone(c) with{Sheet=c.Sheet with{Profile=Clone(c.Sheet with{Profile=profile}).Profile,ExperiencePoints=experiencePoints??c.Sheet.ExperiencePoints}};WorkspaceValidation.Character(result);return CloseInspirationWindows(result);

@@ -105,6 +105,7 @@ public sealed class CharacterRows
         rows.Pairs(0, Self, "ally_player_names", b.AllyLinks?.Where(link => link.PlayerName is not null)
             .Select(link => ((string?)$"{link.Source}:{link.Id}", link.PlayerName, (int?)null)));
         rows.Names(0, Self, "ally_npcs", b.AllyLinks?.Where(link => link.IsNpc).Select(link => $"{link.Source}:{link.Id}"));
+        rows.Names(0, Self, "ally_dead", b.AllyLinks?.Where(link => link.IsDead).Select(link => $"{link.Source}:{link.Id}"));
         rows.Pairs(0, Self, "journal_topics", b.JournalTopics?.Select(item =>
             ((string?)item.Key, (string?)item.Value.Name, (int?)item.Value.Kind)));
         foreach (var (noteId, topic) in b.JournalTopics ?? [])
@@ -283,7 +284,10 @@ public sealed class CharacterRows
     private void AddEffects(string id, int slot, string owner, List<ActiveEffect> effects)
     {
         foreach (var (e, i) in effects.Select((x, i) => (x, i)))
+        {
             Effects.Add(new() { CharacterId = id, Slot = slot, Owner = owner, Position = i, EffectId = e.Id, Name = e.Name, Source = e.Source, Note = e.Note, RemainingRounds = e.RemainingRounds, Concentration = e.Concentration });
+            Pairs(slot, "effect:" + e.Id, "ability_score_adjustments", e.AbilityScoreAdjustments.Select(p => ((string?)p.Key.ToString(), (string?)null, (int?)p.Value)));
+        }
     }
 
     private void AddResources(string id, int slot, string owner, List<ResourcePool> resources)
@@ -416,6 +420,7 @@ public sealed class CharacterRows
         var lists = Lists.ToLookup(l => (l.Slot, l.Owner, l.List));
         var allyNames = TextMap(0, Self, "ally_player_names");
         var npcAllies = NamesOf(0, Self, "ally_npcs")?.ToHashSet(StringComparer.Ordinal);
+        var deadAllies = NamesOf(0, Self, "ally_dead")?.ToHashSet(StringComparer.Ordinal);
         bool Has(int slot, string owner, string list) => lists.Contains((slot, owner, list));
         List<string>? NamesOf(int slot, string owner, string list) => Has(slot, owner, list) ? [.. lists[(slot, owner, list)].Where(l => l.Position >= 0).OrderBy(l => l.Position).Select(l => l.Value ?? "")] : null;
         List<int>? NumbersOf(int slot, string owner, string list) => Has(slot, owner, list) ? [.. lists[(slot, owner, list)].Where(l => l.Position >= 0).OrderBy(l => l.Position).Select(l => l.Number ?? 0)] : null;
@@ -489,7 +494,8 @@ public sealed class CharacterRows
                 new AllyLink(Enum.Parse<AllySource>(row.Key!), row.Value!, (AllyRole)row.Number!.Value)
                 {
                     PlayerName = allyNames?.GetValueOrDefault($"{row.Key}:{row.Value}"),
-                    IsNpc = npcAllies?.Contains($"{row.Key}:{row.Value}") == true
+                    IsNpc = npcAllies?.Contains($"{row.Key}:{row.Value}") == true,
+                    IsDead = deadAllies?.Contains($"{row.Key}:{row.Value}") == true
                 }).ToList(),
             JournalTopics = PairsOf(0, Self, "journal_topics")?.ToDictionary(
                 row => row.Key!, row => new JournalTopic((JournalTopicKind)row.Number!.Value, row.Value!, NamesOf(0, "journal:" + row.Key, "links") ?? []),
@@ -508,7 +514,7 @@ public sealed class CharacterRows
 
         List<DamageDefense> DefensesOf(string owner) => [.. Defenses.Where(d => d.Owner == owner).OrderBy(d => d.Position).Select(d => new DamageDefense { Kind = d.Kind, Type = d.Type, Source = d.Source, Note = d.Note })];
         List<ActiveEffect> EffectsOf(int slot, string owner) => [.. Effects.Where(e => e.Slot == slot && e.Owner == owner).OrderBy(e => e.Position)
-            .Select(e => new ActiveEffect { Id = e.EffectId, Name = e.Name, Source = e.Source, Note = e.Note, RemainingRounds = e.RemainingRounds, Concentration = e.Concentration })];
+            .Select(e => new ActiveEffect { Id = e.EffectId, Name = e.Name, Source = e.Source, Note = e.Note, RemainingRounds = e.RemainingRounds, Concentration = e.Concentration, AbilityScoreAdjustments = AbilityMap(slot, "effect:" + e.EffectId, "ability_score_adjustments") ?? [] })];
         List<ResourcePool> ResourcesOf(int slot, string owner) => [.. Resources.Where(r => r.Slot == slot && r.Owner == owner).OrderBy(r => r.Position)
             .Select(r => new ResourcePool { Id = r.PoolId, SourceId = r.SourceId, SourceKind = r.SourceKind, Name = r.Name, Remaining = r.Remaining, Maximum = r.Maximum,
                 Recovery = Enum.Parse<RecoveryRest>(r.Recovery), SlotLevel = r.SlotLevel, ShortRestRecoveryAmount = r.ShortRestRecoveryAmount })];

@@ -56,11 +56,11 @@ public sealed partial class WorkspaceSession(IWorkspaceStore repository, ICharac
     public Task AdjustQuantityAsync(string id, int delta) => MutateEquipment(c => WorkspaceRules.AdjustQuantity(c, id, delta));
     public Task SetEquipmentAsync(string id, bool equipped, bool attuned) => MutateEquipment(c => WorkspaceRules.SetEquipment(c, id, equipped, attuned));
     public Task AddNoteAsync(string title, string text) => Mutate(c => WorkspaceRules.AddNote(c, title, text));
-    public Task AddEffectAsync(string name, string source, string note, int? rounds, bool concentration) =>
+    public Task AddEffectAsync(string name, string source, string note, int? rounds, bool concentration, Dictionary<Ability,int>? abilityScoreAdjustments = null) =>
         Mutate(c => WorkspaceRules.AddEffect(c, new ActiveEffect
         {
             Id = Guid.NewGuid().ToString("N"), Name = name, Source = source, Note = note,
-            RemainingRounds = rounds, Concentration = concentration
+            RemainingRounds = rounds, Concentration = concentration, AbilityScoreAdjustments = abilityScoreAdjustments ?? []
         }));
     public Task RemoveEffectAsync(string id) => Mutate(c => WorkspaceRules.RemoveEffect(c, id));
     public Task AdvanceTurnAsync() => Mutate(WorkspaceRules.AdvanceTurn);

@@ -70,6 +70,7 @@ public sealed class HeroholdDbContext(DbContextOptions<HeroholdDbContext> option
             e.HasIndex(x => x.OwnerId);
         });
         ItemChild<ItemBonusRow>(model, "item_modifier_bonuses");
+        model.Entity<ItemBonusRow>().Property(x => x.Kind).HasDefaultValue("modifier");
         ItemChild<ItemDefenseRow>(model, "item_defenses");
         ItemChild<ItemEffectRow>(model, "item_effects");
         Child<ItemRow>(model, "character_items", e =>

@@ -60,7 +60,7 @@
             var name = ally.Name ?? "Unavailable entry";
             <article class="panel ally-card" @key="(ally.Link.Source, ally.Link.Id)">
                 <div class="panel-heading">
-                    <div><h3>@name</h3><p class="small muted">@ally.Details</p></div>
+                    <div><h3>@name @if (ally.Link.IsDead) { <span class="tag">Dead</span> }</h3><p class="small muted">@ally.Details</p></div>
                     <button class="text-link" type="button" disabled="@Session.IsBusy" @onclick="() => UnlinkAsync(ally.Link, owner.Id)">Unlink</button>
                 </div>
                 <label class="field">Relationship for @name
@@ -72,6 +72,10 @@
                 <label class="inline-option">
                     <input type="checkbox" checked="@ally.Link.IsNpc" @onchange="args => ChangeNpc(ally.Link, owner.Id, args)"
                            disabled="@Session.IsBusy" /> NPC
+                </label>
+                <label class="inline-option">
+                    <input type="checkbox" checked="@ally.Link.IsDead" @onchange="args => ChangeDead(ally.Link, owner.Id, args)"
+                           disabled="@Session.IsBusy" /> Dead
                 </label>
                 <form class="ally-player-form" @onsubmit="() => SavePlayerNameAsync(ally, owner.Id)" @onsubmit:preventDefault>
                     <label class="field">Player name for @name
@@ -149,6 +153,9 @@
 
     private Task ChangeNpc(AllyLink link, string owner, ChangeEventArgs args) =>
         Session.SetAllyAsync(link with { IsNpc = args.Value is true }, owner);
+
+    private Task ChangeDead(AllyLink link, string owner, ChangeEventArgs args) =>
+        Session.SetAllyAsync(link with { IsDead = args.Value is true }, owner);
 
     private Task ChangeRole(AllyLink link, string owner, ChangeEventArgs args) =>
         Enum.TryParse<AllyRole>(args.Value?.ToString(), out var role) && Enum.IsDefined(role)

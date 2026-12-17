@@ -28,7 +28,7 @@ public sealed partial class SqliteCharacterRecordStore
             if (item.OwnerId is not null || item.IsHomebrew || item.Source == Legacy)
                 throw new InvalidOperationException("Official items have a rules source and no owner.");
             var d = item.Definition;
-            if (d.ModifierBonuses.Count > 0 || d.Defenses.Count > 0 || d.PassiveEffects.Count > 0 || d.UseEffects.Count > 0)
+            if (d.AbilityScoreBonuses.Count > 0 || d.ModifierBonuses.Count > 0 || d.Defenses.Count > 0 || d.PassiveEffects.Count > 0 || d.UseEffects.Count > 0)
                 throw new InvalidOperationException("Official items carry no bonuses, defenses or effects of their own.");
             if (!stored.TryGetValue(item.Id, out var row)) db.CatalogItems.Add(row = new CatalogItemRow { Id = item.Id });
             Fill(row, item);
@@ -151,7 +151,8 @@ public sealed partial class SqliteCharacterRecordStore
                 UseAction = Enum.Parse<ItemUseAction>(r.UseAction), Consumable = r.Consumable, BaseWeapon = r.BaseWeapon, AttackBonus = r.AttackBonus, DamageBonus = r.DamageBonus,
                 HealingDice = r.HealingDiceCount is { } count && r.HealingDiceSides is { } sides ? new(count, sides) : null, HealingBonus = r.HealingBonus,
                 ThrownRangeFt = r.ThrownRangeFt, ThrownDamage = r.ThrownDamageCount is { } thrownCount && r.ThrownDamageSides is { } thrownSides ? new(thrownCount, thrownSides) : null, ThrownDamageType = r.ThrownDamageType,
-                ModifierBonuses = bonuses[r.Id].OrderBy(b => b.Position).ToDictionary(b => Enum.Parse<Ability>(b.Ability), b => b.Value),
+                AbilityScoreBonuses = bonuses[r.Id].Where(b => b.Kind == "score").OrderBy(b => b.Position).ToDictionary(b => Enum.Parse<Ability>(b.Ability), b => b.Value),
+                ModifierBonuses = bonuses[r.Id].Where(b => b.Kind != "score").OrderBy(b => b.Position).ToDictionary(b => Enum.Parse<Ability>(b.Ability), b => b.Value),
                 Defenses = [.. defenses[r.Id].OrderBy(d => d.Position).Select(d => new DamageDefense { Kind = d.Kind, Type = d.Type, Source = d.Source, Note = d.Note })],
                 PassiveEffects = Effects(r.Id, "passive"), UseEffects = Effects(r.Id, "use")
             }
@@ -171,7 +172,8 @@ public sealed partial class SqliteCharacterRecordStore
 
     private static void AddChildren(HeroholdDbContext db, string id, EquipmentItem d)
     {
-        db.ItemBonuses.AddRange(d.ModifierBonuses.Select((b, i) => new ItemBonusRow { ItemId = id, Position = i, Ability = b.Key.ToString(), Value = b.Value }));
+        db.ItemBonuses.AddRange(d.ModifierBonuses.Select((b, i) => new ItemBonusRow { ItemId = id, Position = i, Kind = "modifier", Ability = b.Key.ToString(), Value = b.Value }));
+        db.ItemBonuses.AddRange(d.AbilityScoreBonuses.Select((b, i) => new ItemBonusRow { ItemId = id, Position = i, Kind = "score", Ability = b.Key.ToString(), Value = b.Value }));
         db.ItemDefenses.AddRange(d.Defenses.Select((x, i) => new ItemDefenseRow { ItemId = id, Position = i, Kind = x.Kind, Type = x.Type, Source = x.Source, Note = x.Note }));
         IEnumerable<ItemEffectRow> Effects(string owner, List<ActiveEffect> effects) => effects.Select((e, i) => new ItemEffectRow
             { ItemId = id, Owner = owner, Position = i, EffectId = e.Id, Name = e.Name, Source = e.Source, Note = e.Note, RemainingRounds = e.RemainingRounds, Concentration = e.Concentration });

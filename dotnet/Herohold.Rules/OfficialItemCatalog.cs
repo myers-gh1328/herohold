@@ -61,6 +61,26 @@ public sealed partial class OfficialItemCatalog:IItemCatalog
             if(r["packContents"] is JsonArray contents&&contents.Count==1&&contents[0] is JsonObject only&&Text(only["item"]).Length>0&&only["quantity"] is JsonValue q&&q.TryGetValue<int>(out var quantity)&&quantity>1)
                 packs[name]=(Text(only["item"]).Split('|')[0],quantity);
         }
+        var knownNames=items.Select(item=>item.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach(var armor in ArmorRules.CatalogArmor)
+        {
+            if(knownNames.Add(armor.Name))
+                items.Add(new CatalogItem{Id="XPHB|"+armor.Name,Source="XPHB",Kind="armor",Definition=new EquipmentItem
+                {
+                    Name=armor.Name,UnitWeightLb=armor.Weight,
+                    Description=$"{char.ToUpperInvariant(armor.Category[0])}{armor.Category[1..]} armor. Base Armor Class {armor.ArmorClass}."
+                }});
+            for(var bonus=1;bonus<=3;bonus++)
+            {
+                var name=$"{armor.Name} +{bonus}";
+                if(!knownNames.Add(name))continue;
+                items.Add(new CatalogItem{Id="XDMG|"+name,Source="XDMG",Kind="armor",Definition=new EquipmentItem
+                {
+                    Name=name,UnitWeightLb=armor.Weight,
+                    Description=$"Magical {armor.Name} that grants a +{bonus} bonus to Armor Class while worn."
+                }});
+            }
+        }
         return new(items,packs,spellLevels);
     }
 

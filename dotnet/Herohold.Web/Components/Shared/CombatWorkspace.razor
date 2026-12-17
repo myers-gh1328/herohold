@@ -1,6 +1,6 @@
 @if(!Character.Combat.Enabled)
 {
-    @if(ShowEntryControl){<div class="combat-entry"><button class="button" data-testid="enter-combat" disabled="@Busy" @onclick="()=>Entering=true">@(Character.Combat.EncounterActive?"Resume combat mode":"Enter combat mode")</button><small>Optional turn tracking. Your ordinary sheet stays available.</small></div>}
+    @if(ShowEntryControl){<div class="combat-entry"><button class="button" data-testid="enter-combat" disabled="@Busy" @onclick="()=>Entering=true">@(Character.Combat.EncounterActive?"Resume combat mode":"Enter combat mode")</button><small>@(Character.Combat.EncounterActive?"This encounter is still open. Resume combat to end it before resting.":"Optional turn tracking. Your ordinary sheet stays available.")</small></div>}
     @if(!Character.Combat.EncounterActive)
     {
         <div class="sheet-shortcuts">
