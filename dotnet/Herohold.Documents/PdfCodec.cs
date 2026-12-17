@@ -108,7 +108,9 @@ public static class PdfCodec
     private static readonly HashSet<string> RequiredFields=["CharacterName","ClassLevel","Race ","Background","STR","DEX","CON","INT","WIS","CHA","HPMax"];
     internal static byte[] TemplateBytes()
     {
-        using var stream=typeof(PdfCodec).Assembly.GetManifestResourceStream("Herohold.Documents.CharacterSheet.pdf")??throw new InvalidOperationException("The character sheet template was not available when Herohold was built. Place it at templates/pdf/5E_CharacterSheet_Fillable.pdf and rebuild.");
+        var mounted = Path.Combine(AppContext.BaseDirectory, "CharacterSheet.pdf");
+        if (File.Exists(mounted)) return File.ReadAllBytes(mounted);
+        using var stream=typeof(PdfCodec).Assembly.GetManifestResourceStream("Herohold.Documents.CharacterSheet.pdf")??throw new InvalidOperationException("The character sheet template was not available when Herohold was built. Mount CharacterSheet.pdf beside the PDF worker or rebuild with templates/pdf/5E_CharacterSheet_Fillable.pdf.");
         using var output=new MemoryStream();stream.CopyTo(output);return output.ToArray();
     }
     public static PdfInspection Inspect(byte[] pdf)

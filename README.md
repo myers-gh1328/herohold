@@ -191,3 +191,20 @@ for a journal-backed ally, link the original note.
 
 Movement is on **Play → Edit travel**. **Companions** has its own tab for
 familiars, summons, and mounts.
+
+## Container
+
+Build with `docker build -t herohold .` or use the GHCR image tagged
+`sha-<full commit>` from a verified main build. The image excludes rules and saves.
+
+Mount your own rules tree at `/content/data` and the fillable sheet at
+`/app/pdf-worker/CharacterSheet.pdf`, both read-only. Mount a writable directory
+at `/state` for SQLite and custom options. Give the image's non-root user write
+access and run only one instance per database. The worker uses the mounted
+sheet when present and falls back to its embedded template in local builds.
+
+The default listener is loopback. For a private container network, set
+`ASPNETCORE_URLS` to an HTTP URL with the container's explicit private IPv4 address
+and set `Herohold__AllowLan=true`. Restrict access to trusted clients. Set
+`AllowedHosts` and `Herohold__TrustedOrigins` to the exact hosts and origins
+of any trusted reverse proxy. The proxy must support WebSockets.

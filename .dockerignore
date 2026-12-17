@@ -1,0 +1,15 @@
+**
+!global.json
+!dotnet/
+!dotnet/Herohold.Core/**
+!dotnet/Herohold.Rules/**
+!dotnet/Herohold.Storage/**
+!dotnet/Herohold.Documents/**
+!dotnet/Herohold.PdfWorker/**
+!dotnet/Herohold.Web/**
+**/bin/
+**/obj/
+**/*.db*
+**/*.pdf
+**/*.log
+**/appsettings.*.json
