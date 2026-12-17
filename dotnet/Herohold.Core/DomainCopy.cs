@@ -13,7 +13,7 @@ public static class DomainCopy
             Equipment = c.Equipment.Select(SheetRules.CloneItem).ToList(),
             Sheet = SheetRules.Clone(c.Sheet),
             Resources = c.Resources.Select(x => x with { }).ToList(), Notes = c.Notes.Select(x => x with { }).ToList(),
-            Effects = c.Effects.Select(x => x with { }).ToList(),
+            Effects = c.Effects.Select(x => x.Copy()).ToList(),
             Play = System.Text.Json.JsonSerializer.Deserialize<PlayState>(System.Text.Json.JsonSerializer.Serialize(c.Play))!,
             Build = c.Build?.Copy(),
             Derived = System.Text.Json.JsonSerializer.Deserialize<DerivedSheet>(System.Text.Json.JsonSerializer.Serialize(c.Derived))!,

@@ -63,7 +63,7 @@ public sealed class CharacterLibraryTests : HostedTest
     {
         var armorClass = Page.Locator(".ac-emblem strong");
         var hp = await Ui.HpAsync();
-        var speed = await Page.Locator(".player-travel span").Filter(new() { HasText = "Travel" }).TextContentAsync();
+        var speed = await Page.Locator(".player-travel > span").Filter(new() { HasText = "Walk" }).TextContentAsync();
         await Page.GetByTestId("nav-equipment").ClickAsync();
         var studded = Page.GetByTestId("equip-studded-leather");
         if (!await studded.IsCheckedAsync()) await studded.CheckAsync();
@@ -82,7 +82,7 @@ public sealed class CharacterLibraryTests : HostedTest
         await Expect(armorClass).ToContainTextAsync("16");
         Assert.AreEqual(hp, await Ui.HpAsync());
         await Page.GetByTestId("nav-adventure").ClickAsync();
-        Assert.AreEqual(speed, await Page.Locator(".player-travel span").Filter(new() { HasText = "Travel" }).TextContentAsync());
+        Assert.AreEqual(speed, await Page.Locator(".player-travel > span").Filter(new() { HasText = "Walk" }).TextContentAsync());
     }
 
     [TestMethod]

@@ -18,11 +18,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
       - run: dotnet restore dotnet/Herohold.slnx --disable-parallel
       - run: dotnet build dotnet/Herohold.slnx --configuration Release --no-restore --disable-build-servers -m:1 /p:UseSharedCompilation=false
       - name: Install Playwright Chromium for browser tests
-        run: pwsh dotnet/Herohold.Browser.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+        run: pwsh dotnet/Herohold.Browser.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
       - name: Tests that do not need the local rules data (the full suite runs locally)
         run: dotnet test dotnet/Herohold.slnx --configuration Release --no-build --no-restore --disable-build-servers -m:1 --filter "TestCategory!=RulesData" --logger trx --results-directory "$RUNNER_TEMP/herohold-test-results" --blame-hang-timeout 5m
       - name: Publish and check native PDF bundle

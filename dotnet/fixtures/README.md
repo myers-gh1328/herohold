@@ -65,7 +65,7 @@ instead of blessing it as parity.
 After building Herohold.Parity, run:
 
 ```sh
-dotnet dotnet/Herohold.Parity/bin/Debug/net10.0/Herohold.Parity.dll --rules tests/fixtures/dotnet/native_rules.json data/imported/5etools/classes.json > .tmp/native-rules-results.json
+dotnet dotnet/Herohold.Parity/bin/Debug/net11.0/Herohold.Parity.dll --rules tests/fixtures/dotnet/native_rules.json data/imported/5etools/classes.json > .tmp/native-rules-results.json
 .venv/bin/python tools/compare_dotnet_rules.py tests/fixtures/dotnet/native_rules.json .tmp/native-rules-results.json
 ```
 
@@ -96,7 +96,7 @@ Python helpers and independent expected numbers. Run the CLI from the repository
 root; this section reads only the fixed normalized class catalog.
 
 ```sh
-dotnet dotnet/Herohold.Parity/bin/Debug/net10.0/Herohold.Parity.dll --derivations tests/fixtures/dotnet/derivations.json > .tmp/native-derivation-results.json
+dotnet dotnet/Herohold.Parity/bin/Debug/net11.0/Herohold.Parity.dll --derivations tests/fixtures/dotnet/derivations.json > .tmp/native-derivation-results.json
 .venv/bin/python tools/compare_dotnet_derivations.py tests/fixtures/dotnet/derivations.json .tmp/native-derivation-results.json
 ```
 
@@ -123,7 +123,7 @@ objects/arrays and envelopes to verify private snapshot isolation. Python source
 inputs and requests remain unchanged.
 
 ```sh
-dotnet dotnet/Herohold.Parity/bin/Debug/net10.0/Herohold.Parity.dll --catalog . tests/fixtures/dotnet/catalog.json > .tmp/native-catalog-results.json
+dotnet dotnet/Herohold.Parity/bin/Debug/net11.0/Herohold.Parity.dll --catalog . tests/fixtures/dotnet/catalog.json > .tmp/native-catalog-results.json
 .venv/bin/python tools/compare_dotnet_catalog.py tests/fixtures/dotnet/catalog.json .tmp/native-catalog-results.json
 ```
 
@@ -141,7 +141,7 @@ formulas are inactive before selection level3. Comparison checks expected values
 in each engine, plus native term sums and input purity.
 
 ```sh
-dotnet dotnet/Herohold.Parity/bin/Debug/net10.0/Herohold.Parity.dll --defenses tests/fixtures/dotnet/defense_rules.json > .tmp/native-defense-results.json
+dotnet dotnet/Herohold.Parity/bin/Debug/net11.0/Herohold.Parity.dll --defenses tests/fixtures/dotnet/defense_rules.json > .tmp/native-defense-results.json
 .venv/bin/python tools/compare_dotnet_defenses.py tests/fixtures/dotnet/defense_rules.json .tmp/native-defense-results.json
 ```
 
@@ -187,11 +187,11 @@ membership. The primary references are the official [2024 class rules](https://w
 and [feat rules](https://www.dndbeyond.com/sources/dnd/br-2024/feats).
 
 ```sh
-dotnet dotnet/Herohold.Parity/bin/Debug/net10.0/Herohold.Parity.dll --class-choices . tests/fixtures/dotnet/class_choices.json > .tmp/native-class-choices.json
+dotnet dotnet/Herohold.Parity/bin/Debug/net11.0/Herohold.Parity.dll --class-choices . tests/fixtures/dotnet/class_choices.json > .tmp/native-class-choices.json
 .venv/bin/python tools/compare_dotnet_class_choices.py tests/fixtures/dotnet/class_choices.json .tmp/native-class-choices.json
-dotnet dotnet/Herohold.Parity/bin/Debug/net10.0/Herohold.Parity.dll --feat-choices . tests/fixtures/dotnet/feat_choices.json > .tmp/native-feat-choices.json
+dotnet dotnet/Herohold.Parity/bin/Debug/net11.0/Herohold.Parity.dll --feat-choices . tests/fixtures/dotnet/feat_choices.json > .tmp/native-feat-choices.json
 .venv/bin/python tools/compare_dotnet_feat_choices.py tests/fixtures/dotnet/feat_choices.json .tmp/native-feat-choices.json
-dotnet dotnet/Herohold.Parity/bin/Debug/net10.0/Herohold.Parity.dll --creation-choices . tests/fixtures/dotnet/creation_choices.json > .tmp/native-creation-choices.json
+dotnet dotnet/Herohold.Parity/bin/Debug/net11.0/Herohold.Parity.dll --creation-choices . tests/fixtures/dotnet/creation_choices.json > .tmp/native-creation-choices.json
 .venv/bin/python tools/compare_dotnet_creation_choices.py tests/fixtures/dotnet/creation_choices.json .tmp/native-creation-choices.json
 .venv/bin/python -m pytest tests/fixtures/dotnet/test_class_choice_comparison.py tests/fixtures/dotnet/test_feat_choice_comparison.py tests/fixtures/dotnet/test_creation_choice_comparison.py -q
 ```

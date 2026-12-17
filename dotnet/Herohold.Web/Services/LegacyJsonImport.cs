@@ -26,6 +26,10 @@ public sealed class LegacyJsonImport(ICharacterRecordStore records, CharacterHyd
             WorkspaceLimits.Validate(snapshot);
             var record = CharacterRecords.FromState(c, 0);
             var rebuilt = await hydrator.HydrateAsync(record, ct);
+            // Legacy saves stored walking speed without its calculation breakdown.
+            // Keep comparing the saved Speed and only supply missing terms for an identical total.
+            if (c.Derived.WalkSpeedCalculation.Terms.Count == 0 && c.Speed == rebuilt.Derived.WalkSpeedCalculation.Total)
+                c = c with { Derived = c.Derived with { WalkSpeedCalculation = rebuilt.Derived.WalkSpeedCalculation } };
             var differences = Differences(c, rebuilt);
             if (differences.Count > 0 && !acceptRecalculated) { results.Add(new(c.Id, c.Name, "not imported: the recalculated sheet differs", differences)); continue; }
             await records.SaveAsync(record, 0, ct);

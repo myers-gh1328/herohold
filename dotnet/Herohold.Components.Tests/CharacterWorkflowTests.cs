@@ -130,16 +130,16 @@ public sealed class CharacterWorkflowTests
             new CatalogItem{Id="XPHB|Rope",Source="XPHB",Definition=new EquipmentItem{Name="Rope",Description="Fifty feet of hempen rope.",UnitWeightLb=5}},
             new CatalogItem{Id="XPHB|Longsword",Source="XPHB",Kind="weapon",Definition=new EquipmentItem{Name="Longsword",Description="A blade."}}));
         var cut=context.Render<InventoryDefenseDialogs>(p=>p.Add(c=>c.Session,fixture.Session));await cut.InvokeAsync(()=>cut.Instance.OpenItemAsync());
-        var input=cut.Find("#item-name");Assert.IsFalse(string.IsNullOrWhiteSpace(input.GetAttribute("list")));
+        var input=cut.Find("#item-name");Assert.AreEqual("equipment-catalog-matches",input.GetAttribute("aria-controls"));
         var homebrew=(await fixture.Session.HomebrewItemsAsync()).Select(h=>h.Definition.Name).ToArray();Assert.IsNotEmpty(homebrew,"The sample's own items are homebrew.");
-        CollectionAssert.AreEquivalent(new[]{"Longsword","Rope"}.Concat(homebrew).ToArray(),cut.FindAll("datalist option").Select(e=>e.GetAttribute("value")).ToArray(),"Official items and the owner's homebrew items.");
+        CollectionAssert.AreEquivalent(new[]{"Longsword","Rope"}.Concat(homebrew).ToArray(),cut.FindAll("#equipment-catalog-matches [role=option]").Select(e=>e.TextContent).ToArray(),"Official items and the owner's homebrew items.");
         input.Input("Rope");
         StringAssert.Contains(cut.Find("[data-testid=item-catalog-note]").TextContent,"Official item (XPHB)");
         Assert.IsTrue(cut.Find("#equipment-dialog textarea").HasAttribute("disabled"),"An official item's text comes from the rules.");
         Assert.AreEqual("Fifty feet of hempen rope.",cut.Find("#equipment-dialog textarea").GetAttribute("value")??cut.Find("#equipment-dialog textarea").TextContent);
         Assert.IsTrue(cut.Find("#item-unit-weight").HasAttribute("disabled"));
         cut.Find("#item-name").Input("Fictional Moonrope");Assert.AreEqual("Fictional Moonrope",cut.Find("#item-name").GetAttribute("value"));
-        StringAssert.Contains(cut.Find("[data-testid=item-catalog-note]").TextContent,"enter a custom item");
+        StringAssert.Contains(cut.Find("[data-testid=item-catalog-note]").TextContent,"add a custom item");
         Assert.IsFalse(cut.Find("#equipment-dialog textarea").HasAttribute("disabled"),"A custom item's text is the player's.");
         Assert.IsFalse(cut.Find("#equipment-dialog .button.primary").HasAttribute("disabled"));
     }

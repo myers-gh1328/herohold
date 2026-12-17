@@ -8,6 +8,25 @@ public sealed class PlayTests
     private static WorkspaceSnapshot Workspace(CharacterState? c = null, long revision = 1) => new() { Revision = revision, Character = c ?? Fixtures.Ranger() };
 
     [TestMethod]
+    public void UndoComparesEffectAdjustmentsByValueAndProtectsLaterEdits()
+    {
+        var effect = new ActiveEffect
+        {
+            Id = "boost", Name = "Boost", RemainingRounds = 2,
+            AbilityScoreAdjustments = new() { [Ability.Strength] = 2 }
+        };
+        var original = Fixtures.Ranger() with { Effects = [effect] };
+        var advanced = PlayRules.AdvanceOwnTurn(Workspace(original), new() { OperationId = "advance", SourceRevision = 1 });
+        var undo = new UndoRequest { OperationId = "undo-advance", SourceRevision = 2 };
+        var restored = PlayRules.Undo(Workspace(advanced, 2), undo);
+        Assert.AreEqual(effect, restored.Effects.Single());
+
+        advanced.Effects.Single().AbilityScoreAdjustments[Ability.Strength] = 3;
+        Assert.AreEqual(2, effect.AbilityScoreAdjustments[Ability.Strength]);
+        Assert.ThrowsExactly<WorkspaceConflictException>(() => PlayRules.Undo(Workspace(advanced, 2), undo));
+    }
+
+    [TestMethod]
     public void ManualCounterActionsAreIdempotentAndUndoPreservesNotesAndInvalidatesResults()
     {
         var original = Workspace();
