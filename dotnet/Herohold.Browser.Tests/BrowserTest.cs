@@ -5,7 +5,7 @@ namespace Herohold.Browser.Tests;
 
 /// <summary>
 /// One headless Chromium per test class and a fresh page per test. Page script errors fail the test.
-/// Run <c>pwsh bin/Debug/net10.0/playwright.ps1 install chromium</c> once per machine.
+/// Run <c>pwsh bin/Debug/net11.0/playwright.ps1 install chromium</c> once per machine.
 /// </summary>
 public abstract class BrowserTest
 {

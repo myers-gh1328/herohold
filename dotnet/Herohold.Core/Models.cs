@@ -74,6 +74,17 @@ public sealed record ActiveEffect
     public int? RemainingRounds { get; init; }
     public bool Concentration { get; init; }
     public Dictionary<Ability, int> AbilityScoreAdjustments { get; init; } = [];
+
+    internal ActiveEffect Copy() => this with { AbilityScoreAdjustments = new(AbilityScoreAdjustments) };
+
+    // Undo compares independently copied effects, including those restored from SQLite.
+    public bool Equals(ActiveEffect? other) =>
+        other is not null && Id == other.Id && Name == other.Name && Source == other.Source &&
+        Note == other.Note && RemainingRounds == other.RemainingRounds && Concentration == other.Concentration &&
+        AbilityScoreAdjustments.Count == other.AbilityScoreAdjustments.Count &&
+        AbilityScoreAdjustments.All(pair => other.AbilityScoreAdjustments.TryGetValue(pair.Key, out var value) && value == pair.Value);
+
+    public override int GetHashCode() => HashCode.Combine(Id, Name, Source, Note, RemainingRounds, Concentration);
 }
 
 public sealed record CharacterState

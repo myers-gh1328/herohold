@@ -107,7 +107,7 @@ public static class SheetRules
     public static IReadOnlyList<DamageDefense> EffectiveDefenses(CharacterState c)=>c.Defenses.Select(d=>d with{}).Concat(ActiveItems(c).SelectMany(i=>i.Defenses.Select(d=>d with{Source="item:"+i.Id+" · "+i.Name+(string.IsNullOrEmpty(d.Source)?"":" · "+d.Source)}))).ToArray();
     public static IReadOnlyList<ActiveEffect> EffectiveEffects(CharacterState c)
     {
-        var effects=c.Effects.Select(e=>e with{}).ToList();
+        var effects=c.Effects.Select(e=>e.Copy()).ToList();
         var used=new HashSet<string>(effects.Select(e=>e.Id),StringComparer.Ordinal);
         string DerivedId(string kind,string source,int index)
         {

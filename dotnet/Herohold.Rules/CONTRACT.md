@@ -1,6 +1,6 @@
 # Native hit points and class progression — proposed public contract
 
-Namespace Herohold.Rules, net10.0, references Herohold.Core only. No Web reference or
+Namespace Herohold.Rules, net11.0, references Herohold.Core only. No Web reference or
 live application cutover before root acceptance and reviewed comparison fixtures.
 
 ## Hit points

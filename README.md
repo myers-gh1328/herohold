@@ -1,6 +1,6 @@
 # Herohold
 
-A local D&D 2024 character sheet and play companion, built with .NET 10 and Blazor Server.
+A local D&D 2024 character sheet and play companion, built with .NET 11 and Blazor Server.
 
 ## Run
 
@@ -72,7 +72,7 @@ builds; tests that need these files are tagged `[TestCategory("RulesData")]`.
 
 ```sh
 dotnet build dotnet/Herohold.slnx
-pwsh dotnet/Herohold.Browser.Tests/bin/Debug/net10.0/playwright.ps1 install chromium   # once per machine
+pwsh dotnet/Herohold.Browser.Tests/bin/Debug/net11.0/playwright.ps1 install chromium   # once per machine
 dotnet test dotnet/Herohold.slnx
 ```
 

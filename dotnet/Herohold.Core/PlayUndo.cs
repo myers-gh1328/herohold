@@ -53,7 +53,7 @@ public static partial class PlayRules
         SpellSources=ClassPlayRules.Copy(c.Play.SpellSources),HitDiePools=ClassPlayRules.Copy(c.Play.HitDiePools),
         CurrentHp = c.CurrentHp, TemporaryHp = c.TemporaryHp, Exhaustion = c.Exhaustion, Turn = c.Turn,
         DeathSaves=c.Sheet.DeathSaves with{},HeroicInspiration=SheetRules.HasHeroicInspiration(c),
-        Resources = c.Resources.Select(x => x with { }).ToList(), Effects = c.Effects.Select(x => x with { }).ToList(),
+        Resources = c.Resources.Select(x => x with { }).ToList(), Effects = c.Effects.Select(x => x.Copy()).ToList(),
         KnownSpellIds=[..c.Play.KnownSpellIds],OwnedCantripSpellIds=[..c.Play.Preparation.OwnedCantripSpellIds],PreparedSpellIds = [.. c.Play.PreparedSpellIds], DreadUsedThisTurn = c.Play.DreadUsedThisTurn, HunterTarget = c.Play.HunterTarget
     };
 
