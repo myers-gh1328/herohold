@@ -1,0 +1,2004 @@
+{
+  "baseitem": [
+    {
+      "name": "Acid",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Alchemist’s Fire",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist’s Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Alchemist’s Supplies",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 8.0
+    },
+    {
+      "name": "Amulet",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Antitoxin",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
+      ]
+    },
+    {
+      "name": "Arrows",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Backpack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Bagpipes",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0
+    },
+    {
+      "name": "Barrel",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 70.0
+    },
+    {
+      "name": "Basket",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Battleaxe",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "S",
+      "property": [
+        "V"
+      ],
+      "mastery": [
+        "Topple"
+      ],
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Bedroll",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 7.0
+    },
+    {
+      "name": "Bell",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Blanket",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0
+    },
+    {
+      "name": "Block and Tackle",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Blowgun",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "LD"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Bolts",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.5
+    },
+    {
+      "name": "Book",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Breastplate",
+      "source": "SRD5.2.1",
+      "type": "MA",
+      "entries": [
+        ""
+      ],
+      "weight": 20.0,
+      "ac": 14,
+      "stealth": false
+    },
+    {
+      "name": "Brewer’s Supplies",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 9.0
+    },
+    {
+      "name": "Bucket",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Bullets, Firearm",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Bullets, Sling",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.5
+    },
+    {
+      "name": "Calligrapher’s Supplies",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Candle",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+      ]
+    },
+    {
+      "name": "Carpenter’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0
+    },
+    {
+      "name": "Cartographer’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0
+    },
+    {
+      "name": "Chain",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 10.0
+    },
+    {
+      "name": "Chain Mail",
+      "source": "SRD5.2.1",
+      "type": "HA",
+      "entries": [
+        ""
+      ],
+      "weight": 55.0,
+      "ac": 16,
+      "strength": "13",
+      "stealth": true
+    },
+    {
+      "name": "Chain Shirt",
+      "source": "SRD5.2.1",
+      "type": "MA",
+      "entries": [
+        ""
+      ],
+      "weight": 20.0,
+      "ac": 13,
+      "stealth": false
+    },
+    {
+      "name": "Chest",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 25.0
+    },
+    {
+      "name": "Climber’s Kit",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 12.0
+    },
+    {
+      "name": "Club",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d4",
+      "dmgType": "B",
+      "property": [
+        "L"
+      ],
+      "mastery": [
+        "Slow"
+      ]
+    },
+    {
+      "name": "Cobbler’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Component Pouch",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Cook’s Utensils",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 8.0
+    },
+    {
+      "name": "Costume",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0
+    },
+    {
+      "name": "Crowbar",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Crystal",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Dagger",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d4",
+      "dmgType": "P",
+      "property": [
+        "F",
+        "L",
+        "T"
+      ],
+      "mastery": [
+        "Nick"
+      ]
+    },
+    {
+      "name": "Dart",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 0.25,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d4",
+      "dmgType": "P",
+      "property": [
+        "F",
+        "T"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Dice",
+      "source": "SRD5.2.1",
+      "type": "GS",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Disguise Kit",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0
+    },
+    {
+      "name": "Dragonchess",
+      "source": "SRD5.2.1",
+      "type": "GS",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Drum",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0
+    },
+    {
+      "name": "Dulcimer",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 10.0
+    },
+    {
+      "name": "Emblem",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Flail",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "B",
+      "property": [],
+      "mastery": [
+        "Sap"
+      ]
+    },
+    {
+      "name": "Flute",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Forgery Kit",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Glaive",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d10",
+      "dmgType": "S",
+      "property": [
+        "H",
+        "R",
+        "2H"
+      ],
+      "mastery": [
+        "Graze"
+      ]
+    },
+    {
+      "name": "Glassblower’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Grappling Hook",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0
+    },
+    {
+      "name": "Greataxe",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 7.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d12",
+      "dmgType": "S",
+      "property": [
+        "H",
+        "2H"
+      ],
+      "mastery": [
+        "Cleave"
+      ]
+    },
+    {
+      "name": "Greatclub",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 10.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d8",
+      "dmgType": "B",
+      "property": [
+        "2H"
+      ],
+      "mastery": [
+        "Push"
+      ]
+    },
+    {
+      "name": "Greatsword",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "2d6",
+      "dmgType": "S",
+      "property": [
+        "H",
+        "2H"
+      ],
+      "mastery": [
+        "Graze"
+      ]
+    },
+    {
+      "name": "Halberd",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d10",
+      "dmgType": "S",
+      "property": [
+        "H",
+        "R",
+        "2H"
+      ],
+      "mastery": [
+        "Cleave"
+      ]
+    },
+    {
+      "name": "Half Plate Armor",
+      "source": "SRD5.2.1",
+      "type": "MA",
+      "entries": [
+        ""
+      ],
+      "weight": 40.0,
+      "ac": 15,
+      "stealth": true
+    },
+    {
+      "name": "Hand Crossbow",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "L",
+        "LD"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Handaxe",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d6",
+      "dmgType": "S",
+      "property": [
+        "L",
+        "T"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Heavy Crossbow",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 18.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d10",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "H",
+        "LD",
+        "2H"
+      ],
+      "mastery": [
+        "Push"
+      ]
+    },
+    {
+      "name": "Herbalism Kit",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0
+    },
+    {
+      "name": "Hide Armor",
+      "source": "SRD5.2.1",
+      "type": "MA",
+      "entries": [
+        ""
+      ],
+      "weight": 12.0,
+      "ac": 12,
+      "stealth": false
+    },
+    {
+      "name": "Holy Water",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Horn",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Ink Pen",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Javelin",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "property": [
+        "T"
+      ],
+      "mastery": [
+        "Slow"
+      ]
+    },
+    {
+      "name": "Jeweler’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Ladder",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 25.0
+    },
+    {
+      "name": "Lamp",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Lance",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d10",
+      "dmgType": "P",
+      "property": [
+        "H",
+        "R",
+        "2H"
+      ],
+      "mastery": [
+        "Topple"
+      ]
+    },
+    {
+      "name": "Leather Armor",
+      "source": "SRD5.2.1",
+      "type": "LA",
+      "entries": [
+        ""
+      ],
+      "weight": 10.0,
+      "ac": 11,
+      "stealth": false
+    },
+    {
+      "name": "Leatherworker’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Light Crossbow",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "LD",
+        "2H"
+      ],
+      "mastery": [
+        "Slow"
+      ]
+    },
+    {
+      "name": "Light Hammer",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d4",
+      "dmgType": "B",
+      "property": [
+        "L",
+        "T"
+      ],
+      "mastery": [
+        "Nick"
+      ]
+    },
+    {
+      "name": "Lock",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Longbow",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "H",
+        "2H"
+      ],
+      "mastery": [
+        "Slow"
+      ]
+    },
+    {
+      "name": "Longsword",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "S",
+      "property": [
+        "V"
+      ],
+      "mastery": [
+        "Sap"
+      ],
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Lute",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Lyre",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Mace",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d6",
+      "dmgType": "B",
+      "property": [],
+      "mastery": [
+        "Sap"
+      ]
+    },
+    {
+      "name": "Magnifying Glass",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Manacles",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0
+    },
+    {
+      "name": "Map",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Mason’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 8.0
+    },
+    {
+      "name": "Maul",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 10.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "2d6",
+      "dmgType": "B",
+      "property": [
+        "H",
+        "2H"
+      ],
+      "mastery": [
+        "Topple"
+      ]
+    },
+    {
+      "name": "Mirror",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "Morningstar",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "property": [],
+      "mastery": [
+        "Sap"
+      ]
+    },
+    {
+      "name": "Musket",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 10.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d12",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "LD",
+        "2H"
+      ],
+      "mastery": [
+        "Slow"
+      ]
+    },
+    {
+      "name": "Navigator’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Needles",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Net",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0
+    },
+    {
+      "name": "Orb",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0
+    },
+    {
+      "name": "Padded Armor",
+      "source": "SRD5.2.1",
+      "type": "LA",
+      "entries": [
+        ""
+      ],
+      "weight": 8.0,
+      "ac": 11,
+      "stealth": true
+    },
+    {
+      "name": "Painter’s Supplies",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Pan Flute",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Pike",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 18.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d10",
+      "dmgType": "P",
+      "property": [
+        "H",
+        "R",
+        "2H"
+      ],
+      "mastery": [
+        "Push"
+      ]
+    },
+    {
+      "name": "Pistol",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d10",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "LD"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Plate Armor",
+      "source": "SRD5.2.1",
+      "type": "HA",
+      "entries": [
+        ""
+      ],
+      "weight": 65.0,
+      "ac": 18,
+      "strength": "15",
+      "stealth": true
+    },
+    {
+      "name": "Playing Cards",
+      "source": "SRD5.2.1",
+      "type": "GS",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Poisoner’s Kit",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Pole",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 7.0
+    },
+    {
+      "name": "Potter’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0
+    },
+    {
+      "name": "Pouch",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Quarterstaff",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d6",
+      "dmgType": "B",
+      "property": [
+        "V"
+      ],
+      "mastery": [
+        "Topple"
+      ],
+      "dmg2": "1d8"
+    },
+    {
+      "name": "Quiver",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Rapier",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "property": [
+        "F"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Rations",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” in “Rules Glossary” for the risks of not eating."
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Reliquary",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Ring Mail",
+      "source": "SRD5.2.1",
+      "type": "HA",
+      "entries": [
+        ""
+      ],
+      "weight": 40.0,
+      "ac": 14,
+      "stealth": true
+    },
+    {
+      "name": "Robe",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0
+    },
+    {
+      "name": "Rod",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Rope",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Sack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "Scale Mail",
+      "source": "SRD5.2.1",
+      "type": "MA",
+      "entries": [
+        ""
+      ],
+      "weight": 45.0,
+      "ac": 14,
+      "stealth": true
+    },
+    {
+      "name": "Scimitar",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d6",
+      "dmgType": "S",
+      "property": [
+        "F",
+        "L"
+      ],
+      "mastery": [
+        "Nick"
+      ]
+    },
+    {
+      "name": "Shawm",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Shield",
+      "source": "SRD5.2.1",
+      "type": "S",
+      "entries": [
+        ""
+      ],
+      "weight": 6.0,
+      "ac": 2,
+      "stealth": false
+    },
+    {
+      "name": "Shortbow",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "property": [
+        "A",
+        "2H"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Shortsword",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "property": [
+        "F",
+        "L"
+      ],
+      "mastery": [
+        "Vex"
+      ]
+    },
+    {
+      "name": "Shovel",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Sickle",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d4",
+      "dmgType": "S",
+      "property": [
+        "L"
+      ],
+      "mastery": [
+        "Nick"
+      ]
+    },
+    {
+      "name": "Signal Whistle",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Sling",
+      "source": "SRD5.2.1",
+      "type": "R",
+      "entries": [
+        ""
+      ],
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d4",
+      "dmgType": "B",
+      "property": [
+        "A"
+      ],
+      "mastery": [
+        "Slow"
+      ]
+    },
+    {
+      "name": "Smith’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 8.0
+    },
+    {
+      "name": "Spear",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0,
+      "weapon": true,
+      "weaponCategory": "simple",
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "property": [
+        "T",
+        "V"
+      ],
+      "mastery": [
+        "Sap"
+      ],
+      "dmg2": "1d8"
+    },
+    {
+      "name": "Splint Armor",
+      "source": "SRD5.2.1",
+      "type": "HA",
+      "entries": [
+        ""
+      ],
+      "weight": 60.0,
+      "ac": 17,
+      "strength": "15",
+      "stealth": true
+    },
+    {
+      "name": "Sprig of mistletoe",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Spyglass",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Staff",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0
+    },
+    {
+      "name": "String",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Studded Leather Armor",
+      "source": "SRD5.2.1",
+      "type": "LA",
+      "entries": [
+        ""
+      ],
+      "weight": 13.0,
+      "ac": 12,
+      "stealth": false
+    },
+    {
+      "name": "Tent",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 20.0
+    },
+    {
+      "name": "Thieves’ Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Three-Dragon Ante",
+      "source": "SRD5.2.1",
+      "type": "GS",
+      "entries": [
+        ""
+      ]
+    },
+    {
+      "name": "Tinderbox",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Tinker’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 10.0
+    },
+    {
+      "name": "Trident",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 4.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "property": [
+        "T",
+        "V"
+      ],
+      "mastery": [
+        "Topple"
+      ],
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Viol",
+      "source": "SRD5.2.1",
+      "type": "INS",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Wand",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "War Pick",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 2.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "property": [
+        "V"
+      ],
+      "mastery": [
+        "Sap"
+      ],
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Warhammer",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "B",
+      "property": [
+        "V"
+      ],
+      "mastery": [
+        "Push"
+      ],
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Weaver’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Whip",
+      "source": "SRD5.2.1",
+      "type": "M",
+      "entries": [
+        ""
+      ],
+      "weight": 3.0,
+      "weapon": true,
+      "weaponCategory": "martial",
+      "dmg1": "1d4",
+      "dmgType": "S",
+      "property": [
+        "F",
+        "R"
+      ],
+      "mastery": [
+        "Slow"
+      ]
+    },
+    {
+      "name": "Woodcarver’s Tools",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Yew wand",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        ""
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Ball Bearings",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-footsquare area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Bottle, Glass",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Glass Bottle holds up to 11/2 pints."
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Burglar’s Pack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Burglar’s Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin."
+      ],
+      "weight": 42.0
+    },
+    {
+      "name": "Caltrops",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Case, Crossbow Bolt",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Crossbow Bolt Case holds up to 20 Bolts."
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Case, Map or Scroll",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Clothes, Fine",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+      ],
+      "weight": 6.0
+    },
+    {
+      "name": "Clothes, Traveler’s",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "Traveler’s Clothes are resilient garments designed for travel in various environments."
+      ],
+      "weight": 4.0
+    },
+    {
+      "name": "Diplomat’s Pack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Diplomat’s Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox."
+      ],
+      "weight": 39.0
+    },
+    {
+      "name": "Dungeoneer’s Pack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Dungeoneer’s Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+      ],
+      "weight": 55.0
+    },
+    {
+      "name": "Entertainer’s Pack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "An Entertainer’s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin."
+      ],
+      "weight": 58.5
+    },
+    {
+      "name": "Explorer’s Pack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "An Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+      ],
+      "weight": 55.0
+    },
+    {
+      "name": "Flask",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Flask holds up to 1 pint."
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Hunting Trap",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+      ],
+      "weight": 25.0
+    },
+    {
+      "name": "Ink",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+      ]
+    },
+    {
+      "name": "Jug",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Jug holds up to 1 gallon."
+      ],
+      "weight": 4.0
+    },
+    {
+      "name": "Lantern, Bullseye",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Lantern, Hooded",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+      ],
+      "weight": 2.0
+    },
+    {
+      "name": "Paper",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "One sheet of Paper can hold about 250 handwritten words."
+      ]
+    },
+    {
+      "name": "Parchment",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "One sheet of Parchment can hold about 250 handwritten words."
+      ]
+    },
+    {
+      "name": "Perfume",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+      ]
+    },
+    {
+      "name": "Pot, Iron",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "An Iron Pot holds up to 1 gallon."
+      ],
+      "weight": 10.0
+    },
+    {
+      "name": "Priest’s Pack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Priest’s Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox."
+      ],
+      "weight": 29.0
+    },
+    {
+      "name": "Ram, Portable",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+      ],
+      "weight": 35.0
+    },
+    {
+      "name": "Scholar’s Pack",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Scholar’s Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox."
+      ],
+      "weight": 22.0
+    },
+    {
+      "name": "Spikes, Iron",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+      ],
+      "weight": 5.0
+    },
+    {
+      "name": "Torch",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+      ],
+      "weight": 1.0
+    },
+    {
+      "name": "Vial",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Vial holds up to 4 ounces."
+      ]
+    },
+    {
+      "name": "Waterskin",
+      "source": "SRD5.2.1",
+      "type": "G",
+      "entries": [
+        "A Waterskin holds up to 4 pints. If you don’t drink sufficient water, you risk dehydration (see “Rules Glossary”)."
+      ],
+      "weight": 5.0
+    }
+  ]
+}

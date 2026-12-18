@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Human",
+    "source": "SRD5.2.1",
+    "size": "Small or Medium",
+    "speed": 30,
+    "skill_choices": {
+      "choose": 1,
+      "from": [
+        "Acrobatics",
+        "Animal Handling",
+        "Arcana",
+        "Athletics",
+        "Deception",
+        "History",
+        "Insight",
+        "Intimidation",
+        "Investigation",
+        "Medicine",
+        "Nature",
+        "Perception",
+        "Performance",
+        "Persuasion",
+        "Religion",
+        "Sleight of Hand",
+        "Stealth",
+        "Survival"
+      ]
+    },
+    "traits": [
+      "Resourceful",
+      "Skillful",
+      "Versatile"
+    ],
+    "trait_descriptions": {
+      "Resourceful": "You gain Heroic Inspiration whenever you finish a Long Rest",
+      "Skillful": "You gain proficiency in one skill of your choice",
+      "Versatile": "You gain an Origin feat of your choice (see “Feats”). Skilled is recommended"
+    }
+  }
+]

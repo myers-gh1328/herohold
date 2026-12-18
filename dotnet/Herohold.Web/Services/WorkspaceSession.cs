@@ -1,13 +1,14 @@
 using System.Text.Json;
 using Herohold.Core;
 using Herohold.Documents;
+using Herohold.Rules;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Herohold.Web.Services;
 
 /// <summary>A circuit-local view over the separately stored migration workspace.</summary>
-public sealed partial class WorkspaceSession(IWorkspaceStore repository, ICharacterRules? rules = null, ILogger<WorkspaceSession>? logger = null)
+public sealed partial class WorkspaceSession(IWorkspaceStore repository, ICharacterRules? rules = null, ILogger<WorkspaceSession>? logger = null, RulesCatalogSnapshot? catalog = null)
 {
     private readonly ILogger log = logger ?? NullLogger<WorkspaceSession>.Instance;
     private readonly SemaphoreSlim gate = new(1, 1);
@@ -27,10 +28,13 @@ public sealed partial class WorkspaceSession(IWorkspaceStore repository, ICharac
         try
         {
             Begin("Loading character…");
+            var starter = catalog?.ClassRecords.Count == 1 && catalog.ClassRecords[0].Source == "SRD5.2.1";
+            if (starter && currentId == SampleWorkspace.CharacterId)
+                currentId = (await repository.ListAsync()).FirstOrDefault()?.Id ?? StarterCharacter.Id;
             var loaded = await repository.LoadAsync(currentId);
             if (loaded is null)
             {
-                try { loaded = await repository.SaveAsync(SampleWorkspace.Create(), 0); }
+                try { loaded = await repository.SaveAsync(starter ? StarterCharacter.Create(rules!) : SampleWorkspace.Create(), 0); }
                 catch (WorkspaceConflictException)
                 {
                     // Two new circuits may initialize the fixture together. Adopt the winner.

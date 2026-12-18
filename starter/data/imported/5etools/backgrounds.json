@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Criminal",
+    "source": "SRD5.2.1",
+    "description": "Ability Scores: Dexterity, Constitution, Intelligence\nFeat: Alert (see “Feats”)\nSkill Proficiencies: Sleight of Hand and Stealth\nTool Proficiency: Thieves’ Tools\nEquipment: Choose A or B: (A) 2 Daggers, Thieves’\nTools, Crowbar, 2 Pouches, Traveler’s Clothes,\n16 GP; or (B) 50 GP",
+    "ability_options": {
+      "mode": "choose_weighted",
+      "abilities": [
+        "Dexterity",
+        "Constitution",
+        "Intelligence"
+      ],
+      "primary_bonus": 2,
+      "secondary_bonus": 1
+    },
+    "origin_feats": [
+      "Alert"
+    ],
+    "skill_proficiencies": [
+      "Sleight of Hand",
+      "Stealth"
+    ],
+    "tool_proficiencies": [
+      "Thieves' Tools"
+    ],
+    "tool_choices": null,
+    "equipment_packages": [
+      {
+        "name": "Gold",
+        "items": [
+          "50 GP"
+        ]
+      }
+    ],
+    "equipment": [
+      "50 GP"
+    ]
+  },
+  {
+    "name": "Soldier",
+    "source": "SRD5.2.1",
+    "description": "Ability Scores: Strength, Dexterity, Constitution\nFeat: Savage Attacker (see “Feats”)\nSkill Proficiencies: Athletics and Intimidation\nTool Proficiency: Choose one kind of Gaming Set (see\n“Equipment”)\nEquipment: Choose A or B: (A) Spear, Shortbow, 20\nArrows, Gaming Set (same as above), Healer’s Kit,\nQuiver, Traveler’s Clothes, 14 GP; or (B) 50 GP",
+    "ability_options": {
+      "mode": "choose_weighted",
+      "abilities": [
+        "Strength",
+        "Dexterity",
+        "Constitution"
+      ],
+      "primary_bonus": 2,
+      "secondary_bonus": 1
+    },
+    "origin_feats": [
+      "Savage Attacker"
+    ],
+    "skill_proficiencies": [
+      "Athletics",
+      "Intimidation"
+    ],
+    "tool_proficiencies": [],
+    "tool_choices": {
+      "choose": 1,
+      "from": [
+        "Any gaming set"
+      ]
+    },
+    "equipment_packages": [
+      {
+        "name": "Gold",
+        "items": [
+          "50 GP"
+        ]
+      }
+    ],
+    "equipment": [
+      "50 GP"
+    ]
+  }
+]

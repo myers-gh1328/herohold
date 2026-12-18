@@ -24,7 +24,7 @@ public sealed class SpeciesSourceCatalog
         catch (JsonException error) { throw new ArgumentException("The species spell catalog is malformed.", error); }
         if (raw["race"] is not JsonArray records || records.Count > 50000) throw new ArgumentException("Species spell sources must be a bounded array.");
         var species = new Dictionary<string, SpeciesSource>(StringComparer.OrdinalIgnoreCase);
-        foreach (var record in records.OfType<JsonObject>().Where(record => Text(record["source"]) == "XPHB"))
+        foreach (var record in records.OfType<JsonObject>().Where(record => Text(record["source"])  is "XPHB" or "SRD5.2.1"))
         {
             var entry = SpeciesSource.From(record);
             if (entry.Name.Length is 0 or > 200 || !species.TryAdd(entry.Name, entry)) throw new ArgumentException("Species spell source identities are invalid or duplicated.");

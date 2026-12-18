@@ -14,3 +14,6 @@
 **/*.pdf
 **/*.log
 **/appsettings.*.json
+
+!starter/
+!starter/**

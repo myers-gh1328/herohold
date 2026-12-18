@@ -24,7 +24,7 @@ public sealed class WeaponCapabilityCatalog
         catch(JsonException error){throw new ArgumentException("The weapon capability catalog is malformed.",error);}
         if(raw["baseitem"] is not JsonArray array||array.Count>50000)throw new ArgumentException("Weapon source records must be a bounded array.");
         var lookup=new Dictionary<string,JsonObject>(StringComparer.OrdinalIgnoreCase);
-        foreach(var item in array.OfType<JsonObject>().Where(item=>item["source"]?.GetValue<string>()=="XPHB"))
+        foreach(var item in array.OfType<JsonObject>().Where(item=>item["source"]?.GetValue<string>() is "XPHB" or "SRD5.2.1"))
         {var name=item["name"]?.GetValue<string>()??"";if(name.Length>0)lookup[name]=item;}
         var records=new List<WeaponCapabilityFact>();
         foreach(var weapon in catalog.WeaponRecords)
