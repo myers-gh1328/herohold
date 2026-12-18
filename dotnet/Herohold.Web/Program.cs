@@ -42,6 +42,8 @@ string FindRepositoryRoot(string start)
 {
     for(var current=new DirectoryInfo(start);current is not null;current=current.Parent)
         if(File.Exists(Path.Combine(current.FullName,"data","imported","5etools","classes.json")))return current.FullName;
+    var starter = Path.Combine(AppContext.BaseDirectory, "starter");
+    if (File.Exists(Path.Combine(starter, "data", "imported", "5etools", "classes.json"))) return starter;
     throw new InvalidOperationException("Configure Herohold:RepositoryRoot for the installed character rules data.");
 }
 var repositoryRoot=builder.Configuration["Herohold:RepositoryRoot"]??(File.Exists(Path.Combine(AppContext.BaseDirectory,"data","imported","5etools","classes.json"))?AppContext.BaseDirectory:FindRepositoryRoot(builder.Environment.ContentRootPath));

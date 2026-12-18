@@ -23,7 +23,7 @@ public sealed class ToolCatalog
             if(string.IsNullOrWhiteSpace(json)||Encoding.UTF8.GetByteCount(json)>32*1024*1024)throw new ArgumentException("A tool catalog is empty or exceeds its supported size.");
             JsonObject root;try{root=JsonNode.Parse(json,documentOptions:new(){MaxDepth=64}) as JsonObject??throw new ArgumentException("A tool catalog must be an object.");}catch(JsonException error){throw new ArgumentException("The tool catalog is malformed.",error);}
             if(root[key] is not JsonArray records||records.Count>50000)throw new ArgumentException("Tool records must be a bounded array.");
-            foreach(var record in records.OfType<JsonObject>().Where(record=>record["source"]?.GetValue<string>()=="XPHB"))
+            foreach(var record in records.OfType<JsonObject>().Where(record=>record["source"]?.GetValue<string>() is "XPHB" or "SRD5.2.1"))
             {
                 var type=record["type"]?.GetValue<string>()?.Split('|')[0]??"";if(!groups.TryGetValue(type,out var group))continue;
                 var name=record["name"]?.GetValue<string>()??"";if(string.IsNullOrWhiteSpace(name)||name.Length>200)throw new ArgumentException("Tool names must be bounded, nonempty text.");group.Add(name);

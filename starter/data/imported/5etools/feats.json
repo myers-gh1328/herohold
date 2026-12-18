@@ -1,0 +1,66 @@
+[
+  {
+    "id": "alert",
+    "name": "Alert",
+    "category": "origin",
+    "source": "SRD5.2.1",
+    "description": "You gain the following benefits. Initiative Proficiency. When you roll Initiative, you can add your Proficiency Bonus to the roll. Initiative Swap. Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition",
+    "repeatable": false
+  },
+  {
+    "id": "savage-attacker",
+    "name": "Savage Attacker",
+    "category": "origin",
+    "source": "SRD5.2.1",
+    "description": "You’ve trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target",
+    "repeatable": false
+  },
+  {
+    "id": "skilled",
+    "name": "Skilled",
+    "category": "origin",
+    "source": "SRD5.2.1",
+    "description": "You gain proficiency in any combination of three skills or tools of your choice",
+    "repeatable": false
+  },
+  {
+    "id": "archery",
+    "name": "Archery",
+    "category": "fighting_style",
+    "source": "SRD5.2.1",
+    "description": "You gain a +2 bonus to attack rolls you make with Ranged weapons",
+    "repeatable": false
+  },
+  {
+    "id": "defense",
+    "name": "Defense",
+    "category": "fighting_style",
+    "source": "SRD5.2.1",
+    "description": "While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class",
+    "repeatable": false
+  },
+  {
+    "id": "great-weapon-fighting",
+    "name": "Great Weapon Fighting",
+    "category": "fighting_style",
+    "source": "SRD5.2.1",
+    "description": "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit",
+    "repeatable": false
+  },
+  {
+    "id": "two-weapon-fighting",
+    "name": "Two-Weapon Fighting",
+    "category": "fighting_style",
+    "source": "SRD5.2.1",
+    "description": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren’t already adding it to the damage",
+    "repeatable": false
+  },
+  {
+    "id": "ability-score-improvement",
+    "name": "Ability Score Improvement",
+    "category": "general",
+    "source": "SRD5.2.1",
+    "description": "General Feat (Prerequisite: Level 4+)\nIncrease one ability score of your choice by 2, or\nincrease two ability scores of your choice by 1. This\nfeat can’t increase an ability score above 20.\nRepeatable. You can take this feat more than\nonce.",
+    "repeatable": true
+  }
+]

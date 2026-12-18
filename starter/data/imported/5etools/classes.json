@@ -1,0 +1,499 @@
+[
+  {
+    "name": "Fighter",
+    "source": "SRD5.2.1",
+    "hit_die": 10,
+    "primary_ability": [
+      "Strength",
+      "Dexterity"
+    ],
+    "saving_throw_proficiencies": [
+      "Strength",
+      "Constitution"
+    ],
+    "skill_choices": {
+      "choose": 2,
+      "from": [
+        "Acrobatics",
+        "Animal Handling",
+        "Athletics",
+        "History",
+        "Insight",
+        "Intimidation",
+        "Persuasion",
+        "Perception",
+        "Survival"
+      ]
+    },
+    "armor_proficiencies": [
+      "Light Armor",
+      "Medium Armor",
+      "Heavy Armor",
+      "Shields"
+    ],
+    "weapon_proficiencies": [
+      "Simple Weapons",
+      "Martial Weapons"
+    ],
+    "level_1_features": [
+      "Fighting Style",
+      "Second Wind",
+      "Weapon Mastery"
+    ],
+    "level_features": {
+      "1": [
+        "Fighting Style",
+        "Second Wind",
+        "Weapon Mastery"
+      ],
+      "2": [
+        "Action Surge",
+        "Tactical Mind"
+      ],
+      "3": [
+        "Fighter Subclass"
+      ],
+      "4": [
+        "Ability Score Improvement"
+      ],
+      "5": [
+        "Extra Attack",
+        "Tactical Shift"
+      ],
+      "6": [
+        "Ability Score Improvement"
+      ],
+      "8": [
+        "Ability Score Improvement"
+      ],
+      "9": [
+        "Indomitable",
+        "Tactical Master"
+      ],
+      "11": [
+        "Two Extra Attacks"
+      ],
+      "12": [
+        "Ability Score Improvement"
+      ],
+      "13": [
+        "Studied Attacks"
+      ],
+      "14": [
+        "Ability Score Improvement"
+      ],
+      "16": [
+        "Ability Score Improvement"
+      ],
+      "19": [
+        "Epic Boon"
+      ],
+      "20": [
+        "Three Extra Attacks"
+      ]
+    },
+    "feature_descriptions": {
+      "Fighting Style": "You have honed your martial prowess and gain a\nFighting Style feat of your choice (see “Feats”). De-\nfense is recommended.\nWhenever you gain a Fighter level, you can replace\nthe feat you chose with a different Fighting Style\nfeat.",
+      "Second Wind": "You have a limited well of physical and mental\nstamina that you can draw on. As a Bonus Action,\nyou can use it to regain Hit Points equal to 1d10\nplus your Fighter level.\nYou can use this feature twice. You regain one\nexpended use when you finish a Short Rest, and you\nregain all expended uses when you finish a Long\nRest.\nWhen you reach certain Fighter levels, you gain\nmore uses of this feature, as shown in the Second\nWind column of the Fighter Features table.",
+      "Weapon Mastery": "Your training with weapons allows you to use the\nmastery properties of three kinds of Simple or Mar-\ntial weapons of your choice. Whenever you finish\na Long Rest, you can practice weapon drills and\nchange one of those weapon choices.\nWhen you reach certain Fighter levels, you gain\nthe ability to use the mastery properties of more\nkinds of weapons, as shown in the Weapon Mastery\ncolumn of the Fighter Features table.",
+      "Action Surge": "You can push yourself beyond your normal limits\nfor a moment. On your turn, you can take one addi-\ntional action, except the Magic action.\nOnce you use this feature, you can’t do so again\nuntil you finish a Short or Long Rest. Starting at\nlevel 17, you can use it twice before a rest but only\nonce on a turn.",
+      "Tactical Mind": "You have a mind for tactics on and off the battle-\nfield. When you fail an ability check, you can expend\na use of your Second Wind to push yourself toward\nsuccess. Rather than regaining Hit Points, you roll\n1d10 and add the number rolled to the ability check,\npotentially turning it into a success. If the check still\nfails, this use of Second Wind isn’t expended.",
+      "Fighter Subclass": "You gain a Fighter subclass of your choice. The\nChampion subclass is detailed after this class’s de-\nscription. A subclass is a specialization that grants\nyou features at certain Fighter levels. For the rest\nof your career, you gain each of your subclass’s fea-\ntures that are of your Fighter level or lower.",
+      "Ability Score Improvement": "You gain the Ability Score Improvement feat (see\n“Feats”) or another feat of your choice for which you\nqualify. You gain this feature again at Fighter levels\n6, 8, 12, 14, and 16.",
+      "Extra Attack": "You can attack twice instead of once whenever you\ntake the Attack action on your turn.",
+      "Tactical Shift": "Whenever you activate your Second Wind with a\nBonus Action, you can move up to half your Speed\nwithout provoking Opportunity Attacks.",
+      "Indomitable": "If you fail a saving throw, you can reroll it with a\nbonus equal to your Fighter level. You must use the\nnew roll, and you can’t use this feature again until\nyou finish a Long Rest.\nYou can use this feature twice before a Long Rest\nstarting at level 13 and three times before a Long\nRest starting at level 17.",
+      "Tactical Master": "When you attack with a weapon whose mastery\nproperty you can use, you can replace that property\nwith the Push, Sap, or Slow property for that attack.",
+      "Two Extra Attacks": "You can attack three times instead of once when-\never you take the Attack action on your turn.",
+      "Studied Attacks": "You study your opponents and learn from each at-\ntack you make. If you make an attack roll against a\ncreature and miss, you have Advantage on your next\nattack roll against that creature before the end of\nyour next turn.",
+      "Epic Boon": "You gain an Epic Boon feat (see “Feats”) or another\nfeat of your choice for which you qualify. Boon of\nCombat Prowess is recommended.",
+      "Three Extra Attacks": "You can attack four times instead of once whenever\nyou take the Attack action on your turn."
+    },
+    "progression": {
+      "1": {
+        "features": [
+          {
+            "id": "fighter_1_fighting_style",
+            "type": "automatic_feature",
+            "name": "Fighting Style",
+            "source": "Fighter",
+            "level": 1
+          },
+          {
+            "id": "fighter_1_second_wind",
+            "type": "automatic_feature",
+            "name": "Second Wind",
+            "source": "Fighter",
+            "level": 1
+          },
+          {
+            "id": "fighter_1_weapon_mastery",
+            "type": "automatic_feature",
+            "name": "Weapon Mastery",
+            "source": "Fighter",
+            "level": 1
+          }
+        ],
+        "resources": {
+          "second_wind": 2,
+          "weapon_mastery_count": 3
+        }
+      },
+      "2": {
+        "features": [
+          {
+            "id": "fighter_2_action_surge",
+            "type": "automatic_feature",
+            "name": "Action Surge",
+            "source": "Fighter",
+            "level": 2
+          },
+          {
+            "id": "fighter_2_tactical_mind",
+            "type": "automatic_feature",
+            "name": "Tactical Mind",
+            "source": "Fighter",
+            "level": 2
+          }
+        ],
+        "resources": {
+          "second_wind": 2,
+          "weapon_mastery_count": 3
+        }
+      },
+      "3": {
+        "features": [
+          {
+            "id": "fighter_3_fighter_subclass",
+            "type": "subclass_choice",
+            "name": "Fighter Subclass",
+            "source": "Fighter",
+            "level": 3
+          }
+        ],
+        "resources": {
+          "second_wind": 2,
+          "weapon_mastery_count": 3
+        }
+      },
+      "4": {
+        "features": [
+          {
+            "id": "fighter_4_ability_score_improvement",
+            "type": "asi_or_feat",
+            "name": "Ability Score Improvement",
+            "source": "Fighter",
+            "level": 4
+          }
+        ],
+        "resources": {
+          "second_wind": 3,
+          "weapon_mastery_count": 4
+        }
+      },
+      "5": {
+        "features": [
+          {
+            "id": "fighter_5_extra_attack",
+            "type": "automatic_feature",
+            "name": "Extra Attack",
+            "source": "Fighter",
+            "level": 5
+          },
+          {
+            "id": "fighter_5_tactical_shift",
+            "type": "automatic_feature",
+            "name": "Tactical Shift",
+            "source": "Fighter",
+            "level": 5
+          }
+        ],
+        "resources": {
+          "second_wind": 3,
+          "weapon_mastery_count": 4
+        }
+      },
+      "6": {
+        "features": [
+          {
+            "id": "fighter_6_ability_score_improvement",
+            "type": "asi_or_feat",
+            "name": "Ability Score Improvement",
+            "source": "Fighter",
+            "level": 6
+          }
+        ],
+        "resources": {
+          "second_wind": 3,
+          "weapon_mastery_count": 4
+        }
+      },
+      "7": {
+        "features": [
+          {
+            "id": "fighter_7_subclass_feature",
+            "type": "subclass_choice",
+            "name": "Subclass Feature",
+            "source": "Fighter",
+            "level": 7
+          }
+        ],
+        "resources": {
+          "second_wind": 3,
+          "weapon_mastery_count": 4
+        }
+      },
+      "8": {
+        "features": [
+          {
+            "id": "fighter_8_ability_score_improvement",
+            "type": "asi_or_feat",
+            "name": "Ability Score Improvement",
+            "source": "Fighter",
+            "level": 8
+          }
+        ],
+        "resources": {
+          "second_wind": 3,
+          "weapon_mastery_count": 4
+        }
+      },
+      "9": {
+        "features": [
+          {
+            "id": "fighter_9_indomitable",
+            "type": "automatic_feature",
+            "name": "Indomitable",
+            "source": "Fighter",
+            "level": 9
+          },
+          {
+            "id": "fighter_9_tactical_master",
+            "type": "automatic_feature",
+            "name": "Tactical Master",
+            "source": "Fighter",
+            "level": 9
+          }
+        ],
+        "resources": {
+          "second_wind": 3,
+          "weapon_mastery_count": 4
+        }
+      },
+      "10": {
+        "features": [
+          {
+            "id": "fighter_10_subclass_feature",
+            "type": "subclass_choice",
+            "name": "Subclass Feature",
+            "source": "Fighter",
+            "level": 10
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 5
+        }
+      },
+      "11": {
+        "features": [
+          {
+            "id": "fighter_11_two_extra_attacks",
+            "type": "automatic_feature",
+            "name": "Two Extra Attacks",
+            "source": "Fighter",
+            "level": 11
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 5
+        }
+      },
+      "12": {
+        "features": [
+          {
+            "id": "fighter_12_ability_score_improvement",
+            "type": "asi_or_feat",
+            "name": "Ability Score Improvement",
+            "source": "Fighter",
+            "level": 12
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 5
+        }
+      },
+      "13": {
+        "features": [
+          {
+            "id": "fighter_13_studied_attacks",
+            "type": "automatic_feature",
+            "name": "Studied Attacks",
+            "source": "Fighter",
+            "level": 13
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 5
+        }
+      },
+      "14": {
+        "features": [
+          {
+            "id": "fighter_14_ability_score_improvement",
+            "type": "asi_or_feat",
+            "name": "Ability Score Improvement",
+            "source": "Fighter",
+            "level": 14
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 5
+        }
+      },
+      "15": {
+        "features": [
+          {
+            "id": "fighter_15_subclass_feature",
+            "type": "subclass_choice",
+            "name": "Subclass Feature",
+            "source": "Fighter",
+            "level": 15
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 5
+        }
+      },
+      "16": {
+        "features": [
+          {
+            "id": "fighter_16_ability_score_improvement",
+            "type": "asi_or_feat",
+            "name": "Ability Score Improvement",
+            "source": "Fighter",
+            "level": 16
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 6
+        }
+      },
+      "17": {
+        "features": [],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 6
+        }
+      },
+      "18": {
+        "features": [
+          {
+            "id": "fighter_18_subclass_feature",
+            "type": "subclass_choice",
+            "name": "Subclass Feature",
+            "source": "Fighter",
+            "level": 18
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 6
+        }
+      },
+      "19": {
+        "features": [
+          {
+            "id": "fighter_19_epic_boon",
+            "type": "asi_or_feat",
+            "name": "Epic Boon",
+            "source": "Fighter",
+            "level": 19
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 6
+        }
+      },
+      "20": {
+        "features": [
+          {
+            "id": "fighter_20_three_extra_attacks",
+            "type": "automatic_feature",
+            "name": "Three Extra Attacks",
+            "source": "Fighter",
+            "level": 20
+          }
+        ],
+        "resources": {
+          "second_wind": 4,
+          "weapon_mastery_count": 6
+        }
+      }
+    },
+    "level_1_rules": {
+      "second_wind": 2,
+      "weapon_mastery_count": 3
+    },
+    "class_options": {
+      "fighting_style": [
+        "Archery",
+        "Defense",
+        "Great Weapon Fighting",
+        "Two-Weapon Fighting"
+      ]
+    },
+    "subclasses": [
+      {
+        "id": "champion",
+        "name": "Champion",
+        "short_name": "Champion",
+        "source": "SRD5.2.1",
+        "level_features": {
+          "3": [
+            "Improved Critical",
+            "Remarkable Athlete"
+          ],
+          "7": [
+            "Additional Fighting Style"
+          ],
+          "10": [
+            "Heroic Warrior"
+          ],
+          "15": [
+            "Superior Critical"
+          ],
+          "18": [
+            "Survivor"
+          ]
+        },
+        "feature_descriptions": {
+          "Improved Critical": "Your attack rolls with weapons and Unarmed\nStrikes can score a Critical Hit on a roll of 19 or 20\non the d20.",
+          "Remarkable Athlete": "Thanks to your athleticism, you have Advantage on\nInitiative rolls and Strength (Athletics) checks.\nIn addition, immediately after you score a Critical\nHit, you can move up to half your Speed without\nprovoking Opportunity Attacks.",
+          "Additional Fighting Style": "You gain another Fighting Style feat of your choice.",
+          "Heroic Warrior": "The thrill of battle drives you toward victory.\nDuring combat, you can give yourself Heroic Inspi-\nration whenever you start your turn without it.",
+          "Superior Critical": "Your attack rolls with weapons and Unarmed\nStrikes can now score a Critical Hit on a roll of\n18–20 on the d20.",
+          "Survivor": "You attain the pinnacle of resilience in battle, giving\nyou these benefits.\nDefy Death. You have Advantage on Death Saving\nThrows. Moreover, when you roll 18–20 on a Death\nSaving Throw, you gain the benefit of rolling a 20 on\nit.\nHeroic Rally. At the start of each of your turns,\nyou regain Hit Points equal to 5 plus your Constitu-\ntion modifier if you are Bloodied and have at least 1\nHit Point."
+        }
+      }
+    ],
+    "equipment_packages": [
+      {
+        "name": "Gold",
+        "items": [
+          "155 GP"
+        ]
+      }
+    ],
+    "starting_equipment": [
+      "155 GP"
+    ]
+  }
+]

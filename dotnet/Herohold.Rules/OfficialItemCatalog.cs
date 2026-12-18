@@ -12,7 +12,7 @@ namespace Herohold.Rules;
 /// </summary>
 public sealed partial class OfficialItemCatalog:IItemCatalog
 {
-    public static readonly string[] Sources=["XPHB","XDMG"];
+    public static readonly string[] Sources=["XPHB","XDMG","SRD5.2.1"];
     private readonly Dictionary<string,CatalogItem> byName;
     private readonly Dictionary<string,(string Item,int Quantity)> packs;
     private readonly IReadOnlyDictionary<string,int> spellLevels;
@@ -30,7 +30,7 @@ public sealed partial class OfficialItemCatalog:IItemCatalog
     public static OfficialItemCatalog Parse(string rawItemsBaseJson,string rawItemsJson,IReadOnlyDictionary<string,int> spellLevels)
     {
         var records=Records(rawItemsBaseJson,"baseitem").Concat(Records(rawItemsJson,"item")).Where(r=>Sources.Contains(Text(r["source"]))).ToList();
-        var baseKinds=records.Where(r=>Text(r["source"])=="XPHB").GroupBy(r=>Text(r["name"]),StringComparer.OrdinalIgnoreCase)
+        var baseKinds=records.Where(r=>Text(r["source"]) is "XPHB" or "SRD5.2.1").GroupBy(r=>Text(r["name"]),StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g=>g.Key,g=>Kind(g.First()),StringComparer.OrdinalIgnoreCase);
         var items=new List<CatalogItem>();var packs=new Dictionary<string,(string,int)>(StringComparer.OrdinalIgnoreCase);var ids=new HashSet<string>(StringComparer.Ordinal);
         foreach(var r in records)

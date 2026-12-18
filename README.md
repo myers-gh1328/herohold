@@ -55,8 +55,9 @@ values.
 
 ## Rules data
 
-The rules catalogs and the official character sheet are Wizards of the Coast content and are
-**not** in this repository. Herohold expects them locally, git-ignored:
+Herohold includes an introductory SRD 5.2.1 catalog with Fighter/Champion, Human, Criminal and Soldier, plus mundane equipment and supported feats. The included catalog supports character creation and martial play. Advanced classes, spellcasting and additional species require a separate rules bundle.
+
+Full user-provided rules catalogs and the official character sheet stay local and git-ignored:
 
 | Path | Contents |
 | --- | --- |
@@ -65,8 +66,7 @@ The rules catalogs and the official character sheet are Wizards of the Coast con
 | `data/parity/` | Golden rules snapshots used by `Herohold.Parity.Tests` |
 | `templates/pdf/5E_CharacterSheet_Fillable.pdf` | Fillable sheet used for PDF export |
 
-Without them the app does not start and PDF export reports the missing sheet. The solution still
-builds; tests that need these files are tagged `[TestCategory("RulesData")]`.
+A fresh clone uses the included starter catalog. PDF export requires the optional sheet. The solution builds; tests that need these files are tagged `[TestCategory("RulesData")]`.
 
 ### Bring your own rules bundle
 
@@ -88,7 +88,7 @@ permission to use.
 
 ### Local Docker Compose
 
-Install Docker with Compose. After importing the rules into the checkout, run:
+Install Docker with Compose and run:
 
 ```sh
 docker compose up --build -d
@@ -99,9 +99,7 @@ restarts. The application listens on a dedicated container network; if its
 subnet overlaps an existing network, change the network, static IP and listener
 together. The published port is local to the machine.
 
-The SRD starter catalog is still under development. The commands above require
-a user-supplied bundle today. PDF export additionally requires a user-supplied
-fillable sheet. See the Container section for its optional runtime mount.
+To use a full rules bundle, mount your imported data directory over /content/data in a Compose override. PDF export requires a user-supplied fillable sheet. See the Container section for its optional runtime mount.
 
 ## Test
 
@@ -230,7 +228,7 @@ familiars, summons, and mounts.
 ## Container
 
 Build with `docker build -t herohold .` or use the GHCR image tagged
-`sha-<full commit>` from a verified main build. The image excludes rules and saves.
+`sha-<full commit>` from a verified main build. The image includes the SRD starter catalog and excludes local rules bundles and saves.
 
 Mount your own rules tree at `/content/data` and the fillable sheet at
 `/app/pdf-worker/CharacterSheet.pdf`, both read-only. Mount a writable directory
@@ -250,5 +248,4 @@ of any trusted reverse proxy. The proxy must support WebSockets.
 Herohold application code is available under the MIT license. Third-party
 dependencies and assets retain their respective licenses. User-provided rules
 and character sheet files have their own terms and are excluded from releases.
-The planned starter catalog will use permitted SRD 5.2.1 content with its own
-CC BY 4.0 attribution. See the [official SRD](https://www.dndbeyond.com/srd).
+The starter catalog uses SRD 5.2.1 under CC BY 4.0. See starter/ATTRIBUTION.txt for source and modification details. See the [official SRD](https://www.dndbeyond.com/srd).

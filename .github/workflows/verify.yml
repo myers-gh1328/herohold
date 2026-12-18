@@ -62,6 +62,15 @@ jobs:
           echo "IMAGE=$image" >> "$GITHUB_ENV"
           docker compose config --quiet
           docker build -t "$image" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+          docker run --rm --network none "$image" validate-rules /content
+          docker tag "$image" herohold:local
+          docker compose up --no-build -d
+          trap 'docker compose logs --tail=80; docker compose down' EXIT
+          curl --retry 15 --retry-delay 2 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8510/healthz
+          curl -fsS http://127.0.0.1:8510/ -o "$RUNNER_TEMP/starter.html"
+          grep -q 'Starter Fighter' "$RUNNER_TEMP/starter.html"
+          docker compose down
+          trap - EXIT
           echo '{"version":1,"operation":"probe"}' | docker run --rm -i --network none --entrypoint /app/pdf-worker/Herohold.PdfWorker "$image" | grep -q pdf_unsupported_operation
       - name: Publish the tested image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -85,7 +85,7 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
         IReadOnlyList<string> Styles()
         {
             string[] fallback=name=="Fighter"?FighterStyles:name=="Paladin"?["Blessed Warrior",..FighterStyles]:["Druidic Warrior",..FighterStyles];
-            return cls.Options.FightingStyle.Where(fallback.Contains).Concat(fallback).Distinct().ToList();
+            return cls.Source == "SRD5.2.1" ? cls.Options.FightingStyle : cls.Options.FightingStyle.Where(fallback.Contains).Concat(fallback).Distinct().ToList();
         }
         void Expertise(int level,string key,string label,int count)=>Multi(level,key,label,count,
             name=="Ranger"?Skills(key).Except(Sources(ProficiencySourceKind.Expertise,key),StringComparer.Ordinal):Skills(key),ClassChoiceApplyTarget.Expertise,ExpertiseNew(key));
@@ -163,7 +163,7 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
             Multi(source,"wild_shape_forms",$"Choose {count} Wild Shape forms",count,beasts.WildShapeOptions(targetLevel,shortName=="Moon"));
             Single(7,"elemental_fury","Choose Elemental Fury option",["Potent Spellcasting","Primal Strike"]);
         }
-        if(name=="Fighter"&&shortName=="Champion")Multi(7,"champion_additional_fighting_styles","Choose Additional Fighting Style",1,FighterStyles.Except(ReadValues(context,"fighting_style")),dependency:SubDependency());
+        if(name=="Fighter"&&shortName=="Champion")Multi(7,"champion_additional_fighting_styles","Choose Additional Fighting Style",1,Styles().Except(ReadValues(context,"fighting_style")),dependency:SubDependency());
         var style=ReadValues(context,"fighting_style").FirstOrDefault();
         if(name=="Paladin"&&style=="Blessed Warrior")Multi(2,"blessed_warrior_cantrips","Choose 2 Blessed Warrior cantrips",2,Spells(["Cleric"],[0]),ClassChoiceApplyTarget.SpellGrant,dependency:new("fighting_style","Blessed Warrior"));
         if(name=="Ranger"&&style=="Druidic Warrior")Multi(2,"druidic_warrior_cantrips","Choose 2 Druidic Warrior cantrips",2,Spells(["Druid"],[0]),ClassChoiceApplyTarget.SpellGrant,dependency:new("fighting_style","Druidic Warrior"));

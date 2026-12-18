@@ -31,4 +31,7 @@
     <Content Include="../../data/raw/5etools/items-base.json" Condition="Exists('../../data/raw/5etools/items-base.json')" Link="data/raw/5etools/items-base.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../data/raw/5etools/spells/spells-xphb.json" Condition="Exists('../../data/raw/5etools/spells/spells-xphb.json')" Link="data/raw/5etools/spells/spells-xphb.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../starter/**/*" Link="starter/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
