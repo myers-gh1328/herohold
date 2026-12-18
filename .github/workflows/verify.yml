@@ -65,8 +65,8 @@ jobs:
           docker run --rm --network none "$image" validate-rules /content
           docker tag "$image" herohold:local
           docker compose up --no-build -d
-          trap 'docker compose down' EXIT
-          curl --retry 15 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8510/healthz
+          trap 'docker compose logs --tail=80; docker compose down' EXIT
+          curl --retry 15 --retry-delay 2 --retry-all-errors --max-time 5 -fsS http://127.0.0.1:8510/healthz
           curl -fsS http://127.0.0.1:8510/ -o "$RUNNER_TEMP/starter.html"
           grep -q 'Starter Fighter' "$RUNNER_TEMP/starter.html"
           docker compose down
