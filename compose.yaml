@@ -1,0 +1,29 @@
+services:
+  herohold:
+    build: .
+    ports:
+      - "127.0.0.1:8510:8510"
+    environment:
+      ASPNETCORE_URLS: http://172.30.77.2:8510
+      Herohold__AllowLan: "true"
+      AllowedHosts: localhost;127.0.0.1
+      HOME: /state
+    networks:
+      app:
+        ipv4_address: 172.30.77.2
+    volumes:
+      - herohold-state:/state
+      - type: bind
+        source: ./data
+        target: /content/data
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+networks:
+  app:
+    ipam:
+      config:
+        - subnet: 172.30.77.0/24
+volumes:
+  herohold-state:

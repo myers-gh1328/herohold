@@ -7,6 +7,9 @@ using Herohold.Web.Components;
 using Herohold.Web.Services;
 using Microsoft.Extensions.DependencyInjection;
 
+if (args.Length > 0 && args[0] is "validate-rules" or "import-rules")
+    return RulesContentCommand.Run(args, Console.Error);
+
 if (args is ["import-json", ..])
 {
     var root = Environment.GetEnvironmentVariable("Herohold__RepositoryRoot") ?? FindRepositoryRoot(Directory.GetCurrentDirectory());
@@ -74,3 +77,4 @@ app.MapGet("/healthz", () => Results.Ok(new { status = "alive", application = "h
 app.MapStaticAssets();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.Run();
+return 0;
