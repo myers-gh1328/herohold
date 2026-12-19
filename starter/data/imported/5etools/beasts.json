@@ -1,1 +1,674 @@
-[]
+[
+  {
+    "name": "Allosaurus",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Ankylosaurus",
+    "creature_type": "Beast",
+    "challenge_rating": 3.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Ape",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Archelon",
+    "creature_type": "Beast",
+    "challenge_rating": 4.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Baboon",
+    "creature_type": "Beast",
+    "challenge_rating": 0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Badger",
+    "creature_type": "Beast",
+    "challenge_rating": 0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Bat",
+    "creature_type": "Beast",
+    "challenge_rating": 0,
+    "speeds": {
+      "fly": 30
+    }
+  },
+  {
+    "name": "Black Bear",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Blood Hawk",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 60
+    }
+  },
+  {
+    "name": "Boar",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Brown Bear",
+    "creature_type": "Beast",
+    "challenge_rating": 1,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Camel",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Cat",
+    "creature_type": "Beast",
+    "challenge_rating": 0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Constrictor Snake",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Crab",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Crocodile",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Deer",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Dire Wolf",
+    "creature_type": "Beast",
+    "challenge_rating": 1.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Draft Horse",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Eagle",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 60
+    }
+  },
+  {
+    "name": "Elephant",
+    "creature_type": "Beast",
+    "challenge_rating": 4.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Elk",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Frog",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Ape",
+    "creature_type": "Beast",
+    "challenge_rating": 7.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Badger",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Bat",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 60
+    }
+  },
+  {
+    "name": "Giant Boar",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Centipede",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Constrictor Snake",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Crab",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Crocodile",
+    "creature_type": "Beast",
+    "challenge_rating": 5.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Fire Beetle",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Frog",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Goat",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Hyena",
+    "creature_type": "Beast",
+    "challenge_rating": 1,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Lizard",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Octopus",
+    "creature_type": "Beast",
+    "challenge_rating": 1.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Rat",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Scorpion",
+    "creature_type": "Beast",
+    "challenge_rating": 3.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Seahorse",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Shark",
+    "creature_type": "Beast",
+    "challenge_rating": 5.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Spider",
+    "creature_type": "Beast",
+    "challenge_rating": 1.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Toad",
+    "creature_type": "Beast",
+    "challenge_rating": 1.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Venomous Snake",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Wasp",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 50
+    }
+  },
+  {
+    "name": "Giant Weasel",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Giant Wolf Spider",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Goat",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Hawk",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 60
+    }
+  },
+  {
+    "name": "Hippopotamus",
+    "creature_type": "Beast",
+    "challenge_rating": 4.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Hunter Shark",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Hyena",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Jackal",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Killer Whale",
+    "creature_type": "Beast",
+    "challenge_rating": 3.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Lion",
+    "creature_type": "Beast",
+    "challenge_rating": 1.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Lizard",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Mammoth",
+    "creature_type": "Beast",
+    "challenge_rating": 6.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Mastiff",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Mule",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Octopus",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Owl",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 60
+    }
+  },
+  {
+    "name": "Panther",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Piranha",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Plesiosaurus",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Polar Bear",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Pony",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Pteranodon",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 60
+    }
+  },
+  {
+    "name": "Rat",
+    "creature_type": "Beast",
+    "challenge_rating": 0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Raven",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 50
+    }
+  },
+  {
+    "name": "Reef Shark",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Rhinoceros",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Riding Horse",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Saber-Toothed Tiger",
+    "creature_type": "Beast",
+    "challenge_rating": 2.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Scorpion",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Seahorse",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Spider",
+    "creature_type": "Beast",
+    "challenge_rating": 0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Tiger",
+    "creature_type": "Beast",
+    "challenge_rating": 1.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Triceratops",
+    "creature_type": "Beast",
+    "challenge_rating": 5.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Tyrannosaurus Rex",
+    "creature_type": "Beast",
+    "challenge_rating": 8.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Venomous Snake",
+    "creature_type": "Beast",
+    "challenge_rating": 0.125,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Vulture",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 50
+    }
+  },
+  {
+    "name": "Warhorse",
+    "creature_type": "Beast",
+    "challenge_rating": 0.5,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Weasel",
+    "creature_type": "Beast",
+    "challenge_rating": 0.0,
+    "speeds": {
+      "fly": 0
+    }
+  },
+  {
+    "name": "Wolf",
+    "creature_type": "Beast",
+    "challenge_rating": 0.25,
+    "speeds": {
+      "fly": 0
+    }
+  }
+]

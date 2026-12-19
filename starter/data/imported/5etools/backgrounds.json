@@ -1,5 +1,42 @@
 [
   {
+    "name": "Acolyte",
+    "source": "SRD5.2.1",
+    "description": "Ability Scores: Intelligence, Wisdom, Charisma\nFeat: Magic Initiate (Cleric) (see “Feats”)\nSkill Proficiencies: Insight and Religion\nTool Proficiency: Calligrapher’s Supplies\nEquipment: Choose A or B: (A) Calligrapher’s Supplies,\nBook (prayers), Holy Symbol, Parchment (10 sheets),\nRobe, 8 GP; or (B) 50 GP",
+    "ability_options": {
+      "mode": "choose_weighted",
+      "abilities": [
+        "Intelligence",
+        "Wisdom",
+        "Charisma"
+      ],
+      "primary_bonus": 2,
+      "secondary_bonus": 1
+    },
+    "origin_feats": [
+      "Magic Initiate (Cleric)"
+    ],
+    "skill_proficiencies": [
+      "Insight",
+      "Religion"
+    ],
+    "tool_proficiencies": [
+      "Calligrapher's Supplies"
+    ],
+    "tool_choices": null,
+    "equipment_packages": [
+      {
+        "name": "Gold",
+        "items": [
+          "50 GP"
+        ]
+      }
+    ],
+    "equipment": [
+      "50 GP"
+    ]
+  },
+  {
     "name": "Criminal",
     "source": "SRD5.2.1",
     "description": "Ability Scores: Dexterity, Constitution, Intelligence\nFeat: Alert (see “Feats”)\nSkill Proficiencies: Sleight of Hand and Stealth\nTool Proficiency: Thieves’ Tools\nEquipment: Choose A or B: (A) 2 Daggers, Thieves’\nTools, Crowbar, 2 Pouches, Traveler’s Clothes,\n16 GP; or (B) 50 GP",
@@ -22,6 +59,43 @@
     ],
     "tool_proficiencies": [
       "Thieves' Tools"
+    ],
+    "tool_choices": null,
+    "equipment_packages": [
+      {
+        "name": "Gold",
+        "items": [
+          "50 GP"
+        ]
+      }
+    ],
+    "equipment": [
+      "50 GP"
+    ]
+  },
+  {
+    "name": "Sage",
+    "source": "SRD5.2.1",
+    "description": "Ability Scores: Constitution, Intelligence, Wisdom\nFeat: Magic Initiate (Wizard) (see “Feats”)\nSkill Proficiencies: Arcana and History\nTool Proficiency: Calligrapher’s Supplies\nEquipment: Choose A or B: (A) Quarterstaff, Callig-\nrapher’s Supplies, Book (history), Parchment (8\nsheets), Robe, 8 GP; or (B) 50 GP",
+    "ability_options": {
+      "mode": "choose_weighted",
+      "abilities": [
+        "Constitution",
+        "Intelligence",
+        "Wisdom"
+      ],
+      "primary_bonus": 2,
+      "secondary_bonus": 1
+    },
+    "origin_feats": [
+      "Magic Initiate (Wizard)"
+    ],
+    "skill_proficiencies": [
+      "Arcana",
+      "History"
+    ],
+    "tool_proficiencies": [
+      "Calligrapher's Supplies"
     ],
     "tool_choices": null,
     "equipment_packages": [

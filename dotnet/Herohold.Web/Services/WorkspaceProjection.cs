@@ -101,7 +101,7 @@ public static partial class WorkspaceProjection
     /// <summary>A catalog spell as the sheet uses it; a 2024 spell takes Herohold's modeled numbers for the same name.</summary>
     internal static SpellDefinition MapSpell(CatalogSpell spell,string castingSource)
     {
-        var edition=spell.Source;var modern=edition is "XPHB" or "2024";var known=modern?SpellCatalog.All.FirstOrDefault(s=>NormalizeName(s.Name)==NormalizeName(spell.Name)):null;
+        var edition=spell.Source;var modern=edition is "XPHB" or "2024" or "SRD5.2.1";var known=modern?SpellCatalog.All.FirstOrDefault(s=>NormalizeName(s.Name)==NormalizeName(spell.Name)):null;
         return (known??new SpellDefinition{Id=Slug(spell.Name),Name=spell.Name,Level=spell.Level}) with{
             AttackRollKind=spell.SpellAttackKind is {Length:>0} attackKind?attackKind:known?.AttackRollKind,AttackPattern=modern&&Enum.TryParse<SpellAttackPattern>(spell.SpellAttackPattern,out var attackPattern)?attackPattern:known?.AttackPattern??SpellAttackPattern.Unmodeled,
             CastingSource=castingSource,RulesSource=spell.Source,School=spell.School,
