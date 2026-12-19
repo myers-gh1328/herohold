@@ -55,7 +55,7 @@ values.
 
 ## Rules data
 
-Herohold includes an introductory SRD 5.2.1 catalog with Fighter/Champion, Human, Criminal and Soldier, plus mundane equipment and supported feats. The included catalog supports character creation and martial play. Advanced classes, spellcasting and additional species require a separate rules bundle.
+Herohold includes the SRD 5.2.1 catalog with all twelve classes and their SRD subclasses, nine species, four backgrounds, 19 feats, 339 spells and 648 equipment names. Some effects and advanced choices are table-managed. The catalog includes the gold starting-equipment option for each class and background. A full user-provided rules bundle can add other 2024 content.
 
 Full user-provided rules catalogs and the official character sheet stay local and git-ignored:
 

@@ -2,7 +2,345 @@
   "race": [
     {
       "name": "Human",
-      "source": "SRD5.2.1"
+      "source": "SRD5.2.1",
+      "darkvision": 0,
+      "resist": []
+    },
+    {
+      "name": "Dwarf",
+      "source": "SRD5.2.1",
+      "darkvision": 120,
+      "resist": [
+        "Poison"
+      ]
+    },
+    {
+      "name": "Dragonborn",
+      "source": "SRD5.2.1",
+      "darkvision": 60,
+      "resist": []
+    },
+    {
+      "name": "Elf",
+      "source": "SRD5.2.1",
+      "darkvision": 60,
+      "resist": [],
+      "_versions": [
+        {
+          "name": "Drow",
+          "additionalSpells": [
+            {
+              "name": "Drow",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Dancing Lights"
+                ]
+              },
+              "innate": {
+                "3": {
+                  "daily": {
+                    "1": [
+                      "Faerie Fire"
+                    ]
+                  }
+                },
+                "5": {
+                  "daily": {
+                    "1": [
+                      "Darkness"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "darkvision": 120
+        },
+        {
+          "name": "High Elf",
+          "additionalSpells": [
+            {
+              "name": "High Elf",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Prestidigitation"
+                ]
+              },
+              "innate": {
+                "3": {
+                  "daily": {
+                    "1": [
+                      "Detect Magic"
+                    ]
+                  }
+                },
+                "5": {
+                  "daily": {
+                    "1": [
+                      "Misty Step"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wood Elf",
+          "additionalSpells": [
+            {
+              "name": "Wood Elf",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Druidcraft"
+                ]
+              },
+              "innate": {
+                "3": {
+                  "daily": {
+                    "1": [
+                      "Longstrider"
+                    ]
+                  }
+                },
+                "5": {
+                  "daily": {
+                    "1": [
+                      "Pass without Trace"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gnome",
+      "source": "SRD5.2.1",
+      "darkvision": 60,
+      "resist": [],
+      "_versions": [
+        {
+          "name": "Forest Gnome",
+          "additionalSpells": [
+            {
+              "name": "Forest Gnome",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Minor Illusion"
+                ]
+              },
+              "innate": {
+                "1": {
+                  "daily": {
+                    "pb": [
+                      "Speak with Animals"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rock Gnome",
+          "additionalSpells": [
+            {
+              "name": "Rock Gnome",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Mending",
+                  "Prestidigitation"
+                ]
+              },
+              "innate": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Goliath",
+      "source": "SRD5.2.1",
+      "darkvision": 0,
+      "resist": []
+    },
+    {
+      "name": "Halfling",
+      "source": "SRD5.2.1",
+      "darkvision": 0,
+      "resist": []
+    },
+    {
+      "name": "Orc",
+      "source": "SRD5.2.1",
+      "darkvision": 120,
+      "resist": []
+    },
+    {
+      "name": "Tiefling",
+      "source": "SRD5.2.1",
+      "darkvision": 60,
+      "resist": [],
+      "_versions": [
+        {
+          "name": "Abyssal",
+          "additionalSpells": [
+            {
+              "name": "Abyssal",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Poison Spray",
+                  "Thaumaturgy"
+                ]
+              },
+              "innate": {
+                "3": {
+                  "daily": {
+                    "1": [
+                      "Ray of Sickness"
+                    ]
+                  }
+                },
+                "5": {
+                  "daily": {
+                    "1": [
+                      "Hold Person"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "resist": [
+            "Poison"
+          ]
+        },
+        {
+          "name": "Chthonic",
+          "additionalSpells": [
+            {
+              "name": "Chthonic",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Chill Touch",
+                  "Thaumaturgy"
+                ]
+              },
+              "innate": {
+                "3": {
+                  "daily": {
+                    "1": [
+                      "False Life"
+                    ]
+                  }
+                },
+                "5": {
+                  "daily": {
+                    "1": [
+                      "Ray of Enfeeblement"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "resist": [
+            "Necrotic"
+          ]
+        },
+        {
+          "name": "Infernal",
+          "additionalSpells": [
+            {
+              "name": "Infernal",
+              "ability": {
+                "choose": [
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "known": {
+                "_": [
+                  "Fire Bolt",
+                  "Thaumaturgy"
+                ]
+              },
+              "innate": {
+                "3": {
+                  "daily": {
+                    "1": [
+                      "Hellish Rebuke"
+                    ]
+                  }
+                },
+                "5": {
+                  "daily": {
+                    "1": [
+                      "Darkness"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "resist": [
+            "Fire"
+          ]
+        }
+      ]
     }
   ]
 }

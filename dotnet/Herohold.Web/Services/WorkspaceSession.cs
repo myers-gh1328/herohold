@@ -28,7 +28,7 @@ public sealed partial class WorkspaceSession(IWorkspaceStore repository, ICharac
         try
         {
             Begin("Loading character…");
-            var starter = catalog?.ClassRecords.Count == 1 && catalog.ClassRecords[0].Source == "SRD5.2.1";
+            var starter = catalog?.ClassRecords.Any(c => c.Source == "SRD5.2.1") == true;
             if (starter && currentId == SampleWorkspace.CharacterId)
                 currentId = (await repository.ListAsync()).FirstOrDefault()?.Id ?? StarterCharacter.Id;
             var loaded = await repository.LoadAsync(currentId);

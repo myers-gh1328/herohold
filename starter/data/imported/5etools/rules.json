@@ -22,6 +22,9 @@
   "origin_feats": [
     "Alert",
     "Savage Attacker",
-    "Skilled"
+    "Skilled",
+    "Magic Initiate (Cleric)",
+    "Magic Initiate (Druid)",
+    "Magic Initiate (Wizard)"
   ]
 }
