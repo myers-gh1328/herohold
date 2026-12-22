@@ -1,0 +1,2556 @@
+{
+  "spell": [
+    {
+      "name": "Acid Arrow",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Acid Splash",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Aid",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Alarm",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Alter Self",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Animal Friendship",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Animal Messenger",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Animal Shapes",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Animate Dead",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Animate Objects",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Antilife Shell",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Antimagic Field",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Antipathy/Sympathy",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Arcane Eye",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Arcane Hand",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Arcane Lock",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Arcane Sword",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Arcanist's Magic Aura",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Astral Projection",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Augury",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Awaken",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Bane",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Banishment",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Barkskin",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Beacon of Hope",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Bestow Curse",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Black Tentacles",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Blade Barrier",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Bless",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Blight",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Blindness/Deafness",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Blink",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Blur",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Branding Smite",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Burning Hands",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Call Lightning",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Calm Emotions",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Chain Lightning",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Charm Person",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Chill Touch",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Circle of Death",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Clairvoyance",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Clone",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Cloudkill",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Color Spray",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Command",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Commune",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Commune with Nature",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Comprehend Languages",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Compulsion",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Cone of Cold",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Confusion",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Conjure Animals",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Conjure Celestial",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Conjure Elemental",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Conjure Fey",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Conjure Minor Elementals",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Conjure Woodland Beings",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Contact Other Plane",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Contagion",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Contingency",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Continual Flame",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Control Water",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Control Weather",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Counterspell",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Create Food and Water",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Create or Destroy Water",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Create Undead",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Creation",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Cure Wounds",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dancing Lights",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Darkness",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Darkvision",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Daylight",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Death Ward",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Delayed Blast Fireball",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Demiplane",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Detect Evil and Good",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Detect Magic",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Detect Poison and Disease",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Detect Thoughts",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dimension Door",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Disguise Self",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Disintegrate",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dispel Evil and Good",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dispel Magic",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Divination",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Divine Favor",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Divine Word",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dominate Beast",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dominate Monster",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dominate Person",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Dream",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Druidcraft",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Earthquake",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Eldritch Blast",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Enhance Ability",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Enlarge/Reduce",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Entangle",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Enthrall",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Etherealness",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Expeditious Retreat",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Eyebite",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Fabricate",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Faerie Fire",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Faithful Hound",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "False Life",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Fear",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Feather Fall",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Feeblemind",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Find Familiar",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Find Steed",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Find the Path",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Find Traps",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Finger of Death",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Fireball",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Fire Bolt",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Fire Shield",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Fire Storm",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Flame Blade",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Flame Strike",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Flaming Sphere",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Flesh to Stone",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Floating Disk",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Fly",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Fog Cloud",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Forbiddance",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Forcecage",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Foresight",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Freedom of Movement",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Freezing Sphere",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Gaseous Form",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Gate",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Geas",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Gentle Repose",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Giant Insect",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Glibness",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Globe of Invulnerability",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Glyph of Warding",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Goodberry",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Grease",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Greater Invisibility",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Greater Restoration",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Guardian of Faith",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Guards and Wards",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Guidance",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Guiding Bolt",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Gust of Wind",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hallow",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hallucinatory Terrain",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Harm",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Haste",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Heal",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Healing Word",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Heat Metal",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hellish Rebuke",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Heroes' Feast",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Heroism",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hideous Laughter",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hold Monster",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hold Person",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Holy Aura",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hunter's Mark",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Hypnotic Pattern",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Ice Storm",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Identify",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Illusory Script",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Imprisonment",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Incendiary Cloud",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Inflict Wounds",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Insect Plague",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Instant Summons",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Invisibility",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Irresistible Dance",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Jump",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Knock",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Legend Lore",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Lesser Restoration",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Levitate",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Light",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Lightning Bolt",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Locate Animals or Plants",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Locate Creature",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Locate Object",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Longstrider",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mage Armor",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mage Hand",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Magic Circle",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Magic Jar",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Magic Missile",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Magic Mouth",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Magic Weapon",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Magnificent Mansion",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Major Image",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mass Cure Wounds",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mass Heal",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mass Healing Word",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mass Suggestion",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Maze",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Meld into Stone",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Mending",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Message",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Meteor Swarm",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mind Blank",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Minor Illusion",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mirage Arcane",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mirror Image",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Mislead",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Misty Step",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Modify Memory",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Moonbeam",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Move Earth",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Nondetection",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Pass without Trace",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Passwall",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Phantasmal Killer",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Phantom Steed",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Planar Ally",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Planar Binding",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Plane Shift",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Plant Growth",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Poison Spray",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Polymorph",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Power Word Kill",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Power Word Stun",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Prayer of Healing",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Prestidigitation",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Prismatic Spray",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Prismatic Wall",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Private Sanctum",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Produce Flame",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Programmed Illusion",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Project Image",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Protection from Energy",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Protection from Evil and Good",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Protection from Poison",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Purify Food and Drink",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Raise Dead",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Ray of Enfeeblement",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Ray of Frost",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Regenerate",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Reincarnate",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Remove Curse",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Resilient Sphere",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Resistance",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Resurrection",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Reverse Gravity",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Revivify",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Rope Trick",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sacred Flame",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sanctuary",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Scorching Ray",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Scrying",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Secret Chest",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "See Invisibility",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Seeming",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sending",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sequester",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Shapechange",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Shatter",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Shield",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Shield of Faith",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Shillelagh",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Shocking Grasp",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Silence",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Silent Image",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Simulacrum",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sleep",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sleet Storm",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Slow",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Spare the Dying",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Speak with Animals",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Speak with Dead",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Speak with Plants",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Spider Climb",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Spike Growth",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Spirit Guardians",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Spiritual Weapon",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Stinking Cloud",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Stone Shape",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Stoneskin",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Storm of Vengeance",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Suggestion",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sunbeam",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Sunburst",
+      "source": "SRD5.1",
+      "level": 8,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Symbol",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Telekinesis",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Telepathic Bond",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Teleport",
+      "source": "SRD5.1",
+      "level": 7,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Teleportation Circle",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Thaumaturgy",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Thunderwave",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Time Stop",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Tiny Hut",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Tongues",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Transport via Plants",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Tree Stride",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "True Polymorph",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "True Resurrection",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "True Seeing",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "True Strike",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Unseen Servant",
+      "source": "SRD5.1",
+      "level": 1,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Vampiric Touch",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Vicious Mockery",
+      "source": "SRD5.1",
+      "level": 0,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wall of Fire",
+      "source": "SRD5.1",
+      "level": 4,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wall of Force",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wall of Ice",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wall of Stone",
+      "source": "SRD5.1",
+      "level": 5,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wall of Thorns",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Warding Bond",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Water Breathing",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Water Walk",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": true
+      }
+    },
+    {
+      "name": "Web",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Weird",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wind Walk",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wind Wall",
+      "source": "SRD5.1",
+      "level": 3,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Wish",
+      "source": "SRD5.1",
+      "level": 9,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Word of Recall",
+      "source": "SRD5.1",
+      "level": 6,
+      "meta": {
+        "ritual": false
+      }
+    },
+    {
+      "name": "Zone of Truth",
+      "source": "SRD5.1",
+      "level": 2,
+      "meta": {
+        "ritual": false
+      }
+    }
+  ]
+}
