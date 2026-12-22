@@ -97,6 +97,8 @@ public sealed class CharacterBuildCatalog
             weighted=new(){Name=background.Name.Length>0?background.Name:"Background",AllowedAbilities=allowed,Primary=primary,Secondary=secondary,PrimaryBonus=bgRule.PrimaryBonus??2,SecondaryBonus=bgRule.SecondaryBonus??1,SplitEvenly=splitEvenly};
         }
         var adjustments=new List<ScoreAdjustment>();
+        var original = CharacterRulesEdition.FromSource(build.RulesEdition) == CharacterRulesEdition.Original;
+        if(original) adjustments.AddRange(OriginalOriginRules.AbilityIncreases(kind, build, allowUnresolved, issues));
         foreach(var record in build.AbilityScoreAdjustments??[])
         {
             var sourceType=record.SourceType;var raises=new Dictionary<Ability,int>(record.Adjustments);
@@ -104,11 +106,11 @@ public sealed class CharacterBuildCatalog
             if(id.Length==0)id=sourceType=="class_level"?"class-level:"+record.SourceClass+":"+(record.SourceLevel??0):sourceType=="feat"?"feat:"+(record.SourceFeat??record.SourceName??""):"legacy:"+adjustments.Count;
             adjustments.Add(new(){SourceId=id,SourceName=record.SourceName??id,Increases=raises,Maximum=record.Maximum??20});
         }
-        var scores=AbilityScoreRules.Calculate(new(){ClassName=className,Level=level,BaseScores=baseScores,Background=weighted,Adjustments=adjustments});
+        var scores=AbilityScoreRules.Calculate(new(){RulesEdition=build.RulesEdition,ClassName=className,Level=level,BaseScores=baseScores,Background=weighted,Adjustments=adjustments});
         var originInstances=NativeOriginFeatInstances.Derive(build,background,kind);
         var origins=originInstances.Select(instance=>instance.Name).ToList();
         var originSkills=originInstances.Where(instance=>instance.Name=="Skilled").SelectMany(instance=>ChoiceReading.Names(instance.Choices.Get("skills")));
-        var skills=new HashSet<string>(background.SkillProficiencies.Concat(ChoiceReading.Names(spOptions.Get("skill_proficiencies"),true))
+        var skills=new HashSet<string>(background.SkillProficiencies.Concat(kind.SkillProficiencies).Concat(ChoiceReading.Names(spOptions.Get("skill_proficiencies"),true))
             .Concat(ChoiceReading.Names(options.Get("class_skills"),true)).Concat(originSkills).Concat(manualSkills));
         var skillGrants = (build.Feats ?? []).SelectMany(feat =>
             (catalog?.FeatRecords.FirstOrDefault(definition => definition.Id == feat.FeatId && definition.Name == feat.Name)?.GrantedSkills ?? [])

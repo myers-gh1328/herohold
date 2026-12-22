@@ -9,6 +9,7 @@ public static class AbilityScoreRules
         if(input.ClassName is null||input.ClassName.Length>200||input.Level is <1 or >20||input.BaseScores is null||input.Adjustments is null||input.Adjustments.Count>100)
             throw new ArgumentException("Ability score inputs exceed the supported bounds.");
         if(input.BaseScores.Any(pair=>!Enum.IsDefined(pair.Key)||pair.Value is <1 or >30))throw new ArgumentException("Base scores must use valid abilities and scores1–30.");
+        var original = CharacterRulesEdition.FromSource(input.RulesEdition) == CharacterRulesEdition.Original;
         var scores=Enum.GetValues<Ability>().ToDictionary(a=>a,a=>input.BaseScores.GetValueOrDefault(a,10));
         var background=scores.ToDictionary(pair=>pair.Key,_=>0);var bonuses=scores.ToDictionary(pair=>pair.Key,_=>0);
         var maximums=scores.ToDictionary(pair=>pair.Key,_=>20);
@@ -46,11 +47,12 @@ public static class AbilityScoreRules
         }
         if(input.Level==20)
         {
-            var abilities=input.ClassName=="Barbarian"?new[]{Ability.Strength,Ability.Constitution}:input.ClassName=="Monk"?new[]{Ability.Dexterity,Ability.Wisdom}:[];
+            var abilities=input.ClassName=="Barbarian"?new[]{Ability.Strength,Ability.Constitution}:input.ClassName=="Monk"&&!original?new[]{Ability.Dexterity,Ability.Wisdom}:[];
             var name=input.ClassName=="Barbarian"?"Primal Champion":"Body and Mind";
             var id="class:"+input.ClassName+":20:"+name;
             if(abilities.Length>0&&ids.Contains(id))throw new ArgumentException("Automatic class score sources must not also be supplied explicitly.");
-            foreach(var ability in abilities){Apply(ability,4,25,name,bonuses);maximums[ability]=25;}
+            var cap = original ? 24 : 25;
+            foreach(var ability in abilities){Apply(ability,4,cap,name,bonuses);maximums[ability]=cap;}
         }
         return new(){Scores=ReadOnly(scores),BackgroundBonuses=ReadOnly(background),SourceBonuses=ReadOnly(bonuses),Maximums=ReadOnly(maximums),
             Calculations=ReadOnly(terms.ToDictionary(pair=>pair.Key,pair=>new Calculation(scores[pair.Key],pair.Value.AsReadOnly())))};
