@@ -11,11 +11,13 @@ public sealed partial class SqliteCharacterRecordStore : ICharacterRecordStore
     private readonly DbContextOptions<HeroholdDbContext> options;
 
     private readonly IItemCatalog items;
+    private readonly IItemCatalog originalItems;
 
     /// <param name="items">The official items. Without them every item stays homebrew.</param>
-    public SqliteCharacterRecordStore(string databasePath, IItemCatalog? items = null)
+    public SqliteCharacterRecordStore(string databasePath, IItemCatalog? items = null, IItemCatalog? originalItems = null)
     {
         this.items = items ?? EmptyItemCatalog.Instance;
+        this.originalItems = originalItems ?? EmptyItemCatalog.Instance;
         ArgumentException.ThrowIfNullOrWhiteSpace(databasePath);
         var full = Path.GetFullPath(databasePath);
         Directory.CreateDirectory(Path.GetDirectoryName(full)!);

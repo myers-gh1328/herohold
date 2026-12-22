@@ -17,6 +17,27 @@ public sealed class RestTests
         var eligibleMulticlass = multiclass with { Character = multiclass.Character with { Build = new() { ClassLevels = new() { ["Ranger"] = 10, ["Fighter"] = 2 } } } };
         Assert.AreEqual(1, PlayRules.Rest(eligibleMulticlass, request).Exhaustion);
     }
+    [TestMethod]
+    public void OriginalLongRestRecoversHalfHitDiceAndRangerHasNoTirelessShortRest()
+    {
+        var w = Workspace();
+        w = w with { Character = w.Character with { ClassName = "Ranger", Level = 5, Exhaustion = 2,
+            Build = new() { RulesEdition = "2014" }, Resources = [new() { Id = "hitdice", Name = "Hit Dice", Maximum = 5, Remaining = 0 }] } };
+        var request = new RestRequest { OperationId = "original-long", SourceRevision = 1, Kind = RestKind.Long };
+        var preview = RestRules.Preview(w, request);
+        Assert.AreEqual(2, preview.Resources.Single().Remaining);
+        Assert.AreEqual(1, preview.Exhaustion);
+        var shortRest = RestRules.Preview(w with { Character = w.Character with { Level = 10 } }, request with { Kind = RestKind.Short });
+        Assert.AreEqual(2, shortRest.Exhaustion);
+        var mixed = w with { Character = w.Character with { Play = w.Character.Play with { HitDiePools = [
+            new() { Id = "hd8", Sides = 8, Maximum = 3, Remaining = 0 }, new() { Id = "hd10", Sides = 10, Maximum = 2, Remaining = 0 }] } } };
+        Assert.Throws<ArgumentException>(() => RestRules.Preview(mixed, request));
+        var recovered = RestRules.Preview(mixed, request with { HitDieRecoveries = new() { ["hd8"] = 1, ["hd10"] = 1 } });
+        Assert.AreEqual(2, recovered.Resources.Single().Remaining);
+        Assert.AreEqual(1, recovered.HitDiePools.Single(pool => pool.Id == "hd8").Remaining);
+        Assert.AreEqual(1, recovered.HitDiePools.Single(pool => pool.Id == "hd10").Remaining);
+    }
+
     private static WorkspaceSnapshot Workspace() => new()
     {
         Revision = 1,

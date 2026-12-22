@@ -16,7 +16,11 @@ public sealed partial class NativeCharacterBuilder
     /// </summary>
     internal CharacterCalculation Calculate(CharacterDraft draft,CharacterState? source,bool addGainedHp,DraftScope? scope=null)
     {
-        CharacterRulesEdition.RequireSupported(draft.Build.RulesEdition);
+        if (CharacterRulesEdition.FromSource(draft.Build.RulesEdition) != CharacterRulesEdition.FromSource(rulesEdition))
+        {
+            CharacterRulesEdition.RequireSupported(draft.Build.RulesEdition);
+            throw new CharacterWorkflowException("rules_edition_conflict", "The character edition does not match the selected rules catalog.");
+        }
         if(draft.Build.ClassTracks is not null||draft.Build.ClassLevels is {Count:>1})return CalculateTracks(draft,source,addGainedHp);
         var shownSubclass=draft.Build.Subclass;
         var build=Identity(draft.Build);var cls=catalog.Class(build.ClassName);
@@ -300,7 +304,7 @@ public sealed partial class NativeCharacterBuilder
     /// </summary>
     internal CharacterDraft Import(JsonObject document)
     {
-        var migrated=CanonicalCharacterRules.Migrate(document);
+        var migrated=CanonicalCharacterRules.Migrate(document,rulesEdition);
         var draft=CharacterDraft.FromDocument(migrated) with{Facts=WorkspaceProjection.ImportedFacts(migrated)};
         if(!SettlesOnImport(draft))return draft;
         return Import(draft,new(){Proficiencies=ObservedProficiencies.From(migrated),Ownership=ShownOwnership.From(migrated),

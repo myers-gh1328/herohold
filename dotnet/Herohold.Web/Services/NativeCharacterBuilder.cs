@@ -3,7 +3,7 @@ using System.Text.Json;
 using Herohold.Core;
 using Herohold.Rules;
 namespace Herohold.Web.Services;
-public sealed partial class NativeCharacterBuilder(ClassProgressionCatalog classes,RulesCatalogSnapshot catalog,CharacterBuildCatalog builds,CreationChoiceRules creation,ActiveFeatureRules features,SpellGrantRules grants,ClassResourceRules resources,WeaponCapabilityCatalog weapons,ExistingFeatValidationRules? ownedFeatRules=null):ICharacterDraftRules
+public sealed partial class NativeCharacterBuilder(ClassProgressionCatalog classes,RulesCatalogSnapshot catalog,CharacterBuildCatalog builds,CreationChoiceRules creation,ActiveFeatureRules features,SpellGrantRules grants,ClassResourceRules resources,WeaponCapabilityCatalog weapons,ExistingFeatValidationRules? ownedFeatRules=null,string rulesEdition=CharacterRulesEdition.Revised):ICharacterDraftRules
 {
     private readonly ExistingFeatValidationRules ownedFeats=ownedFeatRules??new(catalog,new(catalog));
     private static string Text(JsonNode? n)=>n is JsonValue v&&v.TryGetValue<string>(out var text)?text:"";

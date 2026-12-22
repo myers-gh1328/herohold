@@ -148,7 +148,7 @@ public static partial class WorkspaceProjection
         document["senses"] = new JsonArray([.. c.Derived.Senses.Select(s => (JsonNode?)new JsonObject { ["type"] = s.Type, ["range"] = s.Range, ["sources"] = Names(s.Sources) })]);
         NativeExportOverlay.Apply(document, NativeExportProjection.Create(c));
         document["spellcasting_sources"] = new JsonArray([.. c.Derived.SpellcastingSources.Select(s => (JsonNode?)new JsonObject { ["source_name"] = s.SourceName, ["source_type"] = s.SourceType, ["ability"] = s.Ability.ToString(), ["spell_save_dc"] = s.SpellSaveDc, ["spell_attack_bonus"] = s.SpellAttackBonus })]);
-        return CanonicalCharacterRules.Migrate(document);
+        return CanonicalCharacterRules.Migrate(document, c.Build?.RulesEdition ?? CharacterRulesEdition.Revised);
     }
 
     /// <summary>

@@ -191,7 +191,7 @@ public sealed class CharacterBuildCatalog
         var final=StandingRules.Calculate(input with{SkillProficiencies=skills.ToList(),Expertise=expertise.ToList(),SaveProficiencies=saves.ToList()});
         var summary=new NativeBuildSummary{ClassName=progression.ClassName,SubclassName=progression.SubclassName,Scores=scores,Standing=final,ManualSources=new(){Skills=manualSkills.ToList().AsReadOnly(),Expertise=manualExpertise.ToList().AsReadOnly(),Saves=manualSaves.ToList().AsReadOnly()},Issues=issues.Distinct().ToList().AsReadOnly()};
         var proficiencySources=ClassChoiceProficiencySources.Build(build,cls,background,kind,summary).Concat(skillGrants).Distinct();
-        var languages=LanguageRules.Derive(build,proficiencySources.Where(source=>source.Kind==ProficiencySourceKind.Language).ToArray(),allowUnresolved,observed.Languages,observed.PreviousLanguages);
+        var languages=LanguageRules.Derive(build,proficiencySources.Where(source=>source.Kind==ProficiencySourceKind.Language).ToArray(),allowUnresolved,observed.Languages,observed.PreviousLanguages,kind.LanguageChoices+background.LanguageChoices);
         return summary with{Languages=languages,ProficiencySources=proficiencySources.Where(source=>source.Kind!=ProficiencySourceKind.Language).Concat(languages.Sources).ToList().AsReadOnly(),Issues=summary.Issues.Concat(languages.Issues).Distinct().ToList().AsReadOnly()};
     }
     private static T Lookup<T>(Dictionary<string,T> records,string name,bool draft)where T:new()=>records.TryGetValue(name,out var record)?record:draft?new():throw new ArgumentException("A selected build source is missing from the trusted catalog.");

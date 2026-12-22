@@ -267,6 +267,7 @@ public sealed record RestRequest : PlayRequest
 {
     public List<SourcePreparationChange> SourceChanges { get; init; } = [];
     public List<HitDieSpend> HitDieSpends { get; init; } = [];
+    public Dictionary<string, int> HitDieRecoveries { get; init; } = new(StringComparer.Ordinal);
     public RestKind Kind { get; init; }
     public DiceMode Mode { get; init; }
     public int HitDiceToSpend { get; init; }

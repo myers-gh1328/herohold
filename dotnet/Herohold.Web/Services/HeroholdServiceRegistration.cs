@@ -57,13 +57,58 @@ public static class HeroholdServiceRegistration
         services.AddSingleton<IPdfService>(new PdfWorkerClient(pdfWorkerAssembly));
         services.AddSingleton<NativePdfImportReviewService>();
         services.AddSingleton<ICharacterRules, CharacterRules>();
+        services.AddKeyedSingleton<ICharacterRules>(CharacterRulesEdition.Revised, (provider, _) => provider.GetRequiredService<ICharacterRules>());
+        services.AddKeyedSingleton<RulesCatalogSnapshot>(CharacterRulesEdition.Revised, (provider, _) => provider.GetRequiredService<RulesCatalogSnapshot>());
+        services.AddKeyedSingleton<ClassProgressionCatalog>(CharacterRulesEdition.Revised, (provider, _) => provider.GetRequiredService<ClassProgressionCatalog>());
+        services.AddKeyedSingleton<IItemCatalog>(CharacterRulesEdition.Revised, (provider, _) => provider.GetRequiredService<IItemCatalog>());
+        services.AddKeyedSingleton<WeaponCapabilityCatalog>(CharacterRulesEdition.Revised, (provider, _) => provider.GetRequiredService<WeaponCapabilityCatalog>());
+        services.AddKeyedSingleton<ToolCatalog>(CharacterRulesEdition.Revised, (provider, _) => provider.GetRequiredService<ToolCatalog>());
+        AddOriginalCatalog(services, repositoryRoot);
         return services;
+    }
+
+    /// <summary>Register the bundled original data under its own edition key.</summary>
+    private static void AddOriginalCatalog(IServiceCollection services, string repositoryRoot)
+    {
+        var directory = new[] { Path.Combine(repositoryRoot, "2014"), Path.Combine(repositoryRoot, "starter", "2014"),
+            Path.Combine(AppContext.BaseDirectory, "starter", "2014") }.FirstOrDefault(Directory.Exists);
+        if (directory is null) return;
+        string Read(string name) => File.ReadAllText(Path.Combine(directory, name + ".json"));
+        var classes = Read("classes");
+        var spells = Read("spells");
+        var items = Read("items-base");
+        var snapshot = RulesCatalogSnapshot.Parse(classes, Read("species"), Read("backgrounds"), Read("feats"), spells,
+            Read("equipment"), Read("weapons"), Read("spells-raw"));
+        var edition = CharacterRulesEdition.Original;
+        services.AddKeyedSingleton(edition, snapshot);
+        services.AddKeyedSingleton(edition, ClassProgressionCatalog.Parse(classes));
+        services.AddKeyedSingleton<IItemCatalog>(edition, OfficialItemCatalog.Parse(items, "{\"item\":[]}",
+            snapshot.SpellRecords.ToDictionary(spell => spell.Name, spell => spell.Level, StringComparer.OrdinalIgnoreCase), edition));
+        services.AddKeyedSingleton(edition, WeaponCapabilityCatalog.Parse(items, snapshot, edition));
+        services.AddKeyedSingleton(edition, ToolCatalog.Parse(items, rulesEdition: edition));
+        services.AddKeyedSingleton<ICharacterRules>(edition, (provider, _) =>
+        {
+            var classCatalog = provider.GetRequiredKeyedService<ClassProgressionCatalog>(edition);
+            var tools = provider.GetRequiredKeyedService<ToolCatalog>(edition);
+            var weapons = provider.GetRequiredKeyedService<WeaponCapabilityCatalog>(edition);
+            var species = SpeciesSourceCatalog.Empty;
+            var reference = RulesReference.Empty;
+            var choices = new ClassChoiceRules(classCatalog, snapshot, BeastChoiceCatalog.Parse("[]"), SpellCapabilityCatalog.Parse(Read("spells-raw")));
+            var featSelection = new FeatSelectionRules(snapshot, tools: tools);
+            var edits = new CharacterEditRules(snapshot);
+            var builder = new NativeCharacterBuilder(classCatalog, snapshot, CharacterBuildCatalog.From(classCatalog, snapshot),
+                new CreationChoiceRules(snapshot, classCatalog, choices, reference, species, tools),
+                new ActiveFeatureRules(snapshot, classCatalog, choices, reference, species),
+                new SpellGrantRules(classCatalog, snapshot, RawSpeciesSpellCatalog.From(species, snapshot)),
+                new ClassResourceRules(classCatalog), weapons, new ExistingFeatValidationRules(snapshot, featSelection), edition);
+            return new CharacterRules(builder, edits, new NativeLevelUpRules(snapshot, classCatalog, featSelection, edits, builder), snapshot, provider.GetRequiredService<IPdfService>());
+        });
     }
 
     /// <summary>Characters in the SQLite database at <paramref name="databasePath"/>, recalculated by the rules on load.</summary>
     public static IServiceCollection AddHeroholdStorage(this IServiceCollection services, string databasePath)
     {
-        services.AddSingleton<ICharacterRecordStore>(provider => new SqliteCharacterRecordStore(databasePath, provider.GetService<IItemCatalog>()));
+        services.AddSingleton<ICharacterRecordStore>(provider => new SqliteCharacterRecordStore(databasePath, provider.GetService<IItemCatalog>(), provider.GetKeyedService<IItemCatalog>(CharacterRulesEdition.Original)));
         services.AddSingleton<CharacterHydrator>();
         services.AddSingleton<IWorkspaceStore, RecordWorkspaceStore>();
         return services;

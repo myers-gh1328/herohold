@@ -37,7 +37,12 @@ public sealed class CreationChoiceRules(RulesCatalogSnapshot catalog,ClassProgre
         void Multi(string id,string label,string[] path,IEnumerable<string> options,int count,string section="class",bool required=true)=>Add(id,label,BuildChoiceMode.Multi,path,Named(options),count,section,required);
         Add("name","Character name",BuildChoiceMode.Text,["name"],section:"identity");
         foreach(var item in new[]{("class","Class",catalog.ClassEntries),("species","Species",catalog.SpeciesEntries),("background","Background",catalog.BackgroundEntries)})Add(item.Item1,item.Item2,BuildChoiceMode.Single,[item.Item1],item.Item3.Select(e=>new BuildChoiceOption{Value=ChoiceValue.Of(e.Name),Label=e.Name,Description=e.Description,Source=e.Source}),section:"identity");
-        Multi("origin_languages","Choose two standard languages",["origin_languages"],LanguageRules.StandardLanguages,2,"origin");
+        if (CharacterRulesEdition.FromSource(build.RulesEdition) == CharacterRulesEdition.Original)
+        {
+            var languageCount = (species?.LanguageChoices??0) + (background?.LanguageChoices??0);
+            if (languageCount > 0) Multi("origin_languages", "Choose origin languages", ["origin_languages"], LanguageRules.OriginalLanguages.Except(species?.Languages??[]).Except(background?.Languages??[]), languageCount, "origin");
+        }
+        else Multi("origin_languages","Choose two standard languages",["origin_languages"],LanguageRules.StandardLanguages,2,"origin");
         Add("base_ability_scores","Ability scores",BuildChoiceMode.AbilityScores,["base_ability_scores"],section:"abilities",details:new(){Minimum=1,Maximum=30,Abilities=Abilities});
         issues.AddRange(AbilityGenerationRules.Validate(build));
         var abilityOptions=(background?.AbilityOptions.Abilities??[]).ToArray();

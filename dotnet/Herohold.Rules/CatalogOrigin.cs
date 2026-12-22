@@ -13,6 +13,7 @@ public sealed record CatalogBackground
     public IReadOnlyList<string> ToolProficiencies { get; init; } = [];
     public CatalogPick ToolChoices { get; init; } = new(0, []);
     public IReadOnlyList<string> Languages { get; init; } = [];
+    public int LanguageChoices { get; init; }
     public string Feature { get; init; } = "";
     public IReadOnlyDictionary<string, string> FeatureDescriptions { get; init; } = new Dictionary<string, string>();
     public IReadOnlyList<string> Equipment { get; init; } = [];
@@ -23,7 +24,7 @@ public sealed record CatalogBackground
         Name = CatalogText.Text(b["name"]), Source = CatalogText.Text(b["source"]),
         AbilityOptions = b["ability_options"] is JsonObject a ? new() { Mode = CatalogText.Text(a["mode"]), Abilities = CatalogText.Strings(a["abilities"]), PrimaryBonus = CatalogText.Integer(a["primary_bonus"]), SecondaryBonus = CatalogText.Integer(a["secondary_bonus"]) } : new(),
         OriginFeats = CatalogText.Strings(b["origin_feats"]), SkillProficiencies = CatalogText.Strings(b["skill_proficiencies"]), ToolProficiencies = CatalogText.Strings(b["tool_proficiencies"]),
-        ToolChoices = CatalogText.Pick(b["tool_choices"]), Languages = CatalogText.Strings(b["languages"]), Feature = CatalogText.Text(b["feature"]),
+        ToolChoices = CatalogText.Pick(b["tool_choices"]), Languages = CatalogText.Strings(b["languages"]), LanguageChoices = CatalogText.Integer(b["language_choices"]) ?? 0, Feature = CatalogText.Text(b["feature"]),
         FeatureDescriptions = CatalogText.Map(b["feature_descriptions"]), Equipment = CatalogText.Strings(b["equipment"]),
         EquipmentPackages = [.. (b["equipment_packages"] as JsonArray ?? []).OfType<JsonObject>().Select(p => new EquipmentPackage(CatalogText.Text(p["name"]), CatalogText.Strings(p["items"])))]
     };
@@ -46,6 +47,7 @@ public sealed record CatalogSpecies
     public string Size { get; init; } = "";
     public int Speed { get; init; } = 30;
     public IReadOnlyList<string> Languages { get; init; } = [];
+    public int LanguageChoices { get; init; }
     public CatalogPick SkillChoices { get; init; } = new(0, []);
     /// <summary>A named choice such as Draconic Ancestry, stored under its key in the species options.</summary>
     public SpeciesChoice? ChoiceOptions { get; init; }
@@ -61,7 +63,7 @@ public sealed record CatalogSpecies
     public static CatalogSpecies From(JsonObject s) => new()
     {
         Name = CatalogText.Text(s["name"]), Source = CatalogText.Text(s["source"]), Size = CatalogText.Text(s["size"]), Speed = CatalogText.Integer(s["speed"]) ?? 30,
-        Languages = CatalogText.Strings(s["languages"]), SkillChoices = CatalogText.Pick(s["skill_choices"]),
+        Languages = CatalogText.Strings(s["languages"]), LanguageChoices = CatalogText.Integer(s["language_choices"]) ?? 0, SkillChoices = CatalogText.Pick(s["skill_choices"]),
         ChoiceOptions = s["choice_options"] is JsonObject c ? new(CatalogText.Text(c["name"]), CatalogText.Text(c["key"]), CatalogText.Strings(c["options"])) : null,
         LineageOptions = [.. (s["lineage_options"] as JsonArray ?? []).OfType<JsonObject>().Select(l => new SpeciesLineage(CatalogText.Text(l["name"]), CatalogText.Strings(l["level_1_spells"]), CatalogText.Strings(l["spellcasting_abilities"])))],
         Traits = CatalogText.Strings(s["traits"]), TraitDescriptions = CatalogText.Map(s["trait_descriptions"]),

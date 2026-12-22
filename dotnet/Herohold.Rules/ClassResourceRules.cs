@@ -24,7 +24,7 @@ public sealed class ClassResourceRules(ClassProgressionCatalog classes)
     {
         ArgumentNullException.ThrowIfNull(facts);ArgumentNullException.ThrowIfNull(build);ArgumentNullException.ThrowIfNull(features);
         var level=facts.Level;var profile=ClassProgressionRules.AtLevel(classes,build.ClassName.Length>0?build.ClassName:facts.ClassName,level,facts.Subclass);
-        var name=profile.ClassName;var raw=Table(profile.Resources);var options=facts.ClassOptions;
+        var name=profile.ClassName;var original = CharacterRulesEdition.FromSource(facts.RulesEdition) == CharacterRulesEdition.Original;var raw=Table(profile.Resources);var options=facts.ClassOptions;
         var shortName=level<classes.Find(name).SubclassLevel?"":classes.Find(name).SubclassNamed(profile.SubclassName)?.ShortName??"";
         var pb=CharacterCalculations.ProficiencyBonus(level);raw["proficiency_bonus"]=ChoiceValue.Of(pb);
         var modifiers=build.Standing.Modifiers.ToDictionary(pair=>pair.Key,pair=>pair.Value.Total);
@@ -43,14 +43,14 @@ public sealed class ClassResourceRules(ClassProgressionCatalog classes)
             var range=ChoiceValue.Of(level>=18?30:10);raw["aura_of_protection_range"]=range;raw["paladin_aura_range"]=range;if(level>=10)raw["aura_of_courage_range"]=range;
             if(level>=7)foreach(var aura in profile.SubclassFeaturesUpToLevel.Where(feature=>feature.StartsWith("Aura ",StringComparison.Ordinal)))raw[Slug(aura)+"_range"]=range;
         }
-        if(name=="Cleric"&&level>=20){raw["greater_divine_intervention_wish_available"]=ChoiceValue.Of(true);raw["greater_divine_intervention_wish_recharge"]=ChoiceValue.Of("2d4 long rests");}
-        if(name=="Druid"&&level>=20){raw["archdruid_wild_shape_slot_conversion"]=ChoiceValue.Of(true);raw["archdruid_wild_shape_slot_conversion_recharge"]=ChoiceValue.Of("long_rest");raw["archdruid_initiative_wild_shape_recovery"]=ChoiceValue.Of(1);}
-        if(name=="Ranger")
+        if(!original&&name=="Cleric"&&level>=20){raw["greater_divine_intervention_wish_available"]=ChoiceValue.Of(true);raw["greater_divine_intervention_wish_recharge"]=ChoiceValue.Of("2d4 long rests");}
+        if(!original&&name=="Druid"&&level>=20){raw["archdruid_wild_shape_slot_conversion"]=ChoiceValue.Of(true);raw["archdruid_wild_shape_slot_conversion_recharge"]=ChoiceValue.Of("long_rest");raw["archdruid_initiative_wild_shape_recovery"]=ChoiceValue.Of(1);}
+        if(!original&&name=="Ranger")
         {if(level>=6){raw["climb_speed"]=ChoiceValue.Of(speed);raw["swim_speed"]=ChoiceValue.Of(speed);}if(level>=14)raw["natures_veil_recharge"]=ChoiceValue.Of("long_rest");if(level>=20)raw["hunters_mark_damage_die"]=ChoiceValue.Of("1d10");}
         if(name=="Rogue"&&level>=20){raw["stroke_of_luck_uses"]=ChoiceValue.Of(1);raw["stroke_of_luck_recharge"]=ChoiceValue.Of("short_or_long_rest");}
-        if(name=="Sorcerer"&&level>=20){raw["arcane_apotheosis_free_metamagic_per_turn"]=ChoiceValue.Of(1);raw["arcane_apotheosis_requires_innate_sorcery"]=ChoiceValue.Of(true);}
-        if(name=="Warlock"&&level>=20){raw["eldritch_master_pact_slot_recovery"]=ChoiceValue.Of("all");raw["eldritch_master_recovery_trigger"]=ChoiceValue.Of("magical_cunning");}
-        if(features.OriginFeats.Contains("Lucky"))raw["luck_points"]=ChoiceValue.Of(pb);
+        if(!original&&name=="Sorcerer"&&level>=20){raw["arcane_apotheosis_free_metamagic_per_turn"]=ChoiceValue.Of(1);raw["arcane_apotheosis_requires_innate_sorcery"]=ChoiceValue.Of(true);}
+        if(!original&&name=="Warlock"&&level>=20){raw["eldritch_master_pact_slot_recovery"]=ChoiceValue.Of("all");raw["eldritch_master_recovery_trigger"]=ChoiceValue.Of("magical_cunning");}
+        if(!original&&features.OriginFeats.Contains("Lucky"))raw["luck_points"]=ChoiceValue.Of(pb);
         foreach(var pair in Table(profile.SubclassGrants.Resources))raw[pair.Key]=pair.Value;
         if(name=="Fighter"&&shortName=="Battle Master")
         {
@@ -68,8 +68,14 @@ public sealed class ClassResourceRules(ClassProgressionCatalog classes)
         if(name=="Barbarian"&&shortName=="Berserker"&&level>=14)Alternate("intimidating_presence","Rage");
         if(name=="Rogue"&&shortName=="Soulknife"&&level>=13)Alternate("psychic_veil","Psionic Energy Die");
         if(name=="Fighter"&&shortName=="Psi Warrior"&&level>=15)Alternate("bulwark_of_force","Psionic Energy Die");
-        if(name=="Paladin"&&level>=20)
+        if(!original&&name=="Paladin"&&level>=20)
         {var prefix=shortName switch{"Devotion"=>"holy_nimbus","Glory"=>"living_legend","Vengeance"=>"avenging_angel","Ancients"=>"elder_champion",_=>""};if(prefix.Length>0)Alternate(prefix,"Level 5 spell slot");}
+        if (original)
+        {
+            if (name=="Druid"&&level>=2&&level<20) raw["wild_shape"]=ChoiceValue.Of(2);
+            if (name=="Bard") raw["bardic_die"]=ChoiceValue.Of($"1d{(level<5?6:level<10?8:level<15?10:12)}");
+            if (name=="Paladin"&&level>=3) raw["channel_divinity"]=ChoiceValue.Of(1);
+        }
         foreach(var pair in dependent.Values)raw[pair.Key]=ChoiceValue.Of(pair.Value);
         if(profile.Spellcasting is {} casting)
         {raw["spellcasting_ability"]=ChoiceValue.Of(casting.Ability.ToString());raw["spell_slots"]=Slots(casting.Slots);}
@@ -90,6 +96,14 @@ public sealed class ClassResourceRules(ClassProgressionCatalog classes)
             ["bardic_inspiration_uses"]=("bardic-inspiration","Bardic Inspiration",level>=5?"short_or_long_rest":"long_rest",null),["action_surge_uses"]=("action-surge","Action Surge","short_or_long_rest",null),["indomitable_uses"]=("indomitable","Indomitable","long_rest",null),
             ["superiority_dice"]=("superiority","Superiority Dice","short_or_long_rest",null),["psionic_energy_dice"]=("psionic-energy","Psionic Energy Dice","short_or_long_rest",1),["portent_dice"]=("portent","Portent dice","long_rest",null),["arcane_ward_max_hp"]=("arcane-ward","Arcane Ward HP","manual",null),
             ["war_priest_uses"]=("war-priest","War Priest","short_or_long_rest",null),["warding_flare_uses"]=("warding-flare","Warding Flare",features.Features.Contains("Improved Warding Flare")?"short_or_long_rest":"long_rest",null),["natures_veil_uses"]=("natures-veil","Nature's Veil","long_rest",null),["stroke_of_luck_uses"]=("stroke-of-luck","Stroke of Luck","short_or_long_rest",null)};
+        if (original)
+        {
+            profiles["rages"]=("rage","Rage","long_rest",null);
+            profiles["wild_shape"]=("wild-shape","Wild Shape","short_or_long_rest",null);
+            profiles["second_wind"]=("second-wind","Second Wind","short_or_long_rest",null);
+            profiles["channel_divinity"]=("channel-divinity","Channel Divinity","short_or_long_rest",null);
+            profiles["ki_points"]=("ki","Ki points","short_or_long_rest",null);
+        }
         foreach(var pair in profiles){var p=pair.Value;Add(p.Id,p.Name,Number(raw.GetValueOrDefault(pair.Key)),p.Recharge,p.Amount,note:pair.Key=="portent_dice"?"Record the new foretelling die values separately after a Long Rest.":pair.Key=="arcane_ward_max_hp"?"Restore this ward only as its feature permits; recovery is manual.":"");}
         foreach(var pair in raw.GetValueOrDefault("spell_slots")?.Fields??[])if(int.TryParse(pair.Key,out var slot))Add(name=="Warlock"?"pact":"slot"+slot,name=="Warlock"?"Pact slots":"Level "+slot+" slots",Number(pair.Value),name=="Warlock"?"short_or_long_rest":"long_rest",slot:slot);
         foreach(var pair in raw)

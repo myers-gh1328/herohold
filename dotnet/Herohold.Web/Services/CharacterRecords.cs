@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Herohold.Core;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Herohold.Web.Services;
 
@@ -48,18 +49,20 @@ public static class CharacterRecords
 }
 
 /// <summary>Rebuilds a full character from its record through the rules.</summary>
-public sealed class CharacterHydrator(ICharacterRules rules)
+public sealed class CharacterHydrator(ICharacterRules rules, IServiceProvider? provider = null)
 {
     public Task<CharacterState> HydrateAsync(CharacterRecord record, CancellationToken ct = default)
     {
         ct.ThrowIfCancellationRequested();
-        CharacterRulesEdition.RequireSupported(CharacterRulesEdition.FromSource(record.RulesSource));
-        if (CharacterRulesEdition.FromSource(record.RulesSource) != CharacterRulesEdition.FromSource(record.Build.RulesEdition))
+        var edition = CharacterRulesEdition.FromSource(record.RulesSource);
+        if (edition != CharacterRulesEdition.FromSource(record.Build.RulesEdition))
             throw new CharacterWorkflowException("rules_edition_conflict", "The saved character has conflicting rules editions.");
+        var editionRules = edition == CharacterRulesEdition.Revised ? rules : provider?.GetKeyedService<ICharacterRules>(edition);
+        if (editionRules is null) CharacterRulesEdition.RequireSupported(edition);
         var seed = CharacterRecords.Seed(record);
         // The rules read the inventory for equipped armor and weapons; without it they would fall back to starting gear.
         var draft = new CharacterDraft { Id = record.Id, Build = record.Build, Inventory = [.. record.Facts.Equipment], IncludeDefaultEquipment = false, Facts = record.Facts };
-        var projected = rules.Recalculate(draft, seed);
+        var projected = editionRules!.Recalculate(draft, seed);
         return Task.FromResult(projected with
         {
             CurrentHp = Math.Min(seed.CurrentHp, projected.MaximumHp), TemporaryHp = seed.TemporaryHp,

@@ -13,7 +13,7 @@ public sealed class CharacterEditRules(RulesCatalogSnapshot catalog)
         ArgumentNullException.ThrowIfNull(character);ArgumentNullException.ThrowIfNull(patch);
         var changes=patch.Fields??throw new ArgumentException("Only supported character choices may be edited.");
         if(changes.Keys.Any(key=>!Allowed.Contains(key)))throw new ArgumentException("Only supported character choices may be edited.");
-        if(changes.TryGetValue("origin_languages",out var languages)&&(languages.Items is not {} names||names.Count>100||names.Any(name=>name.Text is not {} text||!LanguageRules.StandardLanguages.Contains(text,StringComparer.Ordinal))))
+        if(changes.TryGetValue("origin_languages",out var languages)&&(languages.Items is not {} names||names.Count>100||names.Any(name=>name.Text is not {} text||!(character.RulesEdition==CharacterRulesEdition.Original?LanguageRules.OriginalLanguages:LanguageRules.StandardLanguages).Contains(text,StringComparer.Ordinal))))
             throw new ArgumentException("Origin language choices must be a bounded list of standard languages; imported languages stay in their separate ownership record.");
         foreach(var key in new[]{"class_options","species_options","background_options","origin_feat_choices","folio_origin_feat_choices","base_ability_scores","spells","presentation_preferences"})if(changes.TryGetValue(key,out var value)&&value.Fields is null)throw new ArgumentException(key+" must be an object.");
         foreach(var key in new[]{"name","species","background","class","subclass","ability_score_method"})if(changes.TryGetValue(key,out var value)&&value.Text is null)throw new ArgumentException(key+" must be text.");

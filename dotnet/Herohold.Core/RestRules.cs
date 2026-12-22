@@ -15,6 +15,7 @@ public static class RestRules
         if (w.Revision != r.SourceRevision) throw new WorkspaceConflictException("This rest draft is stale. Reload and start a fresh rest.");
         if (!Enum.IsDefined(r.Kind) || !Enum.IsDefined(r.Mode)) throw new ArgumentException("Choose a valid rest and dice mode.");
         var c = w.Character;
+        var original = c.Build?.RulesEdition == CharacterRulesEdition.Original;
         if (c.CurrentHp == 0) throw new ArgumentException("A Short or Long Rest must start with at least 1 Hit Point. Resolve recovery from zero HP first.");
         var prepared = Preparation(c, r);
         var (known,owned)=CantripSelection(c,r);
@@ -45,16 +46,19 @@ public static class RestRules
             var pool = resources[i];
             var recover = r.Kind == RestKind.Long ? pool.Id == "hitdice" || pool.Recovery is RecoveryRest.Short or RecoveryRest.Long
                 : pool.Id != "hitdice" && pool.Recovery == RecoveryRest.Short;
-            if (recover) resources[i] = pool with { Remaining = r.Kind == RestKind.Short && pool.ShortRestRecoveryAmount is { } amount
+            if (recover) resources[i] = pool with { Remaining = original && r.Kind == RestKind.Long && pool.Id == "hitdice"
+                ? Math.Min(pool.Maximum, pool.Remaining + Math.Max(1, pool.Maximum / 2))
+                : r.Kind == RestKind.Short && pool.ShortRestRecoveryAmount is { } amount
                 ? Math.Min(pool.Maximum, pool.Remaining + amount) : pool.Maximum };
         }
         if(r.ChangeCantrips)prepared.RemoveAll(id=>c.Play.Preparation.OwnedCantripSpellIds.Contains(id)&&!owned.Contains(id));
         return new()
         {
-            Exhaustion = r.Kind == RestKind.Long || RangerRules.ClassLevel(c) >= 10 ? Math.Max(0, c.Exhaustion - 1) : c.Exhaustion,
+            Exhaustion = r.Kind == RestKind.Long || !original && RangerRules.ClassLevel(c) >= 10 ? Math.Max(0, c.Exhaustion - 1) : c.Exhaustion,
             CurrentHp = hp, MaximumHp = c.MaximumHp, HitDiceSpent = r.HitDiceToSpend, HitDice = values, Resources = resources,
             PreparedSpellIds = prepared, KnownSpellIds=known,OwnedCantripSpellIds=owned,EndsConcentration = r.EndConcentration,
             Note = r.Kind == RestKind.Short ? "Only selected Hit Dice and short-rest pools recover; daily pools stay spent."
+                : original ? "Recover HP, up to half your Hit Dice (minimum one), and eligible daily pools."
                 : "Recover HP, all Hit Dice, and eligible daily pools. Existing conditions remain unless explicitly ended."
         };
     }
