@@ -14,7 +14,7 @@ public static class CanonicalCharacterRules
     }
     public static JsonObject Create()
     {
-        var created=Defaults.DeepClone().AsObject();created["character_id"]=Guid.NewGuid().ToString("N");return created;
+        var created=Defaults.DeepClone().AsObject();created["character_id"]=Guid.NewGuid().ToString("N");created["rules_edition"]=Herohold.Core.CharacterRulesEdition.Revised;return created;
     }
     public static JsonObject Migrate(JsonObject source)
     {
@@ -25,7 +25,10 @@ public static class CanonicalCharacterRules
             if(source[field] is not null&&source[field] is not JsonObject)throw new ArgumentException(field+" must be an object.");
         foreach(var field in new[]{"general_feats","origin_languages","equipment","custom_equipment","feature_configurations","level_history","hp_history","hp_rolls","ability_score_adjustments"})
             if(source[field] is not null&&source[field] is not JsonArray)throw new ArgumentException(field+" must be an array.");
+        var edition=Herohold.Core.CharacterRulesEdition.FromDocument(source);
+        Herohold.Core.CharacterRulesEdition.RequireSupported(edition);
         var nodes=0;var clean=Clean(source,0,ref nodes)!.AsObject();var result=Merge(Defaults,clean);
+        result["rules_edition"]=edition;
         var savedHp=clean["hit_points"] as JsonObject??new();var hp=result["hit_points"]!.AsObject();
         if(!savedHp.ContainsKey("maximum"))hp["maximum"]=hp["max"]?.DeepClone();if(!savedHp.ContainsKey("max"))hp["max"]=hp["maximum"]?.DeepClone();
         if(Text(result["character_id"]).Length==0)result["character_id"]="legacy_"+Identity(clean);

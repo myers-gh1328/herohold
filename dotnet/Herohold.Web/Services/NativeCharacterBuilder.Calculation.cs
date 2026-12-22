@@ -16,6 +16,7 @@ public sealed partial class NativeCharacterBuilder
     /// </summary>
     internal CharacterCalculation Calculate(CharacterDraft draft,CharacterState? source,bool addGainedHp,DraftScope? scope=null)
     {
+        CharacterRulesEdition.RequireSupported(draft.Build.RulesEdition);
         if(draft.Build.ClassTracks is not null||draft.Build.ClassLevels is {Count:>1})return CalculateTracks(draft,source,addGainedHp);
         var shownSubclass=draft.Build.Subclass;
         var build=Identity(draft.Build);var cls=catalog.Class(build.ClassName);

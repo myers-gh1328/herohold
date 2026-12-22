@@ -314,6 +314,7 @@ public sealed record CustomJournalFacts
 /// </summary>
 public sealed record BuildFacts
 {
+    [JsonPropertyName("rules_edition")] public string RulesEdition { get; init; } = CharacterRulesEdition.Revised;
     [JsonPropertyName("name")] public string Name { get; init; } = string.Empty;
     [JsonPropertyName("class")] public string ClassName { get; init; } = string.Empty;
     [JsonPropertyName("subclass")] public string Subclass { get; init; } = string.Empty;
@@ -393,6 +394,7 @@ public sealed record BuildFacts
         foreach (var (key, value) in canonical)
             if (StoredKeys.Contains(key) && key is not ("folio_build_fact_sources" or "folio_language_sources" or "folio_native_build_sources") && value is not null)
                 stored[key] = value.DeepClone();
+        stored["rules_edition"] = CharacterRulesEdition.FromDocument(canonical);
         // A calculated character's feature configurations are full rules records; only the chosen value is the player's.
         if (stored["feature_configurations"] is JsonArray configurations)
             stored["feature_configurations"] = new JsonArray([.. configurations.Select(c => c is JsonObject record
