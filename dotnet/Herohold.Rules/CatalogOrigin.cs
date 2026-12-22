@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Herohold.Core;
 namespace Herohold.Rules;
 
 /// <summary>A background as the rules catalog describes it, read once when the catalog loads.</summary>
@@ -50,6 +51,11 @@ public sealed record CatalogSpecies
     public SpeciesChoice? ChoiceOptions { get; init; }
     public IReadOnlyList<SpeciesLineage> LineageOptions { get; init; } = [];
     public IReadOnlyList<string> Traits { get; init; } = [];
+    public IReadOnlyDictionary<Ability, int> AbilityBonuses { get; init; } = new Dictionary<Ability, int>();
+    public CatalogPick AbilityBonusChoices { get; init; } = new(0, []);
+    public int AbilityChoiceBonus { get; init; }
+    public IReadOnlyList<CatalogSubrace> Subraces { get; init; } = [];
+    public IReadOnlyList<string> SkillProficiencies { get; init; } = [];
     public IReadOnlyDictionary<string, string> TraitDescriptions { get; init; } = new Dictionary<string, string>();
 
     public static CatalogSpecies From(JsonObject s) => new()
@@ -58,9 +64,30 @@ public sealed record CatalogSpecies
         Languages = CatalogText.Strings(s["languages"]), SkillChoices = CatalogText.Pick(s["skill_choices"]),
         ChoiceOptions = s["choice_options"] is JsonObject c ? new(CatalogText.Text(c["name"]), CatalogText.Text(c["key"]), CatalogText.Strings(c["options"])) : null,
         LineageOptions = [.. (s["lineage_options"] as JsonArray ?? []).OfType<JsonObject>().Select(l => new SpeciesLineage(CatalogText.Text(l["name"]), CatalogText.Strings(l["level_1_spells"]), CatalogText.Strings(l["spellcasting_abilities"])))],
-        Traits = CatalogText.Strings(s["traits"]), TraitDescriptions = CatalogText.Map(s["trait_descriptions"])
+        Traits = CatalogText.Strings(s["traits"]), TraitDescriptions = CatalogText.Map(s["trait_descriptions"]),
+        AbilityBonuses = ReadBonuses(s["ability_bonuses"]), AbilityBonusChoices = CatalogText.Pick(s["ability_bonus_choices"]),
+        AbilityChoiceBonus = CatalogText.Integer(s["ability_bonus_choices"]?["bonus"]) ?? 0,
+        SkillProficiencies = CatalogText.Strings(s["skill_proficiencies"]),
+        Subraces = [.. CatalogText.Records(s["subraces"], "Each subrace must be an object.").Select(r => new CatalogSubrace(
+            CatalogText.Text(r["name"]), ReadBonuses(r["ability_bonuses"]), CatalogText.Strings(r["traits"]), CatalogText.Map(r["trait_descriptions"])))]
     };
+
+    private static IReadOnlyDictionary<Ability, int> ReadBonuses(JsonNode? node)
+    {
+        if (node is null) return new Dictionary<Ability, int>();
+        if (node is not JsonObject record) throw new ArgumentException("Species ability bonuses must be an object.");
+        var bonuses = new Dictionary<Ability, int>();
+        foreach (var pair in record)
+        {
+            if (!Enum.TryParse<Ability>(pair.Key, out var ability) || !Enum.IsDefined(ability) || CatalogText.Integer(pair.Value) is not (>= 1 and <= 2) || !bonuses.TryAdd(ability, pair.Value!.GetValue<int>()))
+                throw new ArgumentException("Species ability bonuses must be valid positive increases.");
+        }
+        return bonuses;
+    }
 }
+
+public sealed record CatalogSubrace(string Name, IReadOnlyDictionary<Ability, int> AbilityBonuses,
+    IReadOnlyList<string> Traits, IReadOnlyDictionary<string, string> TraitDescriptions);
 
 public sealed record CatalogPick(int Choose, IReadOnlyList<string> From);
 public sealed record EquipmentPackage(string Name, IReadOnlyList<string> Items);

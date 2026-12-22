@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from starter_2014_classes import classes
+from starter_2014_origins import backgrounds, feats, species
 
 PDF_SHA = "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0"
 SOURCE = "SRD5.1"
@@ -90,7 +91,8 @@ def main():
     raw = {"spell": [{"name": spell["name"], "source": SOURCE, "level": spell["level"],
                       "meta": {"ritual": spell["ritual"]}} for spell in records]}
     (root / "spells-raw.json").write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n")
-    (root / "classes.json").write_text(json.dumps(classes(text, SOURCE), indent=2, ensure_ascii=False) + "\n")
+    for name, extract_records in (("classes", classes), ("species", species), ("backgrounds", backgrounds), ("feats", feats)):
+        (root / f"{name}.json").write_text(json.dumps(extract_records(text, SOURCE), indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

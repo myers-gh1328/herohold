@@ -52,6 +52,10 @@ public sealed class CreationChoiceRules(RulesCatalogSnapshot catalog,ClassProgre
                 Single("secondary_ability","Background +1 ability",["background_options","secondary_ability"],abilityOptions.Where(a=>a!=TextAt("background_options","primary_ability")),"background");
             }
         }
+        if (species?.Subraces is { Count: > 0 } subraces)
+            Single("subrace", "Subrace", ["species_options", "subrace"], subraces.Select(subrace => subrace.Name), "species");
+        if (species?.AbilityBonusChoices is { Choose: > 0 } racialAbilities)
+            Multi("racial_ability_bonuses", "Racial ability increases", ["species_options", "ability_bonuses"], racialAbilities.From, racialAbilities.Choose, "species");
         if(species?.SkillChoices is {Choose:>0} speciesSkills)Multi("species_skills","Species skills",["species_options","skill_proficiencies"],speciesSkills.From,speciesSkills.Choose,"species");
         if(cls?.SkillChoices is {Choose:>0} classSkills)Multi("class_skills","Class skills",["class_options","class_skills"],classSkills.From.Except(background?.SkillProficiencies??[],StringComparer.Ordinal),classSkills.Choose);
         if((species?.Traits??[]).Contains("Versatile"))

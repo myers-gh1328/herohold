@@ -131,7 +131,7 @@ def feature_descriptions(section, feature_levels):
     descriptions = {}
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(section)
-        for name in names:
+        for name in sorted(names):
             if re.sub(r" \(.*\)$", "", name) == match[0]:
                 descriptions[name] = " ".join(section[match.end():end].split())
     return descriptions

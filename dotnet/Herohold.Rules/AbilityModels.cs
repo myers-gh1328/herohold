@@ -20,6 +20,7 @@ public sealed record ScoreAdjustment
 }
 public sealed record AbilityScoreInput
 {
+    public string RulesEdition { get; init; } = CharacterRulesEdition.Revised;
     public string ClassName { get; init; } = "";
     public int Level { get; init; } = 1;
     public IReadOnlyDictionary<Ability,int> BaseScores { get; init; } = new Dictionary<Ability,int>();
