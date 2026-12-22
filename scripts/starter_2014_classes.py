@@ -177,7 +177,7 @@ def classes(text, source):
                         "original_proficiency_text": dict(zip(("armor", "weapons", "tools", "saving_throws", "skills"), proficiencies)),
                         "original_starting_equipment": " ".join(intro.split("\nEquipment\n", 1)[1].split()),
                         "level_1_features": feature_levels["1"], "level_features": feature_levels, "progression": progression_table,
-                        "spellcasting": {"ability": CASTING[name], "spell_list": name} if name in CASTING else None,
+                        "spellcasting": {"ability": CASTING[name], "spell_list": name, **({"prepared_class_level_divisor": 2 if name == "Paladin" else 1} if name in ("Cleric", "Druid", "Paladin", "Wizard") else {})} if name in CASTING else None,
                         "subclasses": [{"name": subclass, "source": source, "level_features": subclass_levels,
                                          "feature_descriptions": descriptions}]})
     return records

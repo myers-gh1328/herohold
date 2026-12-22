@@ -25,7 +25,7 @@ public sealed class ClassResourceRules(ClassProgressionCatalog classes)
         ArgumentNullException.ThrowIfNull(facts);ArgumentNullException.ThrowIfNull(build);ArgumentNullException.ThrowIfNull(features);
         var level=facts.Level;var profile=ClassProgressionRules.AtLevel(classes,build.ClassName.Length>0?build.ClassName:facts.ClassName,level,facts.Subclass);
         var name=profile.ClassName;var raw=Table(profile.Resources);var options=facts.ClassOptions;
-        var shortName=level<3?"":classes.Find(name).SubclassNamed(profile.SubclassName)?.ShortName??"";
+        var shortName=level<classes.Find(name).SubclassLevel?"":classes.Find(name).SubclassNamed(profile.SubclassName)?.ShortName??"";
         var pb=CharacterCalculations.ProficiencyBonus(level);raw["proficiency_bonus"]=ChoiceValue.Of(pb);
         var modifiers=build.Standing.Modifiers.ToDictionary(pair=>pair.Key,pair=>pair.Value.Total);
         var maneuverAbility=ChoiceReading.TextOf(options.Get("battle_master_save_ability"));Ability? maneuver=maneuverAbility=="Strength"?Ability.Strength:maneuverAbility=="Dexterity"?Ability.Dexterity:null;

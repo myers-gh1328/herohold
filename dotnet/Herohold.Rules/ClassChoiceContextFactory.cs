@@ -49,7 +49,7 @@ public static class ClassChoiceContextFactory
         var savant=new List<ClassChoiceOwnedSpell>();
         foreach(var pair in options.Where(pair=>pair.Key=="savant_spells"||pair.Key.StartsWith("savant_spells_level_",StringComparison.Ordinal)))
             foreach(var name in ChoiceReading.Names(pair.Value))savant.Add(new(name,"class_options:"+pair.Key));
-        return new(){ClassName=build.ClassName,SubclassName=build.SubclassName,Level=facts.Level,
+        return new(){ClassName=build.ClassName,SubclassName=build.SubclassName,Level=facts.Level,AbilityModifiers=build.Standing.Modifiers.ToDictionary(pair=>pair.Key,pair=>pair.Value.Total),
             ClassOptions=options,FeatureConfigurations=configurations,ProficiencySources=build.ProficiencySources.Select(source=>source with{}).ToList().AsReadOnly(),
             CantripSources=cantrips.AsReadOnly(),PreparedSpellSources=prepared.AsReadOnly(),Spellbook=(facts.Spells?.Spellbook??[]).Where(n=>n.Length>0).ToList().AsReadOnly(),SavantSpells=savant.AsReadOnly(),LegacyRogueExpertise=shownExpertise.ToList().AsReadOnly()};
     }

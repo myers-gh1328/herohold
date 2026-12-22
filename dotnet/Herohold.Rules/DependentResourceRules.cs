@@ -17,7 +17,7 @@ public static class DependentResourceRules
             ||maneuverSaveAbility is {} choice&&choice is not (Ability.Strength or Ability.Dexterity)
             ||feats is not null&&(feats.Count>100||feats.Any(name=>string.IsNullOrWhiteSpace(name)||name.Length>200)))throw new ArgumentException("Dependent resource inputs contain invalid bounded sources.");
         var progression=ClassProgressionRules.AtLevel(catalog,className,level,subclass);className=progression.ClassName;
-        var shortName=level<3?"":catalog.Find(className).SubclassNamed(progression.SubclassName)?.ShortName??"";var pb=CharacterCalculations.ProficiencyBonus(level);
+        var shortName=level<catalog.Find(className).SubclassLevel?"":catalog.Find(className).SubclassNamed(progression.SubclassName)?.ShortName??"";var pb=CharacterCalculations.ProficiencyBonus(level);
         var values=new Dictionary<string,int>();var pools=new List<DependentPool>();
         int Modifier(Ability ability)=>modifiers[ability];
         int Uses(Ability ability)=>Math.Max(1,Modifier(ability));

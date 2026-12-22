@@ -1714,7 +1714,8 @@
     },
     "spellcasting": {
       "ability": "Wisdom",
-      "spell_list": "Cleric"
+      "spell_list": "Cleric",
+      "prepared_class_level_divisor": 1
     },
     "subclasses": [
       {
@@ -2250,7 +2251,8 @@
     },
     "spellcasting": {
       "ability": "Wisdom",
-      "spell_list": "Druid"
+      "spell_list": "Druid",
+      "prepared_class_level_divisor": 1
     },
     "subclasses": [
       {
@@ -3865,7 +3867,8 @@
     },
     "spellcasting": {
       "ability": "Charisma",
-      "spell_list": "Paladin"
+      "spell_list": "Paladin",
+      "prepared_class_level_divisor": 2
     },
     "subclasses": [
       {
@@ -6507,7 +6510,8 @@
     },
     "spellcasting": {
       "ability": "Intelligence",
-      "spell_list": "Wizard"
+      "spell_list": "Wizard",
+      "prepared_class_level_divisor": 1
     },
     "subclasses": [
       {

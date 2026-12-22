@@ -11,6 +11,7 @@ public sealed record ClassChoiceContext
     public string ClassName { get; init; } = "";
     public string SubclassName { get; init; } = "";
     public int Level { get; init; } = 1;
+    public IReadOnlyDictionary<Ability, int> AbilityModifiers { get; init; } = new Dictionary<Ability, int>();
     // The finite interpreter accepts only strings/string arrays/null. Invalid shapes remain repairable issues.
     public IReadOnlyDictionary<string,ChoiceValue> ClassOptions { get; init; } = new Dictionary<string,ChoiceValue>();
     public IReadOnlyDictionary<string,string> FeatureConfigurations { get; init; } = new Dictionary<string,string>();

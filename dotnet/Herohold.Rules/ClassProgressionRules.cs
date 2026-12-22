@@ -52,14 +52,13 @@ public sealed class ClassProgressionCatalog
 
 public static class ClassProgressionRules
 {
-    public static ClassProgressionSnapshot AtLevel(ClassProgressionCatalog catalog, string className, int level, string subclassName = "")
+    public static ClassProgressionSnapshot AtLevel(ClassProgressionCatalog catalog, string className, int level, string subclassName = "", IReadOnlyDictionary<Ability, int>? abilityModifiers = null)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         if (level is < 1 or > 20) throw new ArgumentOutOfRangeException(nameof(level), "Only character levels 1–20 are supported.");
         var data = catalog.Find(className);
         var subclass = string.IsNullOrWhiteSpace(subclassName) ? null : data.Subclass(subclassName) ?? throw new ArgumentException("That subclass is not in the selected class.", nameof(subclassName));
-        var firstSubclassLevel = data.Progression.Where(pair => pair.Value.Features.Any(feature => feature.Type == "subclass_choice")).Select(pair => pair.Key).DefaultIfEmpty(1).Min();
-        var activeSubclass = level >= firstSubclassLevel ? subclass : null;
+        var activeSubclass = level >= data.SubclassLevel ? subclass : null;
         var entry = data.Progression.GetValueOrDefault(level);
         var resources = data.Level1Rules.With(entry?.Resources ?? ClassResources.None);
         if (entry is { SpellSlots.Count: > 0 }) resources = resources with { SpellSlots = entry.SpellSlots };
@@ -72,7 +71,7 @@ public static class ClassProgressionRules
             FeaturesAtLevel = Features(data.LevelFeatures, data.Level1Features, level, false).AsReadOnly(), FeaturesUpToLevel = Features(data.LevelFeatures, data.Level1Features, level, true).AsReadOnly(),
             SubclassFeaturesAtLevel = activeSubclass is null ? [] : Features(activeSubclass.LevelFeatures, [], level, false).AsReadOnly(),
             SubclassFeaturesUpToLevel = activeSubclass is null ? [] : Features(activeSubclass.LevelFeatures, [], level, true).AsReadOnly(),
-            ChoicesAtLevel = choices, Resources = resources, Spellcasting = ReadSpellcasting(data, activeSubclass, entry, resources, level),
+            ChoicesAtLevel = choices, Resources = resources, Spellcasting = ReadSpellcasting(data, activeSubclass, entry, resources, level, abilityModifiers),
             SubclassGrants = ReadSubclassGrants(activeSubclass, level)
         };
     }
@@ -88,7 +87,7 @@ public static class ClassProgressionRules
         return result;
     }
 
-    private static SpellcastingProfile? ReadSpellcasting(CatalogClass data, CatalogSubclass? subclass, ClassLevelEntry? entry, ClassResources resources, int level)
+    private static SpellcastingProfile? ReadSpellcasting(CatalogClass data, CatalogSubclass? subclass, ClassLevelEntry? entry, ClassResources resources, int level, IReadOnlyDictionary<Ability, int>? abilityModifiers)
     {
         CatalogSpellcasting? profile;
         var classCasting = data.Spellcasting;
@@ -121,7 +120,14 @@ public static class ClassProgressionRules
         var type = classCasting is not null && resources.Count("pact_slot_level") > 0 ? "pact" : profile.Type.Length > 0 ? profile.Type : "standard";
         var active = slotsByLevel.Where(x => x.Value > 0).Select(x => x.Key).ToList();
         var available = type == "pact" && active.Count > 0 ? Enumerable.Range(1, active.Max()).ToList() : active;
+        var original = data.Source is "SRD5.1" or "PHB";
+        if (original && active.Count == 0 && classCasting is not null) return null;
         var preparedLimit = profile.PreparedSpells ?? 0;
+        if (profile.PreparedClassLevelDivisor is { } divisor)
+        {
+            if (divisor is not (1 or 2)) throw new ArgumentException("Prepared spell calculation has an invalid class level divisor.");
+            preparedLimit = Math.Max(1, level / divisor + (abilityModifiers?.GetValueOrDefault(profile.Ability) ?? 0));
+        }
         var knownLimit = profile.KnownSpells ?? 0;
         var bookLimit = profile.SpellbookSpells ?? 0;
         var cantripLimit = profile.CantripsKnown ?? 0;

@@ -119,17 +119,17 @@ public sealed class CharacterBuildCatalog
         skills.UnionWith(skillGrants.Select(grant => grant.Target));
         var expertise=new HashSet<string>(manualExpertise);skills.UnionWith(manualExpertise);
         var saves=new HashSet<Ability>(cls.SavingThrowProficiencies.Select(RequiredAbility).Concat(manualSaves));
-        var shortName=level>=3?cls.SubclassNamed(progression.SubclassName)?.ShortName??"":"";
+        var shortName=level>=cls.SubclassLevel?cls.SubclassNamed(progression.SubclassName)?.ShortName??"":"";
         void SkillsFrom(string key)=>skills.UnionWith(ChoiceReading.Names(options.Get(key),true));
         void ExpertiseFrom(string key)=>expertise.UnionWith(ChoiceReading.Names(options.Get(key),true));
         if(className=="Fighter"&&shortName=="Battle Master")SkillsFrom("student_of_war_skill");
         if(className=="Bard")
-        {if(level>=2)ExpertiseFrom("bard_expertise");if(level>=9)ExpertiseFrom("bard_level_9_expertise");if(shortName=="Lore")SkillsFrom("lore_skills");}
-        if(className=="Ranger")
+        {if(level>=(original?3:2))ExpertiseFrom("bard_expertise");if(level>=(original?10:9))ExpertiseFrom(original?"bard_level_10_expertise":"bard_level_9_expertise");if(shortName=="Lore"||original&&progression.SubclassName=="College of Lore")SkillsFrom("lore_skills");}
+        if(className=="Ranger"&&!original)
         {if(level>=2)ExpertiseFrom("ranger_deft_explorer_expertise");if(level>=9)ExpertiseFrom("ranger_level_9_expertise");if(shortName=="Fey Wanderer")SkillsFrom("fey_wanderer_skill");if(shortName=="Gloom Stalker"&&level>=7&&ChoiceReading.TextOf(options.Get("iron_mind_saving_throw")).Length>0)saves.Add(RequiredAbility(ChoiceReading.TextOf(options.Get("iron_mind_saving_throw"))));}
-        if(className=="Rogue"){ExpertiseFrom("expertise");if(level>=6)ExpertiseFrom("rogue_level_6_expertise");if(level>=15){saves.Add(Ability.Wisdom);saves.Add(Ability.Charisma);}}
-        if(className=="Wizard"&&level>=2)ExpertiseFrom("wizard_scholar_skill");
-        if(className=="Barbarian"&&level>=3)SkillsFrom("primal_knowledge_skill");
+        if(className=="Rogue"){ExpertiseFrom("expertise");if(level>=6)ExpertiseFrom("rogue_level_6_expertise");if(level>=15){saves.Add(Ability.Wisdom);if(!original)saves.Add(Ability.Charisma);}}
+        if(className=="Wizard"&&level>=2&&!original)ExpertiseFrom("wizard_scholar_skill");
+        if(className=="Barbarian"&&level>=3&&!original)SkillsFrom("primal_knowledge_skill");
         if(className=="Monk"){if(level>=14)saves.UnionWith(Enum.GetValues<Ability>());if(shortName=="Mercy")skills.UnionWith(new[]{"Insight","Medicine"});}
         var feats=new List<NumericFeatSelection>();
         foreach(var feat in build.Feats??[])

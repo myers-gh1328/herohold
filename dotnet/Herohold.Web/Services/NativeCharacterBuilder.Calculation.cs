@@ -45,16 +45,17 @@ public sealed partial class NativeCharacterBuilder
         build=build with{SpeciesOptions=new(build.SpeciesOptions??[],StringComparer.Ordinal){["lineage_spells"]=ChoiceValue.ListOf(spellGrants.SpeciesSpells.Distinct(StringComparer.Ordinal).Select(ChoiceValue.Of))}};
         var pools=resources.Derive(build,settled,active,firstMovement.Speed);
         var actions=new AttackActionRules(weapons).Derive(build,settled,active,pools,gear);
-        var profile=ClassProgressionRules.AtLevel(classes,settled.ClassName,build.Level,settled.SubclassName);var casting=profile.Spellcasting;var maximum=casting?.AvailableSpellLevels.DefaultIfEmpty(0).Max()??0;
+        var profile=ClassProgressionRules.AtLevel(classes,settled.ClassName,build.Level,settled.SubclassName,settled.Standing.Modifiers.ToDictionary(p=>p.Key,p=>p.Value.Total));var casting=profile.Spellcasting;var maximum=casting?.AvailableSpellLevels.DefaultIfEmpty(0).Max()??0;
         var picks=build.Spells;var selected=(picks?.Cantrips??[]).Concat(picks?.Prepared??[]).Concat(picks?.Known??[]).Concat(picks?.Spellbook??[]).Where(n=>n.Length>0).Concat(spellGrants.GrantedSpellNames).Concat(spellGrants.SpeciesSpells).ToHashSet(StringComparer.Ordinal);
         var eligible=catalog.SpellRecords.Where(s=>selected.Contains(s.Name)||casting is not null&&s.Classes.Contains(casting.SpellList)&&(s.Level>=1&&s.Level<=maximum||settled.ClassName=="Wizard"&&s.Level==0)).ToArray();
         var castingSources=new List<(string Name,string Kind,Ability Ability)>();
         void CastingSource(string name,string kind,Ability ability){if(!castingSources.Any(s=>s.Name==name&&s.Ability==ability))castingSources.Add((name,kind,ability));}
         if(casting is not null)CastingSource(settled.ClassName,"class",casting.Ability);foreach(var s in spellGrants.Sources)CastingSource(s.SourceName,s.SourceKind,s.Ability);
-        var wizard=settled.ClassName=="Wizard";
+        var original = CharacterRulesEdition.FromSource(build.RulesEdition) == CharacterRulesEdition.Original;
+        var wizard=settled.ClassName=="Wizard"&&!original;
         var preparation=new SpellPreparation{CanChangeCantripsOnLongRest=wizard,CantripReplacementLimit=wizard?1:0,OwnedCantrips=wizard?[..(picks?.Cantrips??[]).Where(n=>n.Length>0).Distinct(StringComparer.Ordinal)]:[],
             EligibleCantrips=[..catalog.SpellRecords.Where(s=>wizard&&s.Classes.Contains("Wizard")&&s.Level==0).Select(s=>s.Name).Distinct(StringComparer.Ordinal)],
-            CanChangeOnLongRest=LongRestPreparers.Contains(settled.ClassName),PreparedLimit=casting?.PreparedLimit??0,ReplacementLimit=settled.ClassName is "Ranger" or "Paladin"?1:null,
+            CanChangeOnLongRest=LongRestPreparers.Contains(settled.ClassName)&&(!original||settled.ClassName!="Ranger"),PreparedLimit=casting?.PreparedLimit??0,ReplacementLimit=!original&&(settled.ClassName is "Ranger" or "Paladin")?1:null,
             EligibleSpells=[..catalog.SpellRecords.Where(s=>casting is not null&&s.Classes.Contains(casting.SpellList)&&s.Level>=1&&s.Level<=maximum).Select(s=>s.Name).Distinct(StringComparer.Ordinal)]};
         var found=new FoundValues(active.Features,standing.Standing.Expertise,spellGrants.Records);
         var book=Describe(new DraftCharacter(build,gear,scope),ownsInventory,found).Definitions.FirstOrDefault(d=>d.Id=="spells_spellbook")?.Details.EffectiveSelection is {} effective?ChoiceReading.Names(effective).ToList():picks?.Spellbook??[];
@@ -78,7 +79,7 @@ public sealed partial class NativeCharacterBuilder
         derived["spell_slots"]=ChoiceValue.Record(finalProgression.Spellcasting?.Slots.Where(p=>p.Value>0).Select(p=>KeyValuePair.Create(p.Key.ToString(),ChoiceValue.Of(p.Value)))??[]);
         if(defenses.Movement.ClimbSpeed is {} climb)derived["climb_speed"]=ChoiceValue.Of(climb);
         if(defenses.Movement.SwimSpeed is {} swim)derived["swim_speed"]=ChoiceValue.Of(swim);
-        var finalCasting=finalProgression.Spellcasting;
+        var finalCasting=ClassProgressionRules.AtLevel(classes,final.ClassName,build.Level,final.SubclassName,final.Standing.Modifiers.ToDictionary(p=>p.Key,p=>p.Value.Total)).Spellcasting;
         return new()
         {
             Id=draft.Id,Build=build,KnownClass=true,Equipment=gear,OwnsInventory=ownsInventory,CustomEquipment=custom,Notes=draft.Notes,
@@ -91,7 +92,7 @@ public sealed partial class NativeCharacterBuilder
             ArmorClass=defenses.ArmorClass,Armor=defenses.Detail,Speed=defenses.Movement.Speed,BaseSpeed=SpeciesSpeed(build.Species),SpeedTerms=defenses.Movement.Terms,DerivedResources=derived,
             Resources=Pools(pools.Metadata,dependent.Pools,finalCasting),Grants=spellGrants.Metadata,GrantSources=spellGrants.Sources,GrantedSpellNames=spellGrants.GrantedSpellNames,Spellbook=book,
             Spells=[..eligible.Select(s=>WorkspaceProjection.MapSpell(s,build.ClassName))],SpellcastingAbility=finalCasting?.Ability,
-            Preparation=finalCasting is null?preparation:preparation with{PreparedLimit=finalCasting.PreparedLimit,CanChangeOnLongRest=LongRestPreparers.Contains(finalProgression.ClassName)},
+            Preparation=finalCasting is null?preparation:preparation with{PreparedLimit=finalCasting.PreparedLimit,CanChangeOnLongRest=LongRestPreparers.Contains(finalProgression.ClassName)&&(!original||finalProgression.ClassName!="Ranger")},
             CastingSources=[..castingSources.Select(s=>new SpellcastingSource{SourceName=s.Name,SourceType=s.Kind,Ability=s.Ability,SpellSaveDc=8+levelBonus+final.Standing.Modifiers[s.Ability].Total,SpellAttackBonus=levelBonus+final.Standing.Modifiers[s.Ability].Total})],
             Attacks=attacks,Choices=choices.Definitions,Validation=validation
         };

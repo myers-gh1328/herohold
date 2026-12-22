@@ -132,9 +132,9 @@ public sealed class CreationChoiceRules(RulesCatalogSnapshot catalog,ClassProgre
         if(cls is not null)
         {
             var className=cls.Name;var subclass=build.Subclass;
-            if(level>=3&&cls.Subclasses.Count>0)Add("subclass","Subclass",BuildChoiceMode.Single,["subclass"],cls.Subclasses.Select(Option));
+            if(level>=cls.SubclassLevel&&cls.Subclasses.Count>0)Add("subclass","Subclass",BuildChoiceMode.Single,["subclass"],cls.Subclasses.Select(Option));
             var supported=cls.Subclasses.Any(s=>s.Name==subclass||s.ShortName==subclass);
-            if(!supported||level<3)subclass="";
+            if(!supported||level<cls.SubclassLevel)subclass="";
             var classContext=context.ClassContext with{ClassName=className,SubclassName=subclass,Level=level,ClassOptions=new Dictionary<string,ChoiceValue>(build.ClassOptions??new Dictionary<string,ChoiceValue>(),StringComparer.Ordinal)};
             var report=classChoices.Describe(classContext,level);
             foreach(var d in report.Definitions)
@@ -144,7 +144,7 @@ public sealed class CreationChoiceRules(RulesCatalogSnapshot catalog,ClassProgre
                 issues.RemoveAll(i=>i.Path.SequenceEqual(definition.Path));
             }
             issues.AddRange(report.Issues);
-            var progression=ClassProgressionRules.AtLevel(classes,className,level,subclass);
+            var progression=ClassProgressionRules.AtLevel(classes,className,level,subclass,classContext.AbilityModifiers);
             var masteryCount=progression.Resources.Count("weapon_mastery_count");if(masteryCount>0)Multi("weapon_masteries","Weapon Mastery",["weapon_masteries"],context.EligibleWeaponMasteries,masteryCount,"equipment");
             if(progression.Spellcasting is { } casting)
             {
