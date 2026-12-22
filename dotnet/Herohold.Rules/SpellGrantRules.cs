@@ -15,7 +15,7 @@ public sealed class SpellGrantRules(ClassProgressionCatalog classes,RulesCatalog
         if(finalModifiers.Count!=6||finalModifiers.Any(pair=>!Enum.IsDefined(pair.Key)||pair.Value is <-100000 or >100000))throw new ArgumentException("Spell grant modifiers must contain all six bounded ability modifiers.");
         var level=facts.Level;var profile=ClassProgressionRules.AtLevel(classes,facts.ClassName,level,facts.Subclass);
         var className=profile.ClassName;var subclassName=profile.SubclassName;var classData=classes.Find(className);var classAbility=profile.Spellcasting?.Ability;
-        var subclass=level>=3?classData.SubclassNamed(subclassName):null;
+        var subclass=level>=classData.SubclassLevel?classData.SubclassNamed(subclassName):null;
         var shortName=subclass?.ShortName??"";var options=facts.ClassOptions??[];
         var records=new List<SpellGrantRecord>();var keys=new HashSet<string>();var owners=new Dictionary<string,string>();var paymentBindings=new Dictionary<string,string>();var warnings=new List<string>();var granted=new List<string>();
         void GrantName(string name){if(name.Length>0&&!granted.Contains(name))granted.Add(name);}

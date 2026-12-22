@@ -8,7 +8,7 @@ public sealed class ActiveFeatureRules(RulesCatalogSnapshot catalog,ClassProgres
     {
         var className=build.ClassName.Length>0?build.ClassName:facts.ClassName;var level=facts.Level;
         var cls=catalog.Class(className);var species=catalog.SpeciesNamed(facts.Species);var background=catalog.Background(facts.Background);
-        var subclass=level<3?null:cls?.Subclasses.FirstOrDefault(s=>s.Name==build.SubclassName||s.ShortName==build.SubclassName);
+        var subclass=cls is null||level<cls.SubclassLevel?null:cls.Subclasses.FirstOrDefault(s=>s.Name==build.SubclassName||s.ShortName==build.SubclassName);
         var shortName=subclass?.ShortName??"";var subclassName=subclass?.Name??"";
         var progression=cls is null?null:ClassProgressionRules.AtLevel(classes,className,level,subclassName);
         var options=facts.ClassOptions;var speciesOptions=facts.SpeciesOptions??new Dictionary<string,ChoiceValue>();

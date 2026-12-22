@@ -16,7 +16,7 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
     private static readonly HashSet<string> ConfigurationKeys=["aspect_of_the_wilds","hunters_prey","defensive_tactics","structured_spell_choice"];
     private static readonly IReadOnlyDictionary<string,string[]> Owned=new Dictionary<string,string[]>{
         ["Barbarian"]=["primal_knowledge_skill","aspect_of_the_wilds"],
-        ["Bard"]=["bard_expertise","bard_level_9_expertise","magical_discoveries","lore_skills"],
+        ["Bard"]=["bard_expertise","bard_level_9_expertise","bard_level_10_expertise","magical_discoveries","lore_skills"],
         ["Cleric"]=["divine_order","extra_cantrips","blessed_strikes"],["Druid"]=["primal_order","extra_cantrips","wild_shape_forms","elemental_fury","structured_spell_choice"],
         ["Fighter"]=["fighting_style","champion_additional_fighting_styles","maneuvers","battle_master_save_ability","student_of_war_skill","student_of_war_tool"],
         ["Monk"]=[],["Paladin"]=["fighting_style","blessed_warrior_cantrips"],
@@ -35,7 +35,7 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
         Validate(context,targetLevel);
         var progression=ClassProgressionRules.AtLevel(classes,context.ClassName,targetLevel,context.SubclassName);
         var name=progression.ClassName;var cls=classes.Find(name);
-        var subclass=targetLevel<3?null:cls.SubclassNamed(progression.SubclassName);
+        var subclass=targetLevel<cls.SubclassLevel?null:cls.SubclassNamed(progression.SubclassName);
         var shortName=subclass?.ShortName??"";
         var definitions=new List<ClassChoiceDefinition>();
         IReadOnlyList<string> Sources(ProficiencySourceKind kind,string? except=null)=>context.ProficiencySources.Where(source=>source.Kind==kind&&(except is null||source.SourceId!="class_options:"+except)).Select(source=>source.Target).Distinct(StringComparer.Ordinal).ToList();
@@ -85,10 +85,43 @@ public sealed class ClassChoiceRules(ClassProgressionCatalog classes,RulesCatalo
         IReadOnlyList<string> Styles()
         {
             string[] fallback=name=="Fighter"?FighterStyles:name=="Paladin"?["Blessed Warrior",..FighterStyles]:["Druidic Warrior",..FighterStyles];
+            if (cls.Source is "SRD5.1" or "PHB") return FightingStyleRules.OriginalStyles(name);
             return cls.Source == "SRD5.2.1" ? cls.Options.FightingStyle : cls.Options.FightingStyle.Where(fallback.Contains).Concat(fallback).Distinct().ToList();
         }
         void Expertise(int level,string key,string label,int count)=>Multi(level,key,label,count,
             name=="Ranger"?Skills(key).Except(Sources(ProficiencySourceKind.Expertise,key),StringComparer.Ordinal):Skills(key),ClassChoiceApplyTarget.Expertise,ExpertiseNew(key));
+        if (cls.Source is "SRD5.1" or "PHB")
+        {
+            if (name is "Fighter" or "Paladin" or "Ranger") Single(name=="Fighter"?1:2,"fighting_style","Choose "+name+" Fighting Style",Styles());
+            if (name=="Fighter"&&subclass?.Name=="Champion") Multi(10,"champion_additional_fighting_styles","Choose Additional Fighting Style",1,Styles().Except(ReadValues(context,"fighting_style")),dependency:SubDependency());
+            if (name=="Bard")
+            {
+                Expertise(3,"bard_expertise","Choose 2 Bard Expertise skills",2);
+                Expertise(10,"bard_level_10_expertise","Choose 2 additional Bard Expertise skills",2);
+                if (subclass?.Name=="College of Lore")
+                {
+                    Multi(3,"lore_skills","Choose 3 Lore skill proficiencies",3,StandingRules.SupportedSkills,ClassChoiceApplyTarget.Skill,StandingRules.SupportedSkills.Except(Skills("lore_skills")),SubDependency());
+                    Multi(6,"magical_discoveries","Choose Additional Magical Secrets",2,Spells(catalog.ClassRecords.Select(c=>c.Name),[0,..(progression.Spellcasting?.AvailableSpellLevels??[])]),ClassChoiceApplyTarget.SpellGrant,dependency:SubDependency());
+                }
+            }
+            if (name=="Rogue")
+            {
+                Expertise(1,"expertise","Choose 2 Rogue Expertise skills",2);
+                Expertise(6,"rogue_level_6_expertise","Choose 2 additional Rogue Expertise skills",2);
+            }
+            if (name=="Sorcerer")
+            {
+                var source=targetLevel>=17?17:targetLevel>=10?10:3;
+                var count=targetLevel>=17?4:targetLevel>=10?3:2;
+                Multi(source,"metamagic",$"Choose {count} total Metamagic options",count,Metamagic.Except(["Seeking Spell","Transmuted Spell"]));
+            }
+            if (name=="Wizard")
+            {
+                foreach(var spellLevel in new[]{1,2}) Single(18,"spell_mastery_level_"+spellLevel,$"Choose Spell Mastery level {spellLevel} spell",Spells(["Wizard"],[spellLevel]).Where(context.Spellbook.Contains),ClassChoiceApplyTarget.SpellGrant);
+                Multi(20,"signature_spells","Choose 2 Signature Spells",2,Spells(["Wizard"],[3],false).Where(context.Spellbook.Contains),ClassChoiceApplyTarget.SpellGrant);
+            }
+            return Report(definitions);
+        }
         if(name=="Fighter")Single(1,"fighting_style","Choose Fighter Fighting Style",Styles());
         if(name=="Cleric")Single(1,"divine_order","Choose Divine Order",cls.Options.DivineOrder);
         if(name=="Druid")Single(1,"primal_order","Choose Primal Order",cls.Options.PrimalOrder);

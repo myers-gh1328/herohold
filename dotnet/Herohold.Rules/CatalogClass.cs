@@ -25,6 +25,7 @@ public sealed record CatalogClass
     public IReadOnlyDictionary<int, ClassLevelEntry> Progression { get; init; } = new Dictionary<int, ClassLevelEntry>();
     public IReadOnlyList<CatalogSubclass> Subclasses { get; init; } = [];
     public ClassResources Level1Rules { get; init; } = ClassResources.None;
+    public int SubclassLevel => Progression.Where(pair => pair.Value.Features.Any(feature => feature.Type == "subclass_choice")).Select(pair => pair.Key).DefaultIfEmpty(3).Min();
     public ClassOptionCatalog Options { get; init; } = new();
     public CatalogSpellcasting? Spellcasting { get; init; }
     public IReadOnlyList<string> StartingEquipment { get; init; } = [];
@@ -177,6 +178,7 @@ public sealed record CatalogSpellcasting
     public int? CantripsKnown { get; init; }
     public int? KnownSpells { get; init; }
     public int? PreparedSpells { get; init; }
+    public int? PreparedClassLevelDivisor { get; init; }
     public int? SpellbookSpells { get; init; }
     public int? MaximumSpellLevel { get; init; }
     public IReadOnlyList<string> GrantedCantrips { get; init; } = [];
@@ -192,7 +194,7 @@ public sealed record CatalogSpellcasting
         return new()
         {
             Ability = ability, SpellList = CatalogText.Text(p["spell_list"]), Type = CatalogText.Text(p["type"]),
-            CantripsKnown = CatalogText.Integer(p["cantrips_known"]), KnownSpells = CatalogText.Integer(p["known_spells"]), PreparedSpells = CatalogText.Integer(p["prepared_spells"]),
+            CantripsKnown = CatalogText.Integer(p["cantrips_known"]), KnownSpells = CatalogText.Integer(p["known_spells"]), PreparedSpells = CatalogText.Integer(p["prepared_spells"]), PreparedClassLevelDivisor = CatalogText.Integer(p["prepared_class_level_divisor"]),
             SpellbookSpells = CatalogText.Integer(p["spellbook_spells"]), MaximumSpellLevel = CatalogText.Integer(p["maximum_spell_level"]),
             GrantedCantrips = CatalogText.Strings(p["granted_cantrips"]), SpellSlots = CatalogText.Slots(p["spell_slots"])
         };

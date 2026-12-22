@@ -11,7 +11,7 @@ internal sealed record FoundValues(IReadOnlyList<string> Features,IReadOnlyList<
 
 public sealed partial class NativeCharacterBuilder
 {
-    /// <summary>The build as the rules calculate it: owned feats keyed by identity, and a subclass only from level 3 and only one the class offers.</summary>
+    /// <summary>The build as the rules calculate it: owned feats keyed by identity, and a subclass only from its catalog selection level and only one the class offers.</summary>
     internal BuildFacts Identity(BuildFacts build)
     {
         var raw=ownedFeats.NormalizeIdentities(build);
@@ -20,7 +20,7 @@ public sealed partial class NativeCharacterBuilder
         var cls=catalog.Class(raw.ClassName);
         if(cls is null)return raw;
         var sub=cls.Subclasses.FirstOrDefault(s=>s.Name==raw.Subclass||s.ShortName==raw.Subclass);
-        return raw with{Subclass=raw.Level>=3&&sub is not null?sub.Name:""};
+        return raw with{Subclass=raw.Level>=cls.SubclassLevel&&sub is not null?sub.Name:""};
     }
 
     private NativeBuildSummary Derived(BuildFacts build,IReadOnlyList<EquipmentItem> equipment)
@@ -66,11 +66,11 @@ public sealed partial class NativeCharacterBuilder
         var sourceLevels=new Dictionary<string,int>(StringComparer.Ordinal);
         foreach(var source in summary.ProficiencySources)
             if(new[]{"class:","background:","species:","origin:"}.Any(prefix=>source.SourceId.StartsWith(prefix,StringComparison.Ordinal))||source.SourceId is "class_options:class_skills" or "class_options:tool_proficiencies" or "species_options:skill_proficiencies" or "background_options:tool_proficiencies")sourceLevels[source.SourceId]=1;
-            else if(source.SourceId.StartsWith("subclass:",StringComparison.Ordinal))sourceLevels[source.SourceId]=3;
+            else if(source.SourceId.StartsWith("subclass:",StringComparison.Ordinal))sourceLevels[source.SourceId]=catalog.Class(summary.ClassName)!.SubclassLevel;
         var classChoices=creation.Describe(new CreationChoiceContext{Build=calculation,HasInventory=hasInventory,ClassContext=ClassChoiceContextFactory.FromBuild(calculation,summary,found.GrantRecords,found.Expertise),EligibleWeaponMasteries=weapons.EligibleClassMasteries(summary.ClassName,WeaponProficiencies(summary))});
         foreach(var definition in classChoices.Definitions)
             if(definition.Details.SourceId is {Length:>0} id&&definition.Details.SourceLevel is >0 and <=20)sourceLevels[id]=definition.Details.SourceLevel.Value;
-        for(var level=1;level<=profile.Level;level++)foreach(var feature in ClassProgressionRules.AtLevel(classes,summary.ClassName,level,level>=3?summary.SubclassName:"").FeaturesAtLevel)sourceLevels.TryAdd("class_feature:"+feature,level);
+        for(var level=1;level<=profile.Level;level++)foreach(var feature in ClassProgressionRules.AtLevel(classes,summary.ClassName,level,level>=catalog.Class(summary.ClassName)!.SubclassLevel?summary.SubclassName:"").FeaturesAtLevel)sourceLevels.TryAdd("class_feature:"+feature,level);
         foreach(var feat in build.Feats??[])
         {var taken=feat.LevelTaken??(feat.Source.Type=="class_level"?feat.Source.Level??0:0);if(taken is >=1 and <=20&&taken<=profile.Level)sourceLevels["feat:"+feat.InstanceId]=taken;}
         static string FeatId(string name)=>System.Text.RegularExpressions.Regex.Replace(name.ToLowerInvariant(),"[^a-z0-9]+","_").Trim('_')+"_xphb";
