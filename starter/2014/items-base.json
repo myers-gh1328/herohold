@@ -1,0 +1,1776 @@
+{
+  "baseitem": [
+    {
+      "name": "Club",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 2.0,
+      "value": 10,
+      "property": [
+        "L"
+      ],
+      "entries": [
+        "Light"
+      ],
+      "dmg1": "1d4",
+      "dmgType": "B"
+    },
+    {
+      "name": "Dagger",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 1.0,
+      "value": 200,
+      "property": [
+        "F",
+        "L",
+        "T"
+      ],
+      "entries": [
+        "Finesse, light, thrown (range 20/60)"
+      ],
+      "dmg1": "1d4",
+      "dmgType": "P",
+      "range": "20/60"
+    },
+    {
+      "name": "Greatclub",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 10.0,
+      "value": 20,
+      "property": [
+        "2H"
+      ],
+      "entries": [
+        "Two-handed"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "B"
+    },
+    {
+      "name": "Handaxe",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 2.0,
+      "value": 500,
+      "property": [
+        "L",
+        "T"
+      ],
+      "entries": [
+        "Light, thrown (range 20/60)"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "S",
+      "range": "20/60"
+    },
+    {
+      "name": "Javelin",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 2.0,
+      "value": 50,
+      "property": [
+        "T"
+      ],
+      "entries": [
+        "Thrown (range 30/120)"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "range": "30/120"
+    },
+    {
+      "name": "Light Hammer",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 2.0,
+      "value": 200,
+      "property": [
+        "L",
+        "T"
+      ],
+      "entries": [
+        "Light, thrown (range 20/60)"
+      ],
+      "dmg1": "1d4",
+      "dmgType": "B",
+      "range": "20/60"
+    },
+    {
+      "name": "Mace",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 4.0,
+      "value": 500,
+      "property": [],
+      "entries": [
+        "—"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "B"
+    },
+    {
+      "name": "Quarterstaff",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 4.0,
+      "value": 20,
+      "property": [
+        "V"
+      ],
+      "entries": [
+        "Versatile (1d8)"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "B",
+      "dmg2": "1d8"
+    },
+    {
+      "name": "Sickle",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 2.0,
+      "value": 100,
+      "property": [
+        "L"
+      ],
+      "entries": [
+        "Light"
+      ],
+      "dmg1": "1d4",
+      "dmgType": "S"
+    },
+    {
+      "name": "Spear",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 3.0,
+      "value": 100,
+      "property": [
+        "T",
+        "V"
+      ],
+      "entries": [
+        "Thrown (range 20/60), versatile (1d8)"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "dmg2": "1d8",
+      "range": "20/60"
+    },
+    {
+      "name": "Light Crossbow",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 5.0,
+      "value": 2500,
+      "property": [
+        "A",
+        "LD",
+        "2H"
+      ],
+      "entries": [
+        "Ammunition (range 80/320), loading, two-handed"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "range": "80/320"
+    },
+    {
+      "name": "Dart",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 0.25,
+      "value": 5,
+      "property": [
+        "F",
+        "T"
+      ],
+      "entries": [
+        "Finesse, thrown (range 20/60)"
+      ],
+      "dmg1": "1d4",
+      "dmgType": "P",
+      "range": "20/60"
+    },
+    {
+      "name": "Shortbow",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 2.0,
+      "value": 2500,
+      "property": [
+        "A",
+        "2H"
+      ],
+      "entries": [
+        "Ammunition (range 80/320), two-handed"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "range": "80/320"
+    },
+    {
+      "name": "Sling",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "simple",
+      "weight": 0,
+      "value": 10,
+      "property": [
+        "A"
+      ],
+      "entries": [
+        "Ammunition (range 30/120)"
+      ],
+      "dmg1": "1d4",
+      "dmgType": "B",
+      "range": "30/120"
+    },
+    {
+      "name": "Battleaxe",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 4.0,
+      "value": 1000,
+      "property": [
+        "V"
+      ],
+      "entries": [
+        "Versatile (1d10)"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "S",
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Flail",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 2.0,
+      "value": 1000,
+      "property": [],
+      "entries": [
+        "—"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "B"
+    },
+    {
+      "name": "Glaive",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 6.0,
+      "value": 2000,
+      "property": [
+        "H",
+        "R",
+        "2H"
+      ],
+      "entries": [
+        "Heavy, reach, two-handed"
+      ],
+      "dmg1": "1d10",
+      "dmgType": "S"
+    },
+    {
+      "name": "Greataxe",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 7.0,
+      "value": 3000,
+      "property": [
+        "H",
+        "2H"
+      ],
+      "entries": [
+        "Heavy, two-handed"
+      ],
+      "dmg1": "1d12",
+      "dmgType": "S"
+    },
+    {
+      "name": "Greatsword",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 6.0,
+      "value": 5000,
+      "property": [
+        "H",
+        "2H"
+      ],
+      "entries": [
+        "Heavy, two-handed"
+      ],
+      "dmg1": "2d6",
+      "dmgType": "S"
+    },
+    {
+      "name": "Halberd",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 6.0,
+      "value": 2000,
+      "property": [
+        "H",
+        "R",
+        "2H"
+      ],
+      "entries": [
+        "Heavy, reach, two-handed"
+      ],
+      "dmg1": "1d10",
+      "dmgType": "S"
+    },
+    {
+      "name": "Lance",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 6.0,
+      "value": 1000,
+      "property": [
+        "R",
+        "S"
+      ],
+      "entries": [
+        "Reach, special"
+      ],
+      "dmg1": "1d12",
+      "dmgType": "P"
+    },
+    {
+      "name": "Longsword",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 3.0,
+      "value": 1500,
+      "property": [
+        "V"
+      ],
+      "entries": [
+        "Versatile (1d10)"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "S",
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Maul",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 10.0,
+      "value": 1000,
+      "property": [
+        "H",
+        "2H"
+      ],
+      "entries": [
+        "Heavy, two-handed"
+      ],
+      "dmg1": "2d6",
+      "dmgType": "B"
+    },
+    {
+      "name": "Morningstar",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 4.0,
+      "value": 1500,
+      "property": [],
+      "entries": [
+        "—"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "P"
+    },
+    {
+      "name": "Pike",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 18.0,
+      "value": 500,
+      "property": [
+        "H",
+        "R",
+        "2H"
+      ],
+      "entries": [
+        "Heavy, reach, two-handed"
+      ],
+      "dmg1": "1d10",
+      "dmgType": "P"
+    },
+    {
+      "name": "Rapier",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 2.0,
+      "value": 2500,
+      "property": [
+        "F"
+      ],
+      "entries": [
+        "Finesse"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "P"
+    },
+    {
+      "name": "Scimitar",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 3.0,
+      "value": 2500,
+      "property": [
+        "F",
+        "L"
+      ],
+      "entries": [
+        "Finesse, light"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "S"
+    },
+    {
+      "name": "Shortsword",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 2.0,
+      "value": 1000,
+      "property": [
+        "F",
+        "L"
+      ],
+      "entries": [
+        "Finesse, light"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "P"
+    },
+    {
+      "name": "Trident",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 4.0,
+      "value": 500,
+      "property": [
+        "T",
+        "V"
+      ],
+      "entries": [
+        "Thrown (range 20/60), versatile (1d8)"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "dmg2": "1d8",
+      "range": "20/60"
+    },
+    {
+      "name": "War Pick",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 2.0,
+      "value": 500,
+      "property": [],
+      "entries": [
+        "—"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "P"
+    },
+    {
+      "name": "Warhammer",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 2.0,
+      "value": 1500,
+      "property": [
+        "V"
+      ],
+      "entries": [
+        "Versatile (1d10)"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "B",
+      "dmg2": "1d10"
+    },
+    {
+      "name": "Whip",
+      "source": "SRD5.1",
+      "type": "M",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 3.0,
+      "value": 200,
+      "property": [
+        "F",
+        "R"
+      ],
+      "entries": [
+        "Finesse, reach"
+      ],
+      "dmg1": "1d4",
+      "dmgType": "S"
+    },
+    {
+      "name": "Blowgun",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 1.0,
+      "value": 1000,
+      "property": [
+        "A",
+        "LD"
+      ],
+      "entries": [
+        "Ammunition (range 25/100), loading"
+      ],
+      "dmg1": "1",
+      "dmgType": "P",
+      "range": "25/100"
+    },
+    {
+      "name": "Hand Crossbow",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 3.0,
+      "value": 7500,
+      "property": [
+        "A",
+        "L",
+        "LD"
+      ],
+      "entries": [
+        "Ammunition (range 30/120), light, loading"
+      ],
+      "dmg1": "1d6",
+      "dmgType": "P",
+      "range": "30/120"
+    },
+    {
+      "name": "Heavy Crossbow",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 18.0,
+      "value": 5000,
+      "property": [
+        "A",
+        "H",
+        "LD",
+        "2H"
+      ],
+      "entries": [
+        "Ammunition (range 100/400), heavy, loading, two-handed"
+      ],
+      "dmg1": "1d10",
+      "dmgType": "P",
+      "range": "100/400"
+    },
+    {
+      "name": "Longbow",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 2.0,
+      "value": 5000,
+      "property": [
+        "A",
+        "H",
+        "2H"
+      ],
+      "entries": [
+        "Ammunition (range 150/600), heavy, two-handed"
+      ],
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "range": "150/600"
+    },
+    {
+      "name": "Net",
+      "source": "SRD5.1",
+      "type": "R",
+      "weapon": true,
+      "weaponCategory": "martial",
+      "weight": 3.0,
+      "value": 100,
+      "property": [
+        "S",
+        "T"
+      ],
+      "entries": [
+        "Special, thrown (range 5/15)"
+      ],
+      "range": "5/15"
+    },
+    {
+      "name": "Padded",
+      "source": "SRD5.1",
+      "type": "LA",
+      "value": 500,
+      "weight": 8.0,
+      "ac": 11,
+      "stealth": true,
+      "entries": [
+        "Armor Class: 11 + Dex modifier."
+      ]
+    },
+    {
+      "name": "Leather",
+      "source": "SRD5.1",
+      "type": "LA",
+      "value": 1000,
+      "weight": 10.0,
+      "ac": 11,
+      "stealth": false,
+      "entries": [
+        "Armor Class: 11 + Dex modifier."
+      ]
+    },
+    {
+      "name": "Studded Leather",
+      "source": "SRD5.1",
+      "type": "LA",
+      "value": 4500,
+      "weight": 13.0,
+      "ac": 12,
+      "stealth": false,
+      "entries": [
+        "Armor Class: 12 + Dex modifier."
+      ]
+    },
+    {
+      "name": "Hide",
+      "source": "SRD5.1",
+      "type": "MA",
+      "value": 1000,
+      "weight": 12.0,
+      "ac": 12,
+      "stealth": false,
+      "entries": [
+        "Armor Class: 12 + Dex modifier (max 2)."
+      ]
+    },
+    {
+      "name": "Chain Shirt",
+      "source": "SRD5.1",
+      "type": "MA",
+      "value": 5000,
+      "weight": 20.0,
+      "ac": 13,
+      "stealth": false,
+      "entries": [
+        "Armor Class: 13 + Dex modifier (max 2)."
+      ]
+    },
+    {
+      "name": "Scale Mail",
+      "source": "SRD5.1",
+      "type": "MA",
+      "value": 5000,
+      "weight": 45.0,
+      "ac": 14,
+      "stealth": true,
+      "entries": [
+        "Armor Class: 14 + Dex modifier (max 2)."
+      ]
+    },
+    {
+      "name": "Breastplate",
+      "source": "SRD5.1",
+      "type": "MA",
+      "value": 40000,
+      "weight": 20.0,
+      "ac": 14,
+      "stealth": false,
+      "entries": [
+        "Armor Class: 14 + Dex modifier (max 2)."
+      ]
+    },
+    {
+      "name": "Half Plate",
+      "source": "SRD5.1",
+      "type": "MA",
+      "value": 75000,
+      "weight": 40.0,
+      "ac": 15,
+      "stealth": true,
+      "entries": [
+        "Armor Class: 15 + Dex modifier (max 2)."
+      ]
+    },
+    {
+      "name": "Ring Mail",
+      "source": "SRD5.1",
+      "type": "HA",
+      "value": 3000,
+      "weight": 40.0,
+      "ac": 14,
+      "stealth": true,
+      "entries": [
+        "Armor Class: 14."
+      ]
+    },
+    {
+      "name": "Chain Mail",
+      "source": "SRD5.1",
+      "type": "HA",
+      "value": 7500,
+      "weight": 55.0,
+      "ac": 16,
+      "stealth": true,
+      "entries": [
+        "Armor Class: 16."
+      ],
+      "strength": "13"
+    },
+    {
+      "name": "Splint",
+      "source": "SRD5.1",
+      "type": "HA",
+      "value": 20000,
+      "weight": 60.0,
+      "ac": 17,
+      "stealth": true,
+      "entries": [
+        "Armor Class: 17."
+      ],
+      "strength": "15"
+    },
+    {
+      "name": "Plate",
+      "source": "SRD5.1",
+      "type": "HA",
+      "value": 150000,
+      "weight": 65.0,
+      "ac": 18,
+      "stealth": true,
+      "entries": [
+        "Armor Class: 18."
+      ],
+      "strength": "15"
+    },
+    {
+      "name": "Shield",
+      "source": "SRD5.1",
+      "type": "S",
+      "value": 1000,
+      "weight": 6.0,
+      "ac": 2,
+      "stealth": false,
+      "entries": [
+        "Armor Class: +2."
+      ]
+    },
+    {
+      "name": "Abacus",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 2.0
+    },
+    {
+      "name": "Acid (Vial)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2500,
+      "weight": 1.0
+    },
+    {
+      "name": "Alchemist's Fire (Flask)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 5000,
+      "weight": 1.0
+    },
+    {
+      "name": "Arrows (20)",
+      "source": "SRD5.1",
+      "type": "A",
+      "value": 100,
+      "weight": 1.0
+    },
+    {
+      "name": "Blowgun Needles (50)",
+      "source": "SRD5.1",
+      "type": "A",
+      "value": 100,
+      "weight": 1.0
+    },
+    {
+      "name": "Crossbow Bolts (20)",
+      "source": "SRD5.1",
+      "type": "A",
+      "value": 100,
+      "weight": 1.5
+    },
+    {
+      "name": "Sling Bullets (20)",
+      "source": "SRD5.1",
+      "type": "A",
+      "value": 4,
+      "weight": 1.5
+    },
+    {
+      "name": "Antitoxin (Vial)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 5000,
+      "weight": 0
+    },
+    {
+      "name": "Crystal",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 1000,
+      "weight": 1.0
+    },
+    {
+      "name": "Orb",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 2000,
+      "weight": 3.0
+    },
+    {
+      "name": "Rod",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 1000,
+      "weight": 2.0
+    },
+    {
+      "name": "Staff",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 500,
+      "weight": 4.0
+    },
+    {
+      "name": "Wand",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 1000,
+      "weight": 1.0
+    },
+    {
+      "name": "Backpack",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 5.0
+    },
+    {
+      "name": "Ball Bearings (Bag of 1,000)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 2.0
+    },
+    {
+      "name": "Barrel",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 70.0
+    },
+    {
+      "name": "Basket",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 40,
+      "weight": 2.0
+    },
+    {
+      "name": "Bedroll",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 7.0
+    },
+    {
+      "name": "Bell",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 0
+    },
+    {
+      "name": "Blanket",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 50,
+      "weight": 3.0
+    },
+    {
+      "name": "Block and Tackle",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 5.0
+    },
+    {
+      "name": "Book",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2500,
+      "weight": 5.0
+    },
+    {
+      "name": "Bottle, Glass",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 2.0
+    },
+    {
+      "name": "Bucket",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 5,
+      "weight": 2.0
+    },
+    {
+      "name": "Caltrops (Bag of 20)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 2.0
+    },
+    {
+      "name": "Candle",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1,
+      "weight": 0
+    },
+    {
+      "name": "Case, Crossbow Bolt",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 1.0
+    },
+    {
+      "name": "Case, Map or Scroll",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 1.0
+    },
+    {
+      "name": "Chain (10 Feet)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 10.0
+    },
+    {
+      "name": "Chalk (1 Piece)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1,
+      "weight": 0
+    },
+    {
+      "name": "Chest",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 25.0
+    },
+    {
+      "name": "Climber's Kit",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2500,
+      "weight": 12.0
+    },
+    {
+      "name": "Clothes, Common",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 50,
+      "weight": 3.0
+    },
+    {
+      "name": "Clothes, Costume",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 4.0
+    },
+    {
+      "name": "Clothes, Fine",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1500,
+      "weight": 6.0
+    },
+    {
+      "name": "Clothes, Traveler's",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 4.0
+    },
+    {
+      "name": "Component Pouch",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2500,
+      "weight": 2.0
+    },
+    {
+      "name": "Crowbar",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 5.0
+    },
+    {
+      "name": "Sprig of Mistletoe",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 100,
+      "weight": 0
+    },
+    {
+      "name": "Totem",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 100,
+      "weight": 0
+    },
+    {
+      "name": "Wooden Staff",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 500,
+      "weight": 4.0
+    },
+    {
+      "name": "Yew Wand",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 1000,
+      "weight": 1.0
+    },
+    {
+      "name": "Fishing Tackle",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 4.0
+    },
+    {
+      "name": "Flask or Tankard",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2,
+      "weight": 1.0
+    },
+    {
+      "name": "Grappling Hook",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 4.0
+    },
+    {
+      "name": "Hammer",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 3.0
+    },
+    {
+      "name": "Hammer, Sledge",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 10.0
+    },
+    {
+      "name": "Healer's Kit",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 3.0
+    },
+    {
+      "name": "Amulet",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 500,
+      "weight": 1.0
+    },
+    {
+      "name": "Emblem",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 500,
+      "weight": 0
+    },
+    {
+      "name": "Reliquary",
+      "source": "SRD5.1",
+      "type": "SCF",
+      "value": 500,
+      "weight": 2.0
+    },
+    {
+      "name": "Holy Water (Flask)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2500,
+      "weight": 1.0
+    },
+    {
+      "name": "Hourglass",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2500,
+      "weight": 1.0
+    },
+    {
+      "name": "Hunting Trap",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 25.0
+    },
+    {
+      "name": "Ink (1 Ounce Bottle)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1000,
+      "weight": 0
+    },
+    {
+      "name": "Ink Pen",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2,
+      "weight": 0
+    },
+    {
+      "name": "Jug or Pitcher",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2,
+      "weight": 4.0
+    },
+    {
+      "name": "Ladder (10-Foot)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 10,
+      "weight": 25.0
+    },
+    {
+      "name": "Lamp",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 50,
+      "weight": 1.0
+    },
+    {
+      "name": "Lantern, Bullseye",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1000,
+      "weight": 2.0
+    },
+    {
+      "name": "Lantern, Hooded",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 2.0
+    },
+    {
+      "name": "Lock",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1000,
+      "weight": 1.0
+    },
+    {
+      "name": "Magnifying Glass",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 10000,
+      "weight": 0
+    },
+    {
+      "name": "Manacles",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 6.0
+    },
+    {
+      "name": "Mess Kit",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 20,
+      "weight": 1.0
+    },
+    {
+      "name": "Mirror, Steel",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 0.5
+    },
+    {
+      "name": "Oil (Flask)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 10,
+      "weight": 1.0
+    },
+    {
+      "name": "Paper (One Sheet)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 20,
+      "weight": 0
+    },
+    {
+      "name": "Parchment (One Sheet)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 10,
+      "weight": 0
+    },
+    {
+      "name": "Perfume (Vial)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 0
+    },
+    {
+      "name": "Pick, Miner's",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 10.0
+    },
+    {
+      "name": "Piton",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 5,
+      "weight": 0.25
+    },
+    {
+      "name": "Poison, Basic (Vial)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 10000,
+      "weight": 0
+    },
+    {
+      "name": "Pole (10-Foot)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 5,
+      "weight": 7.0
+    },
+    {
+      "name": "Pot, Iron",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 10.0
+    },
+    {
+      "name": "Potion of Healing",
+      "source": "SRD5.1",
+      "type": "P",
+      "value": 5000,
+      "weight": 0.5,
+      "entries": [
+        "You regain 2d4 + 2 hit points when you drink this potion."
+      ]
+    },
+    {
+      "name": "Pouch",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 50,
+      "weight": 1.0
+    },
+    {
+      "name": "Quiver",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 1.0
+    },
+    {
+      "name": "Ram, Portable",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 400,
+      "weight": 35.0
+    },
+    {
+      "name": "Rations (1 Day)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 50,
+      "weight": 2.0
+    },
+    {
+      "name": "Robes",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 4.0
+    },
+    {
+      "name": "Rope, Hempen (50 Feet)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 10.0
+    },
+    {
+      "name": "Rope, Silk (50 Feet)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1000,
+      "weight": 5.0
+    },
+    {
+      "name": "Sack",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1,
+      "weight": 0.5
+    },
+    {
+      "name": "Scale, Merchant's",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 3.0
+    },
+    {
+      "name": "Sealing Wax",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 50,
+      "weight": 0
+    },
+    {
+      "name": "Shovel",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 5.0
+    },
+    {
+      "name": "Signal Whistle",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 5,
+      "weight": 0
+    },
+    {
+      "name": "Signet Ring",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 500,
+      "weight": 0
+    },
+    {
+      "name": "Soap",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 2,
+      "weight": 0
+    },
+    {
+      "name": "Spellbook",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 5000,
+      "weight": 3.0
+    },
+    {
+      "name": "Spikes, Iron (10)",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 5.0
+    },
+    {
+      "name": "Spyglass",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100000,
+      "weight": 1.0
+    },
+    {
+      "name": "Tent, Two-Person",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 200,
+      "weight": 20.0
+    },
+    {
+      "name": "Tinderbox",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 50,
+      "weight": 1.0
+    },
+    {
+      "name": "Torch",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "Vial",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 100,
+      "weight": 0
+    },
+    {
+      "name": "Waterskin",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 20,
+      "weight": 5.0
+    },
+    {
+      "name": "Whetstone",
+      "source": "SRD5.1",
+      "type": "G",
+      "value": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "Alchemist's Supplies",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 5000,
+      "weight": 8.0
+    },
+    {
+      "name": "Brewer's Supplies",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 2000,
+      "weight": 9.0
+    },
+    {
+      "name": "Calligrapher's Supplies",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 1000,
+      "weight": 5.0
+    },
+    {
+      "name": "Carpenter's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 800,
+      "weight": 6.0
+    },
+    {
+      "name": "Cartographer's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 1500,
+      "weight": 6.0
+    },
+    {
+      "name": "Cobbler's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 500,
+      "weight": 5.0
+    },
+    {
+      "name": "Cook's Utensils",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 100,
+      "weight": 8.0
+    },
+    {
+      "name": "Glassblower's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 3000,
+      "weight": 5.0
+    },
+    {
+      "name": "Jeweler's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 2500,
+      "weight": 2.0
+    },
+    {
+      "name": "Leatherworker's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 500,
+      "weight": 5.0
+    },
+    {
+      "name": "Mason's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 1000,
+      "weight": 8.0
+    },
+    {
+      "name": "Painter's Supplies",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 1000,
+      "weight": 5.0
+    },
+    {
+      "name": "Potter's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 1000,
+      "weight": 3.0
+    },
+    {
+      "name": "Smith's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 2000,
+      "weight": 8.0
+    },
+    {
+      "name": "Tinker's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 5000,
+      "weight": 10.0
+    },
+    {
+      "name": "Weaver's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 100,
+      "weight": 5.0
+    },
+    {
+      "name": "Woodcarver's Tools",
+      "source": "SRD5.1",
+      "type": "AT",
+      "value": 100,
+      "weight": 5.0
+    },
+    {
+      "name": "Disguise Kit",
+      "source": "SRD5.1",
+      "type": "T",
+      "value": 2500,
+      "weight": 3.0
+    },
+    {
+      "name": "Forgery Kit",
+      "source": "SRD5.1",
+      "type": "T",
+      "value": 1500,
+      "weight": 5.0
+    },
+    {
+      "name": "Dice Set",
+      "source": "SRD5.1",
+      "type": "GS",
+      "value": 10,
+      "weight": 0
+    },
+    {
+      "name": "Playing Card Set",
+      "source": "SRD5.1",
+      "type": "GS",
+      "value": 50,
+      "weight": 0
+    },
+    {
+      "name": "Herbalism Kit",
+      "source": "SRD5.1",
+      "type": "T",
+      "value": 500,
+      "weight": 3.0
+    },
+    {
+      "name": "Bagpipes",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 3000,
+      "weight": 6.0
+    },
+    {
+      "name": "Drum",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 600,
+      "weight": 3.0
+    },
+    {
+      "name": "Dulcimer",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 2500,
+      "weight": 10.0
+    },
+    {
+      "name": "Flute",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 200,
+      "weight": 1.0
+    },
+    {
+      "name": "Lute",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 3500,
+      "weight": 2.0
+    },
+    {
+      "name": "Lyre",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 3000,
+      "weight": 2.0
+    },
+    {
+      "name": "Horn",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 300,
+      "weight": 2.0
+    },
+    {
+      "name": "Pan Flute",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 1200,
+      "weight": 2.0
+    },
+    {
+      "name": "Shawm",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 200,
+      "weight": 1.0
+    },
+    {
+      "name": "Viol",
+      "source": "SRD5.1",
+      "type": "INS",
+      "value": 3000,
+      "weight": 1.0
+    },
+    {
+      "name": "Navigator's Tools",
+      "source": "SRD5.1",
+      "type": "T",
+      "value": 2500,
+      "weight": 2.0
+    },
+    {
+      "name": "Poisoner's Kit",
+      "source": "SRD5.1",
+      "type": "T",
+      "value": 5000,
+      "weight": 2.0
+    },
+    {
+      "name": "Thieves' Tools",
+      "source": "SRD5.1",
+      "type": "T",
+      "value": 2500,
+      "weight": 1.0
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Herohold.Core;
 namespace Herohold.Rules;
 public enum WeaponProficiencyScope { Named, Simple, Martial, MartialLight, MartialFinesseOrLight }
 public sealed record WeaponProficiencyRule(WeaponProficiencyScope Scope,string WeaponName="");
@@ -15,7 +16,7 @@ public sealed class WeaponCapabilityCatalog
     private readonly IReadOnlyList<WeaponCapabilityFact> records;
     public IReadOnlyList<WeaponCapabilityFact> Weapons=>records;
     private WeaponCapabilityCatalog(IReadOnlyList<WeaponCapabilityFact> records)=>this.records=records;
-    public static WeaponCapabilityCatalog Parse(string rawItemsBaseJson,RulesCatalogSnapshot catalog)
+    public static WeaponCapabilityCatalog Parse(string rawItemsBaseJson,RulesCatalogSnapshot catalog,string rulesEdition=CharacterRulesEdition.Revised)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         if(string.IsNullOrWhiteSpace(rawItemsBaseJson)||Encoding.UTF8.GetByteCount(rawItemsBaseJson)>32*1024*1024)throw new ArgumentException("The weapon capability catalog is empty or too large.");
@@ -23,8 +24,9 @@ public sealed class WeaponCapabilityCatalog
         try{raw=JsonNode.Parse(rawItemsBaseJson,documentOptions:new(){MaxDepth=64}) as JsonObject??throw new ArgumentException("The raw weapon catalog must be an object.");}
         catch(JsonException error){throw new ArgumentException("The weapon capability catalog is malformed.",error);}
         if(raw["baseitem"] is not JsonArray array||array.Count>50000)throw new ArgumentException("Weapon source records must be a bounded array.");
+        var original=CharacterRulesEdition.FromSource(rulesEdition)==CharacterRulesEdition.Original;
         var lookup=new Dictionary<string,JsonObject>(StringComparer.OrdinalIgnoreCase);
-        foreach(var item in array.OfType<JsonObject>().Where(item=>item["source"]?.GetValue<string>() is "XPHB" or "SRD5.2.1"))
+        foreach(var item in array.OfType<JsonObject>().Where(item=>original?item["source"]?.GetValue<string>() is "PHB" or "SRD5.1":item["source"]?.GetValue<string>() is "XPHB" or "SRD5.2.1"))
         {var name=item["name"]?.GetValue<string>()??"";if(name.Length>0)lookup[name]=item;}
         var records=new List<WeaponCapabilityFact>();
         foreach(var weapon in catalog.WeaponRecords)

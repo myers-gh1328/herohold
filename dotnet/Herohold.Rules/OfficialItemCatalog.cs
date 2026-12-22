@@ -7,30 +7,33 @@ using Herohold.Core;
 namespace Herohold.Rules;
 
 /// <summary>
-/// The official 2024 items (XPHB and XDMG) from the raw rules data: name, kind, weight, text, weapon and charges. An item's id is
+/// The official items for a selected edition from the raw rules data: name, kind, weight, text, weapon and charges. An item's id is
 /// its source and name ("XPHB|Longbow"), so another rule set's items sit beside them with their own ids.
 /// </summary>
 public sealed partial class OfficialItemCatalog:IItemCatalog
 {
     public static readonly string[] Sources=["XPHB","XDMG","SRD5.2.1"];
+    private static readonly string[] OriginalSources=["PHB","DMG","SRD5.1"];
     private readonly Dictionary<string,CatalogItem> byName;
     private readonly Dictionary<string,(string Item,int Quantity)> packs;
     private readonly IReadOnlyDictionary<string,int> spellLevels;
     public IReadOnlyList<CatalogItem> Official {get;}
 
-    private OfficialItemCatalog(List<CatalogItem> items,Dictionary<string,(string,int)> packs,IReadOnlyDictionary<string,int> spellLevels)
+    private OfficialItemCatalog(List<CatalogItem> items,Dictionary<string,(string,int)> packs,IReadOnlyDictionary<string,int> spellLevels,string[] sources)
     {
         Official=items.AsReadOnly();this.packs=packs;this.spellLevels=spellLevels;
-        // XPHB first, so a name in both books is the Player's Handbook item.
+        // Prefer the Player's Handbook source when a name occurs in both books.
         byName=new(StringComparer.OrdinalIgnoreCase);
-        foreach(var item in items.OrderBy(i=>Array.IndexOf(Sources,i.Source)))byName.TryAdd(item.Definition.Name,item);
+        foreach(var item in items.OrderBy(i=>Array.IndexOf(sources,i.Source)))byName.TryAdd(item.Definition.Name,item);
     }
 
     /// <param name="spellLevels">Spell names and levels, to read "Scroll of Speak with Dead" as a level 3 spell scroll.</param>
-    public static OfficialItemCatalog Parse(string rawItemsBaseJson,string rawItemsJson,IReadOnlyDictionary<string,int> spellLevels)
+    public static OfficialItemCatalog Parse(string rawItemsBaseJson,string rawItemsJson,IReadOnlyDictionary<string,int> spellLevels,string rulesEdition=CharacterRulesEdition.Revised)
     {
-        var records=Records(rawItemsBaseJson,"baseitem").Concat(Records(rawItemsJson,"item")).Where(r=>Sources.Contains(Text(r["source"]))).ToList();
-        var baseKinds=records.Where(r=>Text(r["source"]) is "XPHB" or "SRD5.2.1").GroupBy(r=>Text(r["name"]),StringComparer.OrdinalIgnoreCase)
+        var original=CharacterRulesEdition.FromSource(rulesEdition)==CharacterRulesEdition.Original;
+        var sources=original?OriginalSources:Sources;
+        var records=Records(rawItemsBaseJson,"baseitem").Concat(Records(rawItemsJson,"item")).Where(r=>sources.Contains(Text(r["source"]))).ToList();
+        var baseKinds=records.Where(r=>original?Text(r["source"]) is "PHB" or "SRD5.1":Text(r["source"]) is "XPHB" or "SRD5.2.1").GroupBy(r=>Text(r["name"]),StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g=>g.Key,g=>Kind(g.First()),StringComparer.OrdinalIgnoreCase);
         var items=new List<CatalogItem>();var packs=new Dictionary<string,(string,int)>(StringComparer.OrdinalIgnoreCase);var ids=new HashSet<string>(StringComparer.Ordinal);
         foreach(var r in records)
@@ -49,7 +52,7 @@ public sealed partial class OfficialItemCatalog:IItemCatalog
                 Name=name,Description=Description(r,kind),RequiresAttunement=r["reqAttune"] is not null&&r["reqAttune"]!.GetValueKind()!=JsonValueKind.False,
                 UnitWeightLb=r["weight"] is JsonValue w&&w.TryGetValue<double>(out var pounds)?(decimal)pounds:null,
                 Charges=r["charges"] is JsonValue c&&c.TryGetValue<int>(out var charges)&&charges>0?new ItemCharges{Maximum=charges,Remaining=0,RecoveryNote=Recharge(r)}:null,
-                UseAction=kind=="potion"?ItemUseAction.BonusAction:ItemUseAction.TableManaged,
+                UseAction=kind=="potion"?(original?ItemUseAction.Action:ItemUseAction.BonusAction):ItemUseAction.TableManaged,
                 Consumable=kind is "potion" or "scroll" or "ammunition"||(r["miscTags"] as JsonArray??[]).Any(t=>Text(t)=="CNS"),
                 BaseWeapon=baseWeapon,AttackBonus=weapon+Bonus(r["bonusWeaponAttack"]),DamageBonus=weapon+Bonus(r["bonusWeaponDamage"]),
                 HealingDice=healing.Success?new(int.Parse(healing.Groups[1].Value,CultureInfo.InvariantCulture),int.Parse(healing.Groups[2].Value,CultureInfo.InvariantCulture)):null,
@@ -62,7 +65,7 @@ public sealed partial class OfficialItemCatalog:IItemCatalog
                 packs[name]=(Text(only["item"]).Split('|')[0],quantity);
         }
         var knownNames=items.Select(item=>item.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        foreach(var armor in ArmorRules.CatalogArmor)
+        foreach(var armor in original?[]:ArmorRules.CatalogArmor)
         {
             if(knownNames.Add(armor.Name))
                 items.Add(new CatalogItem{Id="XPHB|"+armor.Name,Source="XPHB",Kind="armor",Definition=new EquipmentItem
@@ -81,7 +84,7 @@ public sealed partial class OfficialItemCatalog:IItemCatalog
                 }});
             }
         }
-        return new(items,packs,spellLevels);
+        return new(items,packs,spellLevels,sources);
     }
 
     /// <summary>
