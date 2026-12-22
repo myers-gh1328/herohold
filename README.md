@@ -59,7 +59,12 @@ New JSON and embedded PDF exports carry a `rules_edition` field. Existing
 untagged Herohold exports retain the 2024 default. The import screen lets the
 player identify the intended edition. Explicit 2014 or conflicting edition
 evidence is rejected before revised-rule calculations can modify the build.
-The 2014 rules engine and catalogs are under development.
+The 2014 rules engine and remaining catalogs are under development. The original
+SRD 5.1 spell catalog in `starter/2014` contains all 319 spells, including
+their class lists and ritual markers. It is currently a development catalog.
+Material component cost and consumption automation still requires review.
+Regenerate it with `python3 scripts/build-starter-2014.py /path/to/SRD_CC_v5.1.pdf`
+using the official Creative Commons PDF and `pdftotext`.
 
 ## Rules data
 
