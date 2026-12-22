@@ -63,7 +63,8 @@ The 2014 rules engine and remaining catalogs are under development. The original
 SRD 5.1 development catalog in `starter/2014` contains all 319 spells with class
 lists and ritual markers, and all twelve classes with their SRD subclasses,
 level 1–20 progression tables, and proficiency text. It also includes nine
-original races with their SRD subraces, the Acolyte background and Grappler feat.
+original races with their SRD subraces, the Acolyte background and Grappler feat,
+and 184 standard equipment entries including all 37 original weapons.
 Original racial ability increases and capstones have calculation support.
 Character import, class choices and grants still require integration with the
 original rules engine.

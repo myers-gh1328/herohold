@@ -1,0 +1,261 @@
+[
+  {
+    "name": "Club",
+    "category": "Simple",
+    "damage": "1d4",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Dagger",
+    "category": "Simple",
+    "damage": "1d4",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Greatclub",
+    "category": "Simple",
+    "damage": "1d8",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Handaxe",
+    "category": "Simple",
+    "damage": "1d6",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Javelin",
+    "category": "Simple",
+    "damage": "1d6",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Light Hammer",
+    "category": "Simple",
+    "damage": "1d4",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Mace",
+    "category": "Simple",
+    "damage": "1d6",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Quarterstaff",
+    "category": "Simple",
+    "damage": "1d6",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Sickle",
+    "category": "Simple",
+    "damage": "1d4",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Spear",
+    "category": "Simple",
+    "damage": "1d6",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Light Crossbow",
+    "category": "Simple",
+    "damage": "1d8",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Dart",
+    "category": "Simple",
+    "damage": "1d4",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Shortbow",
+    "category": "Simple",
+    "damage": "1d6",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Sling",
+    "category": "Simple",
+    "damage": "1d4",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Battleaxe",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Flail",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Glaive",
+    "category": "Martial",
+    "damage": "1d10",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Greataxe",
+    "category": "Martial",
+    "damage": "1d12",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Greatsword",
+    "category": "Martial",
+    "damage": "2d6",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Halberd",
+    "category": "Martial",
+    "damage": "1d10",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Lance",
+    "category": "Martial",
+    "damage": "1d12",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Longsword",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Maul",
+    "category": "Martial",
+    "damage": "2d6",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Morningstar",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Pike",
+    "category": "Martial",
+    "damage": "1d10",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Rapier",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Scimitar",
+    "category": "Martial",
+    "damage": "1d6",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Shortsword",
+    "category": "Martial",
+    "damage": "1d6",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Trident",
+    "category": "Martial",
+    "damage": "1d6",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "War Pick",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Warhammer",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Bludgeoning",
+    "mastery": ""
+  },
+  {
+    "name": "Whip",
+    "category": "Martial",
+    "damage": "1d4",
+    "damage_type": "Slashing",
+    "mastery": ""
+  },
+  {
+    "name": "Blowgun",
+    "category": "Martial",
+    "damage": "1",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Hand Crossbow",
+    "category": "Martial",
+    "damage": "1d6",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Heavy Crossbow",
+    "category": "Martial",
+    "damage": "1d10",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Longbow",
+    "category": "Martial",
+    "damage": "1d8",
+    "damage_type": "Piercing",
+    "mastery": ""
+  },
+  {
+    "name": "Net",
+    "category": "Martial",
+    "damage": "",
+    "damage_type": "",
+    "mastery": ""
+  }
+]
