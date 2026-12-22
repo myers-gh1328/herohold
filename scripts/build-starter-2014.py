@@ -7,6 +7,8 @@ import re
 import subprocess
 import sys
 
+from starter_2014_classes import classes
+
 PDF_SHA = "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0"
 SOURCE = "SRD5.1"
 SCHOOLS = {"abjuration": "A", "conjuration": "C", "divination": "D", "enchantment": "E",
@@ -80,13 +82,15 @@ def spells(text):
 
 
 def main():
-    records = spells(extract(Path(sys.argv[1])))
+    text = extract(Path(sys.argv[1]))
+    records = spells(text)
     root = Path(__file__).resolve().parents[1] / "starter" / "2014"
     root.mkdir(parents=True, exist_ok=True)
     (root / "spells.json").write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n")
     raw = {"spell": [{"name": spell["name"], "source": SOURCE, "level": spell["level"],
                       "meta": {"ritual": spell["ritual"]}} for spell in records]}
     (root / "spells-raw.json").write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n")
+    (root / "classes.json").write_text(json.dumps(classes(text, SOURCE), indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
