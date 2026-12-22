@@ -53,6 +53,14 @@ A character is imported only if the rules rebuild it exactly as it was saved; ot
 differences are listed and it is left out. `--accept-recalculated` imports it with the recalculated
 values.
 
+## Character import edition
+
+New JSON and embedded PDF exports carry a `rules_edition` field. Existing
+untagged Herohold exports retain the 2024 default. The import screen lets the
+player identify the intended edition. Explicit 2014 or conflicting edition
+evidence is rejected before revised-rule calculations can modify the build.
+The 2014 rules engine and catalogs are under development.
+
 ## Rules data
 
 Herohold includes the SRD 5.2.1 catalog with all twelve classes and their SRD subclasses, nine species, four backgrounds, 19 feats, 339 spells and 648 equipment names. Some effects and advanced choices are table-managed. The catalog includes the gold starting-equipment option for each class and background. A full user-provided rules bundle can add other 2024 content.

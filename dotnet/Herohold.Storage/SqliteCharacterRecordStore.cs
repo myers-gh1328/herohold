@@ -50,6 +50,8 @@ public sealed partial class SqliteCharacterRecordStore : ICharacterRecordStore
     {
         ArgumentNullException.ThrowIfNull(record);
         CharacterRecord.ValidateId(record.Id);
+        if (CharacterRulesEdition.FromSource(record.RulesSource) != CharacterRulesEdition.FromSource(record.Build.RulesEdition))
+            throw new ArgumentException("The character record and build declare different rules editions.");
         if (expectedRevision < 0 || record.Revision != expectedRevision)
             throw new WorkspaceConflictException("This workspace revision is stale. Reload before saving.");
         if (expectedRevision == long.MaxValue) throw new WorkspaceConflictException("This workspace revision cannot advance safely.");

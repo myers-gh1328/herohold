@@ -50,6 +50,18 @@ public sealed class StarterCatalogTests
             Assert.IsNull(reopened.Error);
             Assert.AreEqual(session.Character.Id, reopened.Character!.Id);
             Assert.AreEqual(session.Character.CurrentHp, reopened.Character.CurrentHp);
+            Assert.AreEqual("2024", reopened.Character.Build!.RulesEdition);
+            var exported = WorkspaceProjection.ToCanonical(reopened.Character);
+            Assert.AreEqual("2024", exported["rules_edition"]!.GetValue<string>());
+
+            exported["rules_edition"] = "2014";
+            await reopened.ReviewUploadAsync("older-character.json", System.Text.Encoding.UTF8.GetBytes(exported.ToJsonString()));
+            StringAssert.Contains(reopened.Error!, "2014");
+            Assert.AreEqual(session.Character.Id, reopened.Character.Id);
+            Assert.IsNull(reopened.Workflow);
+            await reopened.ReviewUploadAsync("ambiguous.pdf", "%PDF-placeholder"u8.ToArray(), "2014");
+            StringAssert.Contains(reopened.Error!, "2014");
+            Assert.AreEqual(session.Character.Id, reopened.Character.Id);
         }
         finally { Directory.Delete(folder, true); }
     }

@@ -13,6 +13,7 @@ public static class CharacterRecords
         return new CharacterRecord
         {
             Id = c.Id, OwnerId = ownerId, Revision = revision,
+            RulesSource = CharacterRulesEdition.StorageSource(c.Build.RulesEdition),
             Build = WorkspaceProjection.BuildOf(c),
             Facts = new CharacterFacts
             {
@@ -52,6 +53,9 @@ public sealed class CharacterHydrator(ICharacterRules rules)
     public Task<CharacterState> HydrateAsync(CharacterRecord record, CancellationToken ct = default)
     {
         ct.ThrowIfCancellationRequested();
+        CharacterRulesEdition.RequireSupported(CharacterRulesEdition.FromSource(record.RulesSource));
+        if (CharacterRulesEdition.FromSource(record.RulesSource) != CharacterRulesEdition.FromSource(record.Build.RulesEdition))
+            throw new CharacterWorkflowException("rules_edition_conflict", "The saved character has conflicting rules editions.");
         var seed = CharacterRecords.Seed(record);
         // The rules read the inventory for equipped armor and weapons; without it they would fall back to starting gear.
         var draft = new CharacterDraft { Id = record.Id, Build = record.Build, Inventory = [.. record.Facts.Equipment], IncludeDefaultEquipment = false, Facts = record.Facts };

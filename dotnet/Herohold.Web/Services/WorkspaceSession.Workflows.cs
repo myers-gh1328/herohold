@@ -194,10 +194,11 @@ public sealed partial class WorkspaceSession
         var saved=await repository.SaveAsync(new(){Revision=expected,Character=candidate},expected);
         Snapshot=saved;currentId=candidate.Id;ClearWorkflow();await RefreshLibraryAfterAcceptanceAsync();
     });
-    public Task ReviewUploadAsync(string filename,byte[] bytes)=>RunWorkflow(async()=>
+    public Task ReviewUploadAsync(string filename,byte[] bytes,string? rulesEdition = null)=>RunWorkflow(async()=>
     {
         if(bytes.Length==0||bytes.Length>20*1024*1024)throw new ArgumentException("Choose a JSON or PDF file no larger than 20 MB.");
         ClearWorkflow();workflowRevision=Snapshot?.Revision??0;
+        if (rulesEdition is not null) CharacterRulesEdition.RequireSupported(rulesEdition);
         var pdf=bytes.AsSpan().StartsWith("%PDF-"u8);
         if(!pdf)
         {
@@ -206,6 +207,10 @@ public sealed partial class WorkspaceSession
             {
                 var (snapshot,savedCanonical)=LegacyJsonSaves.ReadDocument(document);
                 if(snapshot.SchemaVersion is not (1 or 2 or 3))throw new InvalidDataException("This workspace version is not supported.");
+                if (savedCanonical is not null)
+                    CharacterRulesEdition.RequireSupported(CharacterRulesEdition.FromDocument(savedCanonical));
+                if (snapshot.Character.Build is { } storedBuild)
+                    CharacterRulesEdition.RequireSupported(storedBuild.RulesEdition);
                 WorkspaceRules.Validate(snapshot.Character);
                 var candidate=WorkspaceProjection.WithNewIdentity(snapshot.Character);uploadCandidate=candidate;
                 var reviewed=CharacterDraft.FromDocument(WorkspaceProjection.ToCanonical(candidate));

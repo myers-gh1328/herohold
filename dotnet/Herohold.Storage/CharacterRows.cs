@@ -445,6 +445,7 @@ public sealed class CharacterRows
 
         var build = new BuildFacts
         {
+            RulesEdition = CharacterRulesEdition.FromSource(c.RulesSource),
             Name = c.Name, ClassName = c.ClassName, Subclass = c.Subclass, Level = c.Level, Species = c.Species, Background = c.Background,
             ClassLevels = NumberMap(0, Self, "class_levels"),
             ClassOptions = ChoiceMap("class_options"), SpeciesOptions = ChoiceMap("species_options"), BackgroundOptions = ChoiceMap("background_options"),
