@@ -60,8 +60,10 @@ untagged Herohold exports retain the 2024 default. The import screen lets the
 player identify the intended edition. Explicit 2014 or conflicting edition
 evidence is rejected before revised-rule calculations can modify the build.
 The 2014 rules engine and remaining catalogs are under development. The original
-SRD 5.1 spell catalog in `starter/2014` contains all 319 spells, including
-their class lists and ritual markers. It is currently a development catalog.
+SRD 5.1 development catalog in `starter/2014` contains all 319 spells with class
+lists and ritual markers, and all twelve classes with their SRD subclasses,
+level 1–20 progression tables, and proficiency text. Class choices and grants
+still require integration with the original rules engine.
 Material component cost and consumption automation still requires review.
 Regenerate it with `python3 scripts/build-starter-2014.py /path/to/SRD_CC_v5.1.pdf`
 using the official Creative Commons PDF and `pdftotext`.
