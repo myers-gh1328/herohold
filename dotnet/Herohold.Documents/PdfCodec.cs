@@ -154,7 +154,10 @@ public static class PdfCodec
             if(changes.Count>0)issues.Add(new("builder_owned_fields_changed","warning","visible_pdf","Builder-owned visible PDF fields changed after export.",changes.DeepClone(),Remedy:"Use the embedded builder state for a lossless import."));
             var info=new JsonObject{["changed_fields"]=changes};
             foreach(var key in new[]{"payload_version","character_schema_version","builder_version","ruleset","exported_at"})info[key]=envelope[key]?.DeepClone();
-            return result with{Status=changes.Count==0?"ready":"review_required",SourceKind="embedded_state",Envelope=envelope,EmbeddedCanonical=envelope["character"]!.AsObject().DeepClone().AsObject(),PayloadInfo=info};
+            var canonical=envelope["character"]!.AsObject().DeepClone().AsObject();
+            if(envelope["ruleset"] is JsonValue editionValue && editionValue.TryGetValue<string>(out var declaredEdition) && declaredEdition=="dnd-5e-2014")
+                canonical["rules_edition"]=Herohold.Core.CharacterRulesEdition.FromDocument(canonical,declaredEdition[^4..]);
+            return result with{Status=changes.Count==0?"ready":"review_required",SourceKind="embedded_state",Envelope=envelope,EmbeddedCanonical=canonical,PayloadInfo=info};
         }
         catch(PdfFormatException exception){return Error(exception.Code,exception.Message) with{SourceKind="embedded_state"};}
         catch(InvalidPasswordException){return Error("pdf_encrypted","This PDF is encrypted and cannot be opened without a password.");}

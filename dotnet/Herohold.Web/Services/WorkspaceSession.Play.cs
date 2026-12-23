@@ -45,7 +45,7 @@ public sealed partial class WorkspaceSession
    var candidate=change(Snapshot.Character);
    if(candidate.Build is not null&&rules is not null)
    {
-    var changed=candidate;var projected=await RunRules(r=>r.Recalculate(CharacterDraft.Of(changed),changed));
+    var changed=candidate;var projected=await RunRules(r=>r.Recalculate(CharacterDraft.Of(changed),changed),changed.Build!.RulesEdition);
     candidate=projected with{CurrentHp=Math.Min(candidate.CurrentHp,projected.MaximumHp),TemporaryHp=candidate.TemporaryHp,Play=projected.Play with{UndoHistory=[],LastRoll=null,LastCast=null,CompletedOperationIds=[]}};
    }
    candidate=SheetRules.CloseInspirationWindows(candidate);

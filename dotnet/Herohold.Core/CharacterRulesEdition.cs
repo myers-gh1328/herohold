@@ -16,7 +16,7 @@ public static class CharacterRulesEdition
     };
 
     /// <summary>Read only character and class-level edition evidence. Individual options may come from other sources.</summary>
-    public static string FromDocument(JsonObject document)
+    public static string FromDocument(JsonObject document, string? requestedEdition = null)
     {
         var editions = new HashSet<string>();
         foreach (var key in new[] { "rules_edition", "rulesEdition", "rules_source" })
@@ -26,6 +26,7 @@ public static class CharacterRulesEdition
                 if (track["rules_source"] is JsonValue source && source.TryGetValue<string>(out var text)
                     && text is "PHB" or "XPHB" or "2014" or "2024" or "SRD5.1" or "SRD5.2.1")
                     editions.Add(FromSource(text));
+        if (requestedEdition is not null) editions.Add(FromSource(requestedEdition));
         if (editions.Count > 1)
             throw new ArgumentException("The character declares conflicting rules editions. Correct the edition before importing.");
         // Untagged Herohold exports predating the edition field used the 2024 rules.

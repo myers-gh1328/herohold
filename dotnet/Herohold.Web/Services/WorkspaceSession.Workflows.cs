@@ -3,6 +3,8 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Herohold.Core;
 using Herohold.Rules;
+using Herohold.Documents;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Herohold.Web.Services;
 
@@ -14,6 +16,7 @@ public sealed partial class WorkspaceSession
     private CharacterState? uploadCandidate;
     private byte[]? workflowPdf;
     private string workflowKind = "";
+    private string? workflowEdition;
     /// <summary>The open create, edit or import draft as the rules settled it.</summary>
     private DraftResult? draft;
     /// <summary>The open level-up: the character it started from, its draft and its HP policy.</summary>
@@ -32,17 +35,26 @@ public sealed partial class WorkspaceSession
         Converters = { new JsonStringEnumConverter() }
     };
     private CancellationTokenSource workflowCancellation=new();
-    private ICharacterRules Rules=>rules??throw new InvalidOperationException("The character rules are not configured.");
-    /// <summary>Runs one rules step off the circuit; a draft cancelled meanwhile is never shown.</summary>
-    private async Task<T> RunRules<T>(Func<ICharacterRules,T> step)
+    private string CurrentEdition => Character?.Build?.RulesEdition ?? CharacterRulesEdition.Revised;
+    private ICharacterRules Rules => RulesFor(workflowEdition ?? CurrentEdition);
+    private ICharacterRules RulesFor(string edition)
     {
-        var token=workflowCancellation.Token;var configured=Rules;
+        if (CharacterRulesEdition.FromSource(edition) == CharacterRulesEdition.Revised)
+            return rules ?? throw new InvalidOperationException("The character rules are not configured.");
+        var original = services?.GetKeyedService<ICharacterRules>(CharacterRulesEdition.Original);
+        if (original is null) CharacterRulesEdition.RequireSupported(edition);
+        return original!;
+    }
+    /// <summary>Runs one rules step off the circuit; a draft cancelled meanwhile is never shown.</summary>
+    private async Task<T> RunRules<T>(Func<ICharacterRules,T> step,string? edition=null)
+    {
+        var token=workflowCancellation.Token;var configured=edition is null?Rules:RulesFor(edition);
         var result=await Task.Run(()=>step(configured),token);
         token.ThrowIfCancellationRequested();return result;
     }
-    private async Task<T> RunRulesAsync<T>(Func<ICharacterRules,CancellationToken,Task<T>> step)
+    private async Task<T> RunRulesAsync<T>(Func<ICharacterRules,CancellationToken,Task<T>> step,string? edition=null)
     {
-        var token=workflowCancellation.Token;var configured=Rules;
+        var token=workflowCancellation.Token;var configured=edition is null?Rules:RulesFor(edition);
         var result=await Task.Run(()=>step(configured,token),token);
         token.ThrowIfCancellationRequested();return result;
     }
@@ -52,7 +64,7 @@ public sealed partial class WorkspaceSession
     private async Task LoadLibraryCoreAsync()
     {
         var summaries = await repository.ListAsync();
-        Library = summaries.Select(s=>new CharacterSummary(s.Id,s.Name,s.Species,s.ClassName,s.Level,s.Revision))
+        Library = summaries.Select(s=>new CharacterSummary(s.Id,s.Name,s.Species,s.ClassName,s.Level,s.Revision,s.RulesEdition))
             .OrderBy(s=>s.Name,StringComparer.OrdinalIgnoreCase).ToArray();
         LibraryNotice=null;
     }
@@ -60,7 +72,7 @@ public sealed partial class WorkspaceSession
     {
         if(Snapshot is not null)
         {
-            var c=Snapshot.Character;var entry=new CharacterSummary(c.Id,c.Name,c.Species,c.ClassName,c.Level,Snapshot.Revision);
+            var c=Snapshot.Character;var entry=new CharacterSummary(c.Id,c.Name,c.Species,c.ClassName,c.Level,Snapshot.Revision,CurrentEdition);
             Library=Library.Where(s=>s.Id!=c.Id).Append(entry).OrderBy(s=>s.Name,StringComparer.OrdinalIgnoreCase).ToArray();
         }
         try{await LoadLibraryCoreAsync();}
@@ -76,16 +88,17 @@ public sealed partial class WorkspaceSession
         finally{Finish();gate.Release();}
     }
     public Task RefreshLibraryAsync()=>RunWorkflow(RefreshLibraryAfterAcceptanceAsync);
-    public Task LoadCatalogAsync()=>RunWorkflow(async()=>Items=await RunRules(r=>r.Items()));
+    public Task LoadCatalogAsync()=>RunWorkflow(async()=>Items=await RunRules(r=>r.Items(),CurrentEdition));
     public Task SwitchCharacterAsync(string id)=>RunWorkflow(async()=>
     {
         var loaded=await repository.LoadAsync(id)??throw new InvalidOperationException("This character is no longer in the library.");
         Snapshot=loaded;currentId=id;ClearWorkflow();await RefreshLibraryAfterAcceptanceAsync();
     });
-    private void ClearWorkflow(){workflowCancellation.Cancel();workflowCancellation.Dispose();workflowCancellation=new();Workflow=null;draft=null;levelUp=null;levelSource=null;levelHp=new();uploadCandidate=null;workflowKind="";workflowSourceId=null;workflowPdf=null;}
+    private void ClearWorkflow(){workflowCancellation.Cancel();workflowCancellation.Dispose();workflowCancellation=new();Workflow=null;draft=null;levelUp=null;levelSource=null;levelHp=new();uploadCandidate=null;workflowKind="";workflowSourceId=null;workflowPdf=null;workflowEdition=null;Items=null;}
     public void CancelWorkflow(){ClearWorkflow();Error=null;if(Snapshot is not null)Saved();Changed?.Invoke();}
     private void SetDraft(string kind,DraftResult result)
     {
+        workflowEdition=result.Draft.Build.RulesEdition;
         if(kind=="import"&&result.Validation.Complete&&result.Review?.CanAdopt!=false)
             repository.Validate(new(){Character=uploadCandidate??WorkspaceProjection.WithNewIdentity(Rules.Adopt(result.Draft))});
         workflowKind=kind;draft=result;levelUp=null;Workflow=WorkflowViews.From(kind,workflowRevision,result);
@@ -94,6 +107,7 @@ public sealed partial class WorkspaceSession
     public Task StartCreateAsync()=>RunWorkflow(async()=>
     {
         ClearWorkflow();workflowRevision=Snapshot?.Revision??0;
+        workflowEdition=CharacterRulesEdition.Revised;
         SetDraft("create",await RunRules(r=>r.Create()));
     });
     public Task StartEditAsync()=>RunWorkflow(async()=>
@@ -198,7 +212,7 @@ public sealed partial class WorkspaceSession
     {
         if(bytes.Length==0||bytes.Length>20*1024*1024)throw new ArgumentException("Choose a JSON or PDF file no larger than 20 MB.");
         ClearWorkflow();workflowRevision=Snapshot?.Revision??0;
-        if (rulesEdition is not null) CharacterRulesEdition.RequireSupported(rulesEdition);
+        workflowEdition = rulesEdition is null ? CharacterRulesEdition.Revised : CharacterRulesEdition.FromSource(rulesEdition);
         var pdf=bytes.AsSpan().StartsWith("%PDF-"u8);
         if(!pdf)
         {
@@ -207,10 +221,12 @@ public sealed partial class WorkspaceSession
             {
                 var (snapshot,savedCanonical)=LegacyJsonSaves.ReadDocument(document);
                 if(snapshot.SchemaVersion is not (1 or 2 or 3))throw new InvalidDataException("This workspace version is not supported.");
-                if (savedCanonical is not null)
-                    CharacterRulesEdition.RequireSupported(CharacterRulesEdition.FromDocument(savedCanonical));
-                if (snapshot.Character.Build is { } storedBuild)
-                    CharacterRulesEdition.RequireSupported(storedBuild.RulesEdition);
+                var storedEdition = snapshot.Character.Build?.RulesEdition ?? CharacterRulesEdition.Revised;
+                var declared = savedCanonical is null ? storedEdition : CharacterRulesEdition.FromDocument(savedCanonical, rulesEdition);
+                if (CharacterRulesEdition.FromSource(storedEdition) != declared || rulesEdition is not null && CharacterRulesEdition.FromSource(rulesEdition) != declared)
+                    throw new ArgumentException("The workspace and selected edition conflict.");
+                workflowEdition=declared;
+                _=Rules;
                 WorkspaceRules.Validate(snapshot.Character);
                 var candidate=WorkspaceProjection.WithNewIdentity(snapshot.Character);uploadCandidate=candidate;
                 var reviewed=CharacterDraft.FromDocument(WorkspaceProjection.ToCanonical(candidate));
@@ -219,9 +235,22 @@ public sealed partial class WorkspaceSession
                     Review=new(){CanAdopt=true,SourceCanAdopt=true,SourceKind="Herohold workspace",Message="Review this character before adding a separate copy to the library.",DroppedFields=dropped}});
                 return;
             }
+            workflowEdition=CharacterRulesEdition.FromDocument(document,rulesEdition);
+            document["rules_edition"]=workflowEdition;
             SetDraft("import",await RunRules(r=>r.ImportJson(document)));
         }
-        else{workflowPdf=[..bytes];var copy=workflowPdf;SetDraft("import",await RunRulesAsync((r,t)=>r.ImportPdfAsync(copy,null,t)));}
+        else
+        {
+            workflowPdf=[..bytes];var copy=workflowPdf;
+            if (services?.GetService<IPdfService>() is { } pdfService)
+            {
+                PdfInspection inspected;
+                try { inspected=await pdfService.InspectAsync(copy,workflowCancellation.Token); }
+                catch(PdfFormatException error) { throw new CharacterWorkflowException(error.Code,error.Message,error); }
+                if(inspected.EmbeddedCanonical is { } embedded) workflowEdition=CharacterRulesEdition.FromDocument(embedded,rulesEdition);
+            }
+            SetDraft("import",await RunRulesAsync((r,t)=>r.ImportPdfAsync(copy,null,t)));
+        }
     });
     private static DraftSummary Summary(CharacterState c)=>new()
     {
@@ -249,7 +278,7 @@ public sealed partial class WorkspaceSession
             if(safeName.Length==0)safeName="character";
             if(format=="workspace"){artifact=new(safeName+".herohold.json","application/json",JsonSerializer.SerializeToUtf8Bytes(Snapshot,WorkspaceJson));return;}
             if(format is not ("json" or "pdf"))throw new ArgumentException("Choose a supported export format.");
-            var exported=Character;var bytes=await RunRulesAsync((r,t)=>r.ExportAsync(exported,format,t));
+            var exported=Character;var bytes=await RunRulesAsync((r,t)=>r.ExportAsync(exported,format,t),CurrentEdition);
             artifact=new(safeName+"."+format,format=="pdf"?"application/pdf":"application/json",bytes);
         });
         return artifact;

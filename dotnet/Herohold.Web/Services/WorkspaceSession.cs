@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace Herohold.Web.Services;
 
 /// <summary>A circuit-local view over the separately stored migration workspace.</summary>
-public sealed partial class WorkspaceSession(IWorkspaceStore repository, ICharacterRules? rules = null, ILogger<WorkspaceSession>? logger = null, RulesCatalogSnapshot? catalog = null)
+public sealed partial class WorkspaceSession(IWorkspaceStore repository, ICharacterRules? rules = null, ILogger<WorkspaceSession>? logger = null, RulesCatalogSnapshot? catalog = null, IServiceProvider? services = null)
 {
     private readonly ILogger log = logger ?? NullLogger<WorkspaceSession>.Instance;
     private readonly SemaphoreSlim gate = new(1, 1);

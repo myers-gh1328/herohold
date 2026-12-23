@@ -97,7 +97,7 @@ public static class SheetRules
         c=CombatRules.PrepareDeathSave(c);
         if(d20 is<1 or>20)throw new ArgumentException("Enter an unmodified d20 from1–20.");if(c.CurrentHp!=0||c.Sheet.DeathSaves.Stable||c.Sheet.DeathSaves.Dead)throw new ArgumentException("Only a living, unstable character at zero HP makes death saves.");
         if(d20==20)return CombatRules.FinalizeDeathSave(WorkspaceRules.AdjustHp(c,1));
-        var old=c.Sheet.DeathSaves;return CombatRules.FinalizeDeathSave(SetDeathSaves(c,d20-2*c.Exhaustion>=10?old with{Successes=Math.Min(3,old.Successes+1)}:old with{Failures=Math.Min(3,old.Failures+(d20==1?2:1))}));
+        var old=c.Sheet.DeathSaves;return CombatRules.FinalizeDeathSave(SetDeathSaves(c,d20-(c.Build?.RulesEdition==CharacterRulesEdition.Original?0:2*c.Exhaustion)>=10?old with{Successes=Math.Min(3,old.Successes+1)}:old with{Failures=Math.Min(3,old.Failures+(d20==1?2:1))}));
     }
     public static CharacterState Stabilize(CharacterState c)
     {

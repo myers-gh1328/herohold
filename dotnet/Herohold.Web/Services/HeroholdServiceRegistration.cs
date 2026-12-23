@@ -86,6 +86,7 @@ public static class HeroholdServiceRegistration
             snapshot.SpellRecords.ToDictionary(spell => spell.Name, spell => spell.Level, StringComparer.OrdinalIgnoreCase), edition));
         services.AddKeyedSingleton(edition, WeaponCapabilityCatalog.Parse(items, snapshot, edition));
         services.AddKeyedSingleton(edition, ToolCatalog.Parse(items, rulesEdition: edition));
+        services.AddKeyedSingleton<IScrollSpells>(edition, new CatalogScrollSpells(snapshot));
         services.AddKeyedSingleton<ICharacterRules>(edition, (provider, _) =>
         {
             var classCatalog = provider.GetRequiredKeyedService<ClassProgressionCatalog>(edition);
@@ -101,7 +102,8 @@ public static class HeroholdServiceRegistration
                 new ActiveFeatureRules(snapshot, classCatalog, choices, reference, species),
                 new SpellGrantRules(classCatalog, snapshot, RawSpeciesSpellCatalog.From(species, snapshot)),
                 new ClassResourceRules(classCatalog), weapons, new ExistingFeatValidationRules(snapshot, featSelection), edition);
-            return new CharacterRules(builder, edits, new NativeLevelUpRules(snapshot, classCatalog, featSelection, edits, builder), snapshot, provider.GetRequiredService<IPdfService>());
+            var pdf = provider.GetRequiredService<IPdfService>();
+            return new CharacterRules(builder, edits, new NativeLevelUpRules(snapshot, classCatalog, featSelection, edits, builder), snapshot, pdf, new NativePdfImportReviewService(builder, snapshot, pdf, edition));
         });
     }
 

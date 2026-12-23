@@ -38,7 +38,7 @@ public sealed partial class SqliteCharacterRecordStore : ICharacterRecordStore
     {
         await using var db = new HeroholdDbContext(options);
         return (await db.Characters.AsNoTracking().OrderBy(c => c.Id)
-            .Select(c => new WorkspaceSummary(c.Id, c.Name, c.Species, c.ClassName, c.Level, c.Revision)).ToListAsync(ct)).AsReadOnly();
+            .Select(c => new WorkspaceSummary(c.Id, c.Name, c.Species, c.ClassName, c.Level, c.Revision, c.RulesSource == "PHB" ? "2014" : "2024")).ToListAsync(ct)).AsReadOnly();
     }
 
     public async Task<CharacterRecord?> LoadAsync(string id, CancellationToken ct = default)

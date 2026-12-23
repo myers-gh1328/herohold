@@ -55,21 +55,19 @@ values.
 
 ## Character import edition
 
-New JSON and embedded PDF exports carry a `rules_edition` field. Existing
-untagged Herohold exports retain the 2024 default. The import screen lets the
-player identify the intended edition. Explicit 2014 or conflicting edition
-evidence is rejected before revised-rule calculations can modify the build.
-The 2014 rules engine and remaining catalogs are under development. The original
-SRD 5.1 development catalog in `starter/2014` contains all 319 spells with class
-lists and ritual markers, and all twelve classes with their SRD subclasses,
-level 1–20 progression tables, and proficiency text. It also includes nine
-original races with their SRD subraces, the Acolyte background and Grappler feat,
-and 184 standard equipment entries including all 37 original weapons.
-Original racial ability increases and capstones have calculation support.
-Character import, class choices and grants still require integration with the
-original rules engine.
-Material component cost and consumption automation still requires review.
-Regenerate it with `python3 scripts/build-starter-2014.py /path/to/SRD_CC_v5.1.pdf`
+New JSON and embedded PDF exports carry a `rules_edition` field. The import screen
+selects the original 2014 or revised 2024 rules catalog for review and adoption.
+Untagged files default to 2024 unless the player selects 2014. Conflicting edition
+evidence is rejected. Characters of either edition can coexist in one library.
+
+The 2014 import preview includes all twelve SRD 5.1 classes and their SRD subclasses,
+nine races, four subraces, Acolyte, Grappler, 319 spells and 184 mundane equipment
+entries. It supports JSON and compatible editable PDFs, including embedded Herohold
+state. Basic class progression, racial ability increases, spell quotas, equipment,
+resource recovery and edition-specific persistence are implemented. Some advanced
+class choices, spell effects, material components and combat effects require manual
+tracking. Original magic item variants and full automation are still in development.
+Regenerate the catalog with `python3 scripts/build-starter-2014.py /path/to/SRD_CC_v5.1.pdf`
 using the official Creative Commons PDF and `pdftotext`.
 
 ## Rules data

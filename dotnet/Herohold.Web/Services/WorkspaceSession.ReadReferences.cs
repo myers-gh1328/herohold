@@ -11,7 +11,7 @@ public sealed partial class WorkspaceSession
         if(source is null||source.Character.Id!=sourceCharacterId||rules is null||source.Character.Build is null)return null;
         try
         {
-            var recalculated=await RunRules(r=>r.Recalculate(CharacterDraft.Of(source.Character),source.Character));
+            var recalculated=await RunRules(r=>r.Recalculate(CharacterDraft.Of(source.Character),source.Character),source.Character.Build.RulesEdition);
             if(Snapshot?.Character.Id!=sourceCharacterId||Snapshot.Revision!=source.Revision)return null;
             return recalculated.Derived.FeatureDetails;
         }

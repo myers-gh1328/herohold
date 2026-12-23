@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text;
 using System.Globalization;
 using System.Security.Cryptography;
+using Herohold.Core;
 namespace Herohold.Documents;
 
 public sealed class PdfFormatException(string code,string message):Exception(message)
@@ -20,7 +21,7 @@ public static class PdfEnvelope
         var envelope=new JsonObject{
             ["format_id"]="dnd-character-builder.character",["payload_version"]=1,
             ["character_schema_version"]=character["schema_version"]?.DeepClone()??JsonValue.Create(5),
-            ["ruleset"]="dnd-5e-2024",["builder_version"]="1.3",["exported_at"]=DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'",CultureInfo.InvariantCulture),
+            ["ruleset"]="dnd-5e-"+CharacterRulesEdition.FromDocument(character),["builder_version"]="1.3",["exported_at"]=DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'",CultureInfo.InvariantCulture),
             ["character_sha256"]=Hash(character),["character"]=character.DeepClone(),["owned_pdf_field_snapshot"]=fieldSnapshot.DeepClone()};
         var bytes=CanonicalBytes(envelope);
         if(bytes.Length>PdfCodec.MaximumPayloadBytes)throw new PdfFormatException("payload_too_large","The embedded character exceeds the supported 2 MB limit.");
@@ -46,6 +47,11 @@ public static class PdfEnvelope
         if(character["level"] is {} level&&(!int.TryParse(level.ToJsonString(),out var number)||number is <1 or >20))throw new PdfFormatException("payload_invalid_character_level","The embedded character level must be 1 through 20.");
         if(envelope["character_sha256"] is not JsonValue checksum||!checksum.TryGetValue<string>(out var expected)||expected.Length!=64)throw new PdfFormatException("payload_invalid_checksum","The embedded character checksum is missing or invalid.");
         if(!CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(expected.ToLowerInvariant()),Encoding.ASCII.GetBytes(Hash(character))))throw new PdfFormatException("payload_checksum_mismatch","The embedded character checksum does not match its contents.");
+        if (envelope["ruleset"] is JsonValue ruleset && ruleset.TryGetValue<string>(out var declaredRuleset) && declaredRuleset is "dnd-5e-2014" or "dnd-5e-2024")
+        {
+            try { CharacterRulesEdition.FromDocument(character, declaredRuleset[^4..]); }
+            catch (ArgumentException error) { throw new PdfFormatException("payload_edition_mismatch", error.Message); }
+        }
         if(envelope["owned_pdf_field_snapshot"] is not JsonObject snapshot||snapshot.Any(p=>p.Value is not JsonValue))throw new PdfFormatException("payload_invalid_field_snapshot","The PDF field snapshot must contain scalar values.");
         return envelope;
     }
