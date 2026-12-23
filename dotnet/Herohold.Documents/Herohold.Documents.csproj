@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup><PackageReference Include="Aspose.PDF.FOSS" Version="26.10.0"/><ProjectReference Include="../Herohold.Core/Herohold.Core.csproj"/></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Herohold.Documents.Tests" /></ItemGroup>
   <ItemGroup>
     <!-- The official sheet is local-only (git-ignored); PDF export reports it missing instead of failing the build. -->
     <EmbeddedResource Include="../../templates/pdf/5E_CharacterSheet_Fillable.pdf" LogicalName="Herohold.Documents.CharacterSheet.pdf" Condition="Exists('../../templates/pdf/5E_CharacterSheet_Fillable.pdf')"/>

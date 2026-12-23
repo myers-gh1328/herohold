@@ -100,9 +100,12 @@ public static class PdfCodec
     public const int MaximumPdfBytes=20*1024*1024;
     public const int MaximumPayloadBytes=2*1024*1024;
     public const int MaximumFields=1000;
-    private static readonly Lazy<HashSet<string>> ReferenceFields=new(()=>
+    private static readonly Lazy<HashSet<string>?> ReferenceFields=new(()=>
     {
-        using var document=Document.Open(TemplateBytes());
+        byte[] template;
+        try { template=TemplateBytes(); }
+        catch(InvalidOperationException) { return null; }
+        using var document=Document.Open(template);
         return document.Form!.Fields.Select(f=>f.FullName).OfType<string>().ToHashSet(StringComparer.Ordinal);
     });
     private static readonly HashSet<string> RequiredFields=["CharacterName","ClassLevel","Race ","Background","STR","DEX","CON","INT","WIS","CHA","HPMax"];
@@ -135,10 +138,10 @@ public static class PdfCodec
                 fields[name]=field is CheckboxField or ButtonField?JsonValue.Create(!new[]{"","/off","off","false","0","no"}.Contains(text.ToLowerInvariant())):JsonValue.Create(text);
             }
             var names=sourceFields.Select(f=>f.FullName).OfType<string>().Where(name=>name.Length>0).ToHashSet(StringComparer.Ordinal);
-            var signature=Signature(names);var referenceSignature=Signature(ReferenceFields.Value);
+            var signature=Signature(names);var reference=ReferenceFields.Value;var referenceSignature=reference is null?null:Signature(reference);
             var missing=RequiredFields.Except(names).Order(StringComparer.Ordinal).ToArray();
-            var ratio=(double)names.Intersect(ReferenceFields.Value).Count()/ReferenceFields.Value.Count;
-            var match=names.SetEquals(ReferenceFields.Value)?"exact":missing.Length==0&&ratio>=.8?"compatible":names.Count==0&&document.Pages.Count>0?"flattened":"unsupported";
+            var ratio=reference is null?(double)names.Intersect(RequiredFields).Count()/RequiredFields.Count:(double)names.Intersect(reference).Count()/reference.Count;
+            var match=TemplateMatch(names,reference,document.Pages.Count);
             var status=match is "exact" or "compatible"?"review_required":"unsupported";
             if(status=="unsupported")issues.Add(new(match=="flattened"?"flattened_pdf":"unsupported_template","blocker","source","Choose an editable PDF based on the supported character-sheet template."));
             var passthrough=PdfPassthrough.Normalize(fields);
@@ -154,7 +157,10 @@ public static class PdfCodec
             if(changes.Count>0)issues.Add(new("builder_owned_fields_changed","warning","visible_pdf","Builder-owned visible PDF fields changed after export.",changes.DeepClone(),Remedy:"Use the embedded builder state for a lossless import."));
             var info=new JsonObject{["changed_fields"]=changes};
             foreach(var key in new[]{"payload_version","character_schema_version","builder_version","ruleset","exported_at"})info[key]=envelope[key]?.DeepClone();
-            return result with{Status=changes.Count==0?"ready":"review_required",SourceKind="embedded_state",Envelope=envelope,EmbeddedCanonical=envelope["character"]!.AsObject().DeepClone().AsObject(),PayloadInfo=info};
+            var canonical=envelope["character"]!.AsObject().DeepClone().AsObject();
+            if(envelope["ruleset"] is JsonValue editionValue && editionValue.TryGetValue<string>(out var declaredEdition) && declaredEdition=="dnd-5e-2014")
+                canonical["rules_edition"]=Herohold.Core.CharacterRulesEdition.FromDocument(canonical,declaredEdition[^4..]);
+            return result with{Status=changes.Count==0?"ready":"review_required",SourceKind="embedded_state",Envelope=envelope,EmbeddedCanonical=canonical,PayloadInfo=info};
         }
         catch(PdfFormatException exception){return Error(exception.Code,exception.Message) with{SourceKind="embedded_state"};}
         catch(InvalidPasswordException){return Error("pdf_encrypted","This PDF is encrypted and cannot be opened without a password.");}
@@ -162,6 +168,12 @@ public static class PdfCodec
         {
             return Error("pdf_unreadable",$"The PDF could not be read safely:{exception.GetType().Name}.");
         }
+    }
+    internal static string TemplateMatch(HashSet<string> names,HashSet<string>? reference,int pages)
+    {
+        if(reference is not null&&names.SetEquals(reference))return "exact";
+        if(RequiredFields.IsSubsetOf(names)&&(reference is null||(double)names.Intersect(reference).Count()/reference.Count>=.8))return "compatible";
+        return names.Count==0&&pages>0?"flattened":"unsupported";
     }
     internal static string Normalize(string value)=>value.Replace("\0","").Replace("\r\n","\n").Replace('\r','\n').Trim();
     private static string Scalar(JsonNode? value)=>value is JsonValue scalar&&scalar.TryGetValue<string>(out var text)?Normalize(text):value?.ToJsonString()??"";

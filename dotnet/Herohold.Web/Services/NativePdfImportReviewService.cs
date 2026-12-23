@@ -21,7 +21,7 @@ public sealed record PdfReview
 /// state imports that state; any other compatible sheet is rebuilt from the values recovered from its fields, which
 /// the player confirms and corrects through the review's selections.
 /// </summary>
-public sealed class NativePdfImportReviewService(NativeCharacterBuilder characters, RulesCatalogSnapshot catalog, IPdfService pdf)
+public sealed class NativePdfImportReviewService(NativeCharacterBuilder characters, RulesCatalogSnapshot catalog, IPdfService pdf, string rulesEdition=CharacterRulesEdition.Revised)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly Ability[] Abilities = Enum.GetValues<Ability>();
@@ -91,7 +91,7 @@ public sealed class NativePdfImportReviewService(NativeCharacterBuilder characte
             draft = draft with { Facts = (draft.Facts ?? new()) with { CurrentHp = Math.Clamp(current, 0, calculation.MaximumHp), TemporaryHp = temporary } };
             observedCurrent = Integer(At(selected, "observed_current_hp")); observedTemporary = Integer(At(selected, "observed_temporary_hp")) ?? 0;
             foreach (var flag in new[] { ("ability_scores_confirmed", "ability_baseline_unconfirmed", "Confirm the final ability scores and reconstructed baseline."), ("spells_confirmed", "spells_unconfirmed", "Confirm each recovered spell and its rules source."), ("feats_confirmed", "feats_unconfirmed", "Confirm the recovered feats and their choices."), ("masteries_confirmed", "masteries_unconfirmed", "Confirm the recovered Weapon Mastery choices."), ("equipment_confirmed", "equipment_unconfirmed", "Confirm recovered and unmatched equipment.") })
-                if (!Flag(At(selected, flag.Item1))) issues.Add(Issue(flag.Item2, flag.Item3));
+                if ((rulesEdition != CharacterRulesEdition.Original || flag.Item1 != "masteries_confirmed") && !Flag(At(selected, flag.Item1))) issues.Add(Issue(flag.Item2, flag.Item3));
             var unmatched = Strings(At(selected, "recovered", "unmatched_spells"));
             if (unmatched.Count > 0) issues.Add(Issue("unmatched_spells", "Some PDF spell names do not match the active catalog.", observed: string.Join(", ", unmatched)));
             comparisons = Comparisons(calculation, inspection.ExtractedData);
@@ -162,9 +162,9 @@ public sealed class NativePdfImportReviewService(NativeCharacterBuilder characte
     }
 
     /// <summary>A new character's starting draft, from Herohold's character template.</summary>
-    private static CharacterDraft Template()
+    private CharacterDraft Template()
     {
-        var template = CanonicalCharacterRules.Create();
+        var template = CanonicalCharacterRules.Create(rulesEdition);
         return CharacterDraft.FromDocument(template) with { Facts = WorkspaceProjection.ImportedFacts(template) };
     }
 
@@ -274,7 +274,7 @@ public sealed class NativePdfImportReviewService(NativeCharacterBuilder characte
         Add("import_level", "Recovered character level", "number", ["level"], "identity", minimum: 1, maximum: 20);
         Add("import_final_scores_confirmed", "I confirmed the final scores and reconstructed baseline", "boolean", ["ability_scores_confirmed"], "abilities");
         Add("import_equipment", "Recovered and additional equipment", "multi", ["custom_equipment"], "equipment", false, 500, catalog.Equipment.Concat(Strings(At(selected, "custom_equipment"))).Order());
-        foreach (var flag in new[] { ("equipment", "I reviewed recovered and unmatched equipment", "equipment"), ("spells", "I reviewed recovered spells and their sources", "spells"), ("masteries", "I reviewed Weapon Mastery choices", "equipment"), ("feats", "I reviewed feats and their required choices", "feats") }) Add("import_" + flag.Item1 + "_confirmed", flag.Item2, "boolean", [flag.Item1 + "_confirmed"], flag.Item3);
+        foreach (var flag in new[] { ("equipment", "I reviewed recovered and unmatched equipment", "equipment"), ("spells", "I reviewed recovered spells and their sources", "spells"), ("masteries", "I reviewed Weapon Mastery choices", "equipment"), ("feats", "I reviewed feats and their required choices", "feats") }) if(rulesEdition != CharacterRulesEdition.Original || flag.Item1 != "masteries") Add("import_" + flag.Item1 + "_confirmed", flag.Item2, "boolean", [flag.Item1 + "_confirmed"], flag.Item3);
         Add("import_preserve_maximum_hp", "Preserve the PDF maximum HP with an explained adjustment", "boolean", ["preserve_observed_maximum_hp"], "health", false);
         foreach (var field in new[] { "maximum", "current", "temporary" }) Add("import_observed_" + field + "_hp", "PDF " + field + " HP", "number", ["observed_" + field + "_hp"], "health", false, minimum: 0, maximum: 100000);
         Add("import_general_feats", "Recovered general feats", "multi", ["general_feat_ids"], "feats", false, 20);

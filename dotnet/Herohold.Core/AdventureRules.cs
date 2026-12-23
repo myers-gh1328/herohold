@@ -35,7 +35,7 @@ public static class AdventureRules
             foreach(var (key,value) in imported)
                 if(value.Number is {} speed&&speed>=0&&speed<=10000&&!modes.Any(m=>m.Kind.Equals(key,StringComparison.OrdinalIgnoreCase)))
                     modes.Add(new(){Kind=key,Speed=speed,Source="Character build"});
-        return modes.Select(m=>m with{Speed=Math.Max(0,m.Speed-5*c.Exhaustion)}).ToArray();
+        return modes.Select(m=>m with{Speed=CharacterCalculations.Speed(c,m.Speed)}).ToArray();
     }
     public static CharacterState SetFacts(CharacterState c,AdventureFacts facts)
     {

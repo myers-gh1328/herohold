@@ -1,6 +1,7 @@
 @using System.Security.Cryptography
 @inject IJSRuntime JS
 @inject IServiceProvider Services
+@using Microsoft.Extensions.DependencyInjection
 <dialog id="scroll-dialog" class="dialog" aria-labelledby="scroll-title"><div class="dialog-inner"><div class="dialog-heading"><h2 id="scroll-title">Read @Item?.Name</h2><button class="icon-button" aria-label="Close scroll" @onclick="Close">×</button></div>
 @if(Item is {} item&&Session.Character is {} c){var reason=ScrollRules.Reason(c,item,Scroll);
 @if(Scroll is {} scroll){var spell=scroll.Spell;var (dc,attack)=ScrollRules.Numbers(spell.Level);
@@ -21,7 +22,7 @@ else{<p class="small rust" data-testid="scroll-unavailable">@reason</p><div clas
 [Parameter,EditorRequired]public WorkspaceSession Session {get;set;}=default!;
 /// <summary>The app-wide dice choice: Digital rolls the ability check, Physical asks for the d20.</summary>
 [Parameter]public DiceMode PreferredDiceMode {get;set;}
-private IScrollSpells? Spells=>Services.GetService(typeof(IScrollSpells)) as IScrollSpells;
+private IScrollSpells? Spells=>Session.Character?.Build?.RulesEdition==CharacterRulesEdition.Original?Services.GetKeyedService<IScrollSpells>(CharacterRulesEdition.Original):Services.GetService<IScrollSpells>();
 private EquipmentItem? Item;private ScrollSpell? Scroll;private string SourceId="";private long Revision;private bool Confirmed;private int? PhysicalD20;private string? Result;
 public async Task OpenAsync(EquipmentItem item){Item=item;Scroll=item.ScrollSpell.Length>0?Spells?.Find(item.ScrollSpell):null;SourceId=Session.Character!.Id;Revision=Session.Snapshot!.Revision;Confirmed=false;PhysicalD20=null;Result=null;await InvokeAsync(StateHasChanged);await JS.InvokeVoidAsync("heroholdUi.openDialog","scroll-dialog");}
 private Task Close()=>JS.InvokeVoidAsync("heroholdUi.closeDialog","scroll-dialog").AsTask();

@@ -12,9 +12,9 @@ public static class CanonicalCharacterRules
         using var stream=typeof(CanonicalCharacterRules).Assembly.GetManifestResourceStream("Herohold.Rules.Assets.character-defaults.json")??throw new InvalidOperationException("The character defaults are missing.");
         return JsonNode.Parse(stream)!.AsObject();
     }
-    public static JsonObject Create()
+    public static JsonObject Create(string rulesEdition=Herohold.Core.CharacterRulesEdition.Revised)
     {
-        var created=Defaults.DeepClone().AsObject();created["character_id"]=Guid.NewGuid().ToString("N");created["rules_edition"]=Herohold.Core.CharacterRulesEdition.Revised;return created;
+        var created=Defaults.DeepClone().AsObject();created["character_id"]=Guid.NewGuid().ToString("N");created["rules_edition"]=Herohold.Core.CharacterRulesEdition.FromSource(rulesEdition);return created;
     }
     public static JsonObject Migrate(JsonObject source, string rulesEdition = Herohold.Core.CharacterRulesEdition.Revised)
     {

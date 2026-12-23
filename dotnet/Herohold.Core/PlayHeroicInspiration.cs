@@ -4,7 +4,7 @@ public static partial class PlayRules
     public static CharacterState UseHeroicInspiration(WorkspaceSnapshot workspace,HeroicInspirationRequest request,Func<int,int>? dice=null)
     {
         if(AlreadyCompleted(workspace,request))return DomainCopy.Clone(workspace.Character);
-        var c=workspace.Character;if(!SheetRules.HasHeroicInspiration(c))throw new ArgumentException("Heroic Inspiration is not held.");
+        var c=workspace.Character;if(c.Build?.RulesEdition==CharacterRulesEdition.Original)throw new ArgumentException("2014 Inspiration grants Advantage before a roll. Record its use in Survival.");if(!SheetRules.HasHeroicInspiration(c))throw new ArgumentException("Heroic Inspiration is not held.");
         if(!Enum.IsDefined(request.Kind))throw new ArgumentException("Choose the die you just rolled.");
         void Window(string? window){if(window is null||c.Play.CompletedOperationIds.LastOrDefault()!=window)throw new ArgumentException("Heroic Inspiration must reroll a die immediately after that roll, before another action.");}
         int Replacement(int sides,DiceMode mode)=>PlayDice.Roll(new(1,sides),mode,(request.PhysicalDie??request.PhysicalD20) is{} value?[value]:[],dice)[0];

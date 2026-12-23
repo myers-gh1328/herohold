@@ -20,6 +20,24 @@ public sealed class PdfEnvelopeTests
         Assert.IsTrue(Encoding.UTF8.GetString(bytes).Contains("🐉"));
     }
     [TestMethod]
+    public void OriginalEditionEnvelopePreservesAndValidatesTheRuleset()
+    {
+        var character = new JsonObject { ["schema_version"] = 5, ["rules_edition"] = "2014", ["level"] = 1 };
+        var envelope = PdfEnvelope.Parse(PdfEnvelope.Create(character, new()));
+        Assert.AreEqual("dnd-5e-2014", envelope["ruleset"]!.GetValue<string>());
+        envelope["ruleset"] = "dnd-5e-2024";
+        var error = Assert.Throws<PdfFormatException>(() => PdfEnvelope.Parse(Encoding.UTF8.GetBytes(envelope.ToJsonString())));
+        Assert.AreEqual("payload_edition_mismatch", error.Code);
+    }
+    [TestMethod]
+    public void CompatibleEditableFormCanBeRecognizedWithoutAnInstalledExportTemplate()
+    {
+        var fields = new HashSet<string>(["CharacterName","ClassLevel","Race ","Background","STR","DEX","CON","INT","WIS","CHA","HPMax"], StringComparer.Ordinal);
+        Assert.AreEqual("compatible", PdfCodec.TemplateMatch(fields, null, 1));
+        fields.Remove("HPMax");
+        Assert.AreEqual("unsupported", PdfCodec.TemplateMatch(fields, null, 1));
+    }
+    [TestMethod]
     [DataRow("format_id","42","payload_unknown_format")]
     [DataRow("payload_version","\"1\"","payload_unsupported_version")]
     [DataRow("character_schema_version","true","payload_invalid_schema_version")]

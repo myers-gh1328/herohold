@@ -59,6 +59,39 @@ public sealed class CharacterLibraryTests : HostedTest
     }
 
     [TestMethod]
+    public async Task OriginalCharacterImportsThroughTheLibraryAndRoundTripsAsPdf()
+    {
+        var source = Herohold.Rules.CanonicalCharacterRules.Create("2014");
+        source["name"] = "Original UI Fighter";
+        source["class"] = "Fighter";
+        source["species"] = "Human";
+        source["background"] = "Acolyte";
+        source["origin_languages"] = new System.Text.Json.Nodes.JsonArray("Elvish", "Dwarvish", "Draconic");
+        source["class_options"] = new System.Text.Json.Nodes.JsonObject { ["class_skills"] = new System.Text.Json.Nodes.JsonArray("Athletics", "Perception"), ["fighting_style"] = "Defense" };
+        source["custom_equipment"] = new System.Text.Json.Nodes.JsonArray("Chain Mail", "Longsword", "Shield");
+        source["include_default_equipment"] = false;
+        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".json");
+        try
+        {
+            await File.WriteAllTextAsync(path, source.ToJsonString());
+            await Ui.UploadAsync(path);
+            await Expect(Ui.Header).ToContainTextAsync("Original UI Fighter");
+            await Expect(Ui.Header).ToContainTextAsync("2014");
+            var json = await Ui.ExportJsonAsync();
+            Assert.AreEqual("2014", json["rules_edition"]!.GetValue<string>());
+            var pdf = await Ui.ExportAsync("export-pdf");
+            await Page.Keyboard.PressAsync("Escape");
+            await Ui.UploadAsync(pdf);
+            await Expect(Ui.Header).ToContainTextAsync("2014");
+            await Ui.OpenLibraryAsync();
+            await Expect(Page.Locator(".library-entry").Filter(new() { HasText = "Original UI Fighter" })).ToHaveCountAsync(2);
+            await Page.Locator("[data-character-id=veyra-thorne]").ClickAsync();
+            await Expect(Ui.Header).ToContainTextAsync("2024");
+        }
+        finally { File.Delete(path); }
+    }
+
+    [TestMethod]
     public async Task CarriedArmorStaysInactiveAndWornArmorSetsArmorClass()
     {
         var armorClass = Page.Locator(".ac-emblem strong");

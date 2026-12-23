@@ -1,4 +1,4 @@
-@if(Choices.Count>0&&SheetRules.HasHeroicInspiration(Current))
+@if(Current.Build?.RulesEdition!=CharacterRulesEdition.Original&&Choices.Count>0&&SheetRules.HasHeroicInspiration(Current))
 {
     <section class="heroic-inspiration-controls" data-testid="heroic-inspiration-controls" aria-label="Heroic Inspiration">
         <h3>Heroic Inspiration</h3>

@@ -36,12 +36,13 @@ public sealed class HeroholdUi(IPage page)
         await Expect(page.Locator(".library-entry").First).ToBeVisibleAsync();
     }
 
-    public async Task ReviewUploadAsync(string path)
+    public async Task ReviewUploadAsync(string path,string? edition=null)
     {
         await OpenDrawerAsync();
         await page.GetByTestId("menu-import").ClickAsync();
         // A person can only choose a file once the previous save has finished and the control is enabled.
         await Expect(page.Locator("#character-upload")).ToBeEnabledAsync();
+        if (edition is not null) await page.Locator("#import-rules-edition").SelectOptionAsync(edition);
         await page.Locator("#character-upload").SetInputFilesAsync(path);
         await Expect(page.GetByTestId("character-workflow")).ToBeVisibleAsync();
     }

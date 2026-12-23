@@ -48,13 +48,16 @@ public static class CharacterCalculations
     {var terms=Ability(c,ability).Terms.ToList();AppendExhaustion(c,terms);return Sum(terms);}
     public static Calculation SpellAttack(CharacterState c,Ability ability)
     {var terms=Ability(c,ability).Terms.ToList();terms.Add(new("Spell attack proficiency",ProficiencyBonus(c.Level)));AppendExhaustion(c,terms);return Sum(terms);}
-    public static int Speed(CharacterState c)=>Math.Max(0,c.Speed-5*c.Exhaustion);
+    public static int Speed(CharacterState c)=>Speed(c,c.Speed);
+    public static int Speed(CharacterState c,int baseSpeed)=>c.Build?.RulesEdition==CharacterRulesEdition.Original
+        ? c.Exhaustion>=5?0:c.Exhaustion>=2?baseSpeed/2:baseSpeed
+        : Math.Max(0,baseSpeed-5*c.Exhaustion);
     public static Calculation SpeedCalculation(CharacterState c)
     {
         var baseCalculation=c.Derived.WalkSpeedCalculation;
         if(baseCalculation.Total==0&&c.Speed>0)baseCalculation=new(c.Speed,[new("Recorded walking speed",c.Speed)]);
         var terms=baseCalculation.Terms.ToList();
-        if(c.Exhaustion>0)terms.Add(new("Exhaustion",-5*c.Exhaustion));
+        if(Speed(c)!=c.Speed)terms.Add(new("Exhaustion",Speed(c)-c.Speed));
         return new(Speed(c),terms);
     }
     public static Calculation MovementSpeedCalculation(CharacterState c,MovementMode mode)
@@ -64,7 +67,7 @@ public static class CharacterCalculations
         return new(mode.Speed,[new(string.IsNullOrWhiteSpace(mode.Source)?$"Recorded {mode.Kind.ToLowerInvariant()} speed":mode.Source,mode.Speed)]);
     }
     private static void AppendExhaustion(CharacterState c,List<CalculationTerm> terms)
-    {if(c.Exhaustion>0)terms.Add(new("Exhaustion · level "+c.Exhaustion,-2*c.Exhaustion));}
+    {if(c.Exhaustion>0&&c.Build?.RulesEdition!=CharacterRulesEdition.Original)terms.Add(new("Exhaustion · level "+c.Exhaustion,-2*c.Exhaustion));}
 
     public static Calculation Save(CharacterState c, Ability ability)
     {
