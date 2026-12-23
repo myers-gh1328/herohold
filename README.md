@@ -57,7 +57,8 @@ values.
 
 New JSON and embedded PDF exports carry a `rules_edition` field. The import screen
 selects the original 2014 or revised 2024 rules catalog for review and adoption.
-Untagged files default to 2024 unless the player selects 2014. Conflicting edition
+Untagged legacy JSON defaults to 2024 unless the player selects 2014. Editable
+PDFs without embedded edition evidence require an explicit choice. Conflicting edition
 evidence is rejected. Characters of either edition can coexist in one library.
 
 The 2014 import preview includes all twelve SRD 5.1 classes and their SRD subclasses,

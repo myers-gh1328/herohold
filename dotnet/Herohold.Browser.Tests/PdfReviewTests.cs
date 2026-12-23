@@ -14,7 +14,7 @@ public sealed class PdfReviewTests : HostedTest
     [TestMethod]
     public async Task AnEditablePdfIsReconstructedFromConfirmedChoicesWithItsEvidenceKeptSeparate()
     {
-        await Ui.ReviewUploadAsync(await Fixtures.PathAsync("fighter-editable.pdf"));
+        await Ui.ReviewUploadAsync(await Fixtures.PathAsync("fighter-editable.pdf"), "2024");
         await Ui.StepAsync("Origin");
         await Ui.MultiAsync("import_origin_languages", "Elvish");
         await Ui.MultiAsync("import_origin_languages", "Dwarvish");

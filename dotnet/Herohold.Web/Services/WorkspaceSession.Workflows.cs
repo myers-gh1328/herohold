@@ -248,6 +248,8 @@ public sealed partial class WorkspaceSession
                 try { inspected=await pdfService.InspectAsync(copy,workflowCancellation.Token); }
                 catch(PdfFormatException error) { throw new CharacterWorkflowException(error.Code,error.Message,error); }
                 if(inspected.EmbeddedCanonical is { } embedded) workflowEdition=CharacterRulesEdition.FromDocument(embedded,rulesEdition);
+                else if (inspected.SourceKind=="compatible_form" && rulesEdition is null)
+                    throw new CharacterWorkflowException("rules_edition_required","This editable PDF does not declare its rules edition. Select 2014 or 2024 and upload it again.");
             }
             SetDraft("import",await RunRulesAsync((r,t)=>r.ImportPdfAsync(copy,null,t)));
         }

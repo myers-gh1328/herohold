@@ -6,7 +6,7 @@
         <article class="panel library-entry"><div class="library-monogram">@Initials(character.Name)</div><div><div class="section-kicker">@(Session.Character?.Id==character.Id?"Open character":"Saved character")</div><h2>@character.Name</h2><p>@character.Species · @character.ClassName @character.Level · @character.RulesEdition</p><button class="button" disabled="@Session.IsBusy" data-character-id="@character.Id" @onclick="()=>OpenCharacter(character.Id)">Open character →</button></div></article>
     }
 </div>
-<details class="context-collapsible upload-review" open="@ShowImport"><summary>Import a character · JSON or editable PDF</summary><div class="panel"><div class="section-kicker">Explicit upload &amp; review</div><h2>Bring your character along.</h2><p class="small muted">Choose a character JSON or supported editable PDF. Review recovered values and unresolved choices before adoption. Uploading never overwrites an existing character.</p><label class="field">Rules edition<select id="import-rules-edition" @bind="ImportEdition" disabled="@(Session.IsBusy||Uploading)"><option value="">Use file edition (untagged files use 2024)</option><option value="2024">2024 rules</option><option value="2014">2014 rules (preview)</option></select></label><label class="upload-control"><span class="button">Choose a file ↥</span><InputFile id="character-upload" OnChange="Upload" accept=".json,.pdf,application/json,application/pdf" disabled="@(Session.IsBusy||Uploading)" /></label><p class="small muted">2014 preview supports SRD builds, with some advanced effects managed at the table. Up to 20 MB. Flattened PDFs need a supported structured export; they cannot be losslessly imported.</p>@if(Uploading) { <p role="status">Reading your selected file…</p> }@if((LocalError??Session.Error) is { } error) { <p class="dialog-save-error" role="alert">@error</p> }</div></details>
+<details class="context-collapsible upload-review" open="@ShowImport"><summary>Import a character · JSON or editable PDF</summary><div class="panel"><div class="section-kicker">Explicit upload &amp; review</div><h2>Bring your character along.</h2><p class="small muted">Choose a character JSON or supported editable PDF. Review recovered values and unresolved choices before adoption. Uploading never overwrites an existing character.</p><label class="field">Rules edition<select id="import-rules-edition" @bind="ImportEdition" disabled="@(Session.IsBusy||Uploading)"><option value="">Use file edition (legacy JSON uses 2024)</option><option value="2024">2024 rules</option><option value="2014">2014 rules (preview)</option></select></label><label class="upload-control"><span class="button">Choose a file ↥</span><InputFile @key="UploadVersion" id="character-upload" OnChange="Upload" accept=".json,.pdf,application/json,application/pdf" disabled="@(Session.IsBusy||Uploading)" /></label><p class="small muted">2014 preview supports SRD builds, with some advanced effects managed at the table. Up to 20 MB. Flattened PDFs need a supported structured export; they cannot be losslessly imported.</p>@if(Uploading) { <p role="status">Reading your selected file…</p> }@if((LocalError??Session.Error) is { } error) { <p class="dialog-save-error" role="alert">@error</p> }</div></details>
 
 @code {
     [Parameter,EditorRequired] public WorkspaceSession Session {get;set;}=default!;
@@ -15,6 +15,7 @@
     [Parameter] public EventCallback OnWorkflowStarted {get;set;}
     private async Task StartCreate(){await Session.StartCreateAsync();if(Session.Error is null)await OnWorkflowStarted.InvokeAsync();}
     private bool Uploading;
+    private int UploadVersion;
     private string ImportEdition = "";
     private string? LocalError;
     private static string Initials(string name)=>string.Concat(name.Split(' ',StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p=>p[..1])).ToUpperInvariant();
@@ -30,6 +31,6 @@
             await Session.ReviewUploadAsync(file.Name,memory.ToArray(),ImportEdition.Length == 0 ? null : ImportEdition);if(Session.Error is null)await OnWorkflowStarted.InvokeAsync();
         }
         catch(Exception e)when(e is IOException or InvalidOperationException or ArgumentException){LocalError=e.Message;}
-        finally{Uploading=false;}
+        finally{Uploading=false;UploadVersion++;}
     }
 }

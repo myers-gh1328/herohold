@@ -90,6 +90,9 @@ public sealed class EditionImportWorkflowTests
             var artifact = await session.ExportAsync("json");
             Assert.IsNotNull(artifact);
             Assert.AreEqual("2014", JsonNode.Parse(artifact.Bytes)!["rules_edition"]!.GetValue<string>());
+            await session.ReviewUploadAsync("raw.pdf", "%PDF-raw"u8.ToArray());
+            StringAssert.Contains(session.Error!, "Select 2014 or 2024");
+            Assert.IsNull(session.Workflow);
             await session.ReviewUploadAsync("raw.pdf", "%PDF-raw"u8.ToArray(), "2014");
             Assert.IsNull(session.Error, session.Error);
             foreach (var (key, value) in new (string, ChoiceValue)[] { ("class_skills", ChoiceValue.ListOf([ChoiceValue.Of("Athletics"), ChoiceValue.Of("Perception")])), ("origin_languages", ChoiceValue.ListOf([ChoiceValue.Of("Elvish"), ChoiceValue.Of("Dwarvish"), ChoiceValue.Of("Draconic")])), ("ability_scores_confirmed", ChoiceValue.Of(true)) })
