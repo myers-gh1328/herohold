@@ -21,9 +21,10 @@ public sealed partial class SqliteCharacterRecordStore
     /// <summary>Copies the official items in. Rows are only added or updated: characters may still own an item the rules data dropped.</summary>
     private void SyncOfficialItems(HeroholdDbContext db)
     {
-        if (items.Official.Count == 0) return;
+        var definitions = items.Official.Concat(originalItems.Official).ToArray();
+        if (definitions.Length == 0) return;
         var stored = db.CatalogItems.Where(i => i.OwnerId == null && i.Source != Legacy).ToDictionary(i => i.Id, StringComparer.Ordinal);
-        foreach (var item in items.Official)
+        foreach (var item in definitions)
         {
             if (item.OwnerId is not null || item.IsHomebrew || item.Source == Legacy)
                 throw new InvalidOperationException("Official items have a rules source and no owner.");
@@ -84,6 +85,7 @@ public sealed partial class SqliteCharacterRecordStore
     /// </summary>
     private async Task<CharacterRecord> LinkItemsAsync(HeroholdDbContext db, CharacterRecord record, CancellationToken ct)
     {
+        var editionItems = record.Build.RulesEdition == CharacterRulesEdition.Original ? originalItems : items;
         var ids = record.Facts.Equipment.Select(i => i.CatalogItemId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).ToList();
         var known = await db.CatalogItems.Where(i => ids.Contains(i.Id)).ToDictionaryAsync(i => i.Id, StringComparer.Ordinal, ct);
         var official = await CatalogItemsAsync(db, known.Values.Where(r => r.OwnerId is null).Select(r => r.Id), ct);
@@ -98,7 +100,7 @@ public sealed partial class SqliteCharacterRecordStore
             var mine = known.TryGetValue(homebrewId, out var row) && row.Source is CatalogItem.Homebrew or Legacy && row.OwnerId == record.OwnerId;
             if (!mine)
             {
-                if (items.Match(item.Name) is { } match && ItemLinking.FitsOfficial(item, match.Item))
+                if (editionItems.Match(item.Name) is { } match && ItemLinking.FitsOfficial(item, match.Item))
                 {
                     await EnsureOfficialAsync(db, match.Item, ct);
                     linked.Add(match.Item.Owned(item with { Quantity = item.Quantity * match.UnitQuantity, ScrollSpell = match.ScrollSpell.Length > 0 ? match.ScrollSpell : item.ScrollSpell }));

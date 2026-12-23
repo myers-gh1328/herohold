@@ -20,8 +20,10 @@ public static class ClassPlayRules
     internal static RestPreview PreviewRest(WorkspaceSnapshot w,RestRequest r,Func<int,int>? dice)
     {
         ArgumentNullException.ThrowIfNull(w);ArgumentNullException.ThrowIfNull(r);
-        if(r.SourceChanges is null||r.HitDieSpends is null||r.SourceChanges.Count>50||r.HitDieSpends.Count>20)throw new ArgumentException("Rest choices exceed their bounds.");
+        if(r.SourceChanges is null||r.HitDieSpends is null||r.HitDieRecoveries is null||r.HitDieRecoveries.Count>20||r.SourceChanges.Count>50||r.HitDieSpends.Count>20)throw new ArgumentException("Rest choices exceed their bounds.");
         var c=w.Character;var explicitSources=c.Play.SpellSources.Count>0;var explicitPools=c.Play.HitDiePools.Count>0;
+        var original = c.Build?.RulesEdition == CharacterRulesEdition.Original;
+        if(r.HitDieRecoveries.Count>0&&(!original||!explicitPools||r.Kind!=RestKind.Long))throw new ArgumentException("Choose Hit Dice recovery only for an original-edition long rest with Hit Die pools.");
         if(!explicitSources&&!explicitPools){if(r.SourceChanges.Count>0||r.HitDieSpends.Count>0)throw new ArgumentException("This sheet has no matching source or Hit Die pool.");return RestRules.LegacyPreview(w,r,dice);}
         Validate(c);
         PlayRules.ValidateSourceCharacter(w,r);WorkspaceValidation.Id(r.OperationId);
@@ -66,12 +68,43 @@ public static class ClassPlayRules
             var healing=values.Sum(n=>Math.Max(1,n+CharacterCalculations.Ability(c,Ability.Constitution).Total));hp=Math.Min(c.MaximumHp,hp+healing);
             pools[index]=pool with{Remaining=pool.Remaining-spend.Count};results.Add(new(){PoolId=pool.Id,Dice=values,Healing=healing});
         }
-        if(r.Kind==RestKind.Long)pools=pools.Select(p=>p with{Remaining=p.Maximum}).ToList();
+        if(r.Kind==RestKind.Long)
+        {
+            if (original) RestoreOriginalHitDice(pools, r.HitDieRecoveries);
+            else pools=pools.Select(p=>p with{Remaining=p.Maximum}).ToList();
+        }
         var resources=baseline.Resources;
         if(explicitPools){var i=resources.FindIndex(p=>p.Id=="hitdice");if(i>=0)resources[i]=resources[i] with{Maximum=pools.Sum(p=>p.Maximum),Remaining=pools.Sum(p=>p.Remaining)};}
         return baseline with{CurrentHp=hp,SpellSources=sources,HitDiePools=pools,HitDieSpendResults=results,HitDiceSpent=explicitPools?spends.Sum(s=>s.Count):baseline.HitDiceSpent,HitDice=explicitPools?results.SelectMany(x=>x.Dice).ToList():baseline.HitDice,
             PreparedSpellIds=explicitSources?sources.SelectMany(s=>s.PreparedSpellIds).Distinct().ToList():baseline.PreparedSpellIds,KnownSpellIds=explicitSources?sources.SelectMany(s=>s.KnownSpellIds).Distinct().ToList():baseline.KnownSpellIds};
     }
+    private static void RestoreOriginalHitDice(List<HitDiePool> pools, IReadOnlyDictionary<string,int> requested)
+    {
+        var spent = pools.Where(pool => pool.Remaining < pool.Maximum).ToArray();
+        var budget = Math.Min(spent.Sum(pool => pool.Maximum - pool.Remaining), Math.Max(1, pools.Sum(pool => pool.Maximum) / 2));
+        if (requested.Count == 0)
+        {
+            if (spent.Length > 1 && budget < spent.Sum(pool => pool.Maximum - pool.Remaining))
+                throw new ArgumentException("Choose which spent Hit Dice to recover on this long rest.");
+            foreach (var pool in spent)
+            {
+                var recover = Math.Min(budget, pool.Maximum - pool.Remaining);
+                pools[pools.FindIndex(value => value.Id == pool.Id)] = pool with { Remaining = pool.Remaining + recover };
+                budget -= recover;
+            }
+            return;
+        }
+        if (requested.Values.Any(count => count < 0 || count > 20) || requested.Values.Sum() != budget)
+            throw new ArgumentException("Choose the allowed number of Hit Dice to recover.");
+        foreach (var pair in requested)
+        {
+            var index = pools.FindIndex(pool => pool.Id == pair.Key);
+            if (index < 0 || pair.Value > pools[index].Maximum - pools[index].Remaining)
+                throw new ArgumentException("Choose spent Hit Dice from available pools.");
+            pools[index] = pools[index] with { Remaining = pools[index].Remaining + pair.Value };
+        }
+    }
+
     internal static void Validate(CharacterState c)
     {
         var p=c.Play;

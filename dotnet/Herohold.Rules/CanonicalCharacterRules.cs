@@ -16,7 +16,7 @@ public static class CanonicalCharacterRules
     {
         var created=Defaults.DeepClone().AsObject();created["character_id"]=Guid.NewGuid().ToString("N");created["rules_edition"]=Herohold.Core.CharacterRulesEdition.Revised;return created;
     }
-    public static JsonObject Migrate(JsonObject source)
+    public static JsonObject Migrate(JsonObject source, string rulesEdition = Herohold.Core.CharacterRulesEdition.Revised)
     {
         ArgumentNullException.ThrowIfNull(source);
         if(Encoding.UTF8.GetByteCount(source.ToJsonString())>8*1024*1024)throw new ArgumentException("The character exceeds its 8 MB limit.");
@@ -26,7 +26,11 @@ public static class CanonicalCharacterRules
         foreach(var field in new[]{"general_feats","origin_languages","equipment","custom_equipment","feature_configurations","level_history","hp_history","hp_rolls","ability_score_adjustments"})
             if(source[field] is not null&&source[field] is not JsonArray)throw new ArgumentException(field+" must be an array.");
         var edition=Herohold.Core.CharacterRulesEdition.FromDocument(source);
-        Herohold.Core.CharacterRulesEdition.RequireSupported(edition);
+        if (Herohold.Core.CharacterRulesEdition.FromSource(rulesEdition) != edition)
+        {
+            Herohold.Core.CharacterRulesEdition.RequireSupported(edition);
+            throw new ArgumentException("The character edition does not match the selected rules catalog.");
+        }
         var nodes=0;var clean=Clean(source,0,ref nodes)!.AsObject();var result=Merge(Defaults,clean);
         result["rules_edition"]=edition;
         var savedHp=clean["hit_points"] as JsonObject??new();var hp=result["hit_points"]!.AsObject();
@@ -46,7 +50,7 @@ public static class CanonicalCharacterRules
             var known=Values(clean["spells"]?["known"]).ToArray();if(known.Length>0)
             {spells["spellbook"]=Array(Values(spells["spellbook"]).Concat(known));spells["known"]=new JsonArray();if(!Values(spells["prepared"]).Any())Warn(result,"Legacy Wizard known spells were moved into the spellbook. Review prepared spells before play.");}
         }
-        if(Text(result["class"])=="Bard"&&Integer(result["level"],1)>=10)
+        if(edition==Herohold.Core.CharacterRulesEdition.Revised&&Text(result["class"])=="Bard"&&Integer(result["level"],1)>=10)
         {
             var options=result["class_options"]!.AsObject();var legacy=Values(options["magical_secrets"]).ToArray();if(legacy.Length>0)
             {spells["prepared"]=Array(Values(spells["prepared"]).Concat(legacy));options["legacy_magical_secrets"]=Array(legacy);options.Remove("magical_secrets");Warn(result,"Legacy Magical Secrets bonus spells were moved into Bard prepared spells. Review the prepared-spell total before play.");}
@@ -66,7 +70,7 @@ public static class CanonicalCharacterRules
                 foreach(var spell in Values(options["mystic_arcanum_"+pair.Item2]))
                 {
                     var id="warlock_mystic_arcanum_"+pair.Item2;
-                    var spellId=new string(spell.Select(ch=>char.IsLetterOrDigit(ch)?char.ToLowerInvariant(ch):'_').ToArray()).Trim('_')+"_xphb";
+                    var spellId=new string(spell.Select(ch=>char.IsLetterOrDigit(ch)?char.ToLowerInvariant(ch):'_').ToArray()).Trim('_')+(edition==Herohold.Core.CharacterRulesEdition.Original?"_phb":"_xphb");
                     var record=new JsonObject{["instance_id"]=id,["spell_id"]=spellId,["spell_name"]=spell,["name"]=spell,["spell_level"]=pair.Item2,["source_level"]=pair.Item1,["spellcasting_ability"]="Charisma",["source"]=new JsonObject{["type"]="class_feature",["class_name"]="Warlock",["feature_name"]="Mystic Arcanum",["source_name"]="Mystic Arcanum",["level"]=pair.Item1},["casting_rules"]=new JsonObject{["free_casts"]=1,["recharge"]="long_rest",["uses_pact_slots"]=false},["always_prepared"]=true,["counts_against_limit"]=false,["grant_type"]="mystic_arcanum"};
                     var existing=arcanum.OfType<JsonObject>().FirstOrDefault(r=>Text(r["instance_id"])==id);if(existing is null)arcanum.Add(record);else arcanum[arcanum.IndexOf(existing)]=record;
                 }

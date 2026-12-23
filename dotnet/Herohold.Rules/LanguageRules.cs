@@ -11,13 +11,17 @@ public sealed record LanguageSummary
 public static class LanguageRules
 {
     public static IReadOnlyList<string> StandardLanguages {get;}=Array.AsReadOnly(new[]{"Common Sign Language","Draconic","Dwarvish","Elvish","Giant","Gnomish","Goblin","Halfling","Orc"});
+    public static IReadOnlyList<string> OriginalLanguages { get; } = Array.AsReadOnly(new[]{"Dwarvish","Elvish","Giant","Gnomish","Goblin","Halfling","Orc","Abyssal","Celestial","Draconic","Deep Speech","Infernal","Primordial","Sylvan","Undercommon"});
     /// <param name="existing">The languages the character showed before this calculation; unexplained ones are kept as hand-entered.</param>
     /// <param name="previouslyDerived">The languages the rules derived last time, so a removed source drops its language.</param>
-    public static LanguageSummary Derive(BuildFacts build,IReadOnlyList<ChoiceProficiencySource> grantedSources,bool allowUnresolved=false,IReadOnlyList<string>? existing=null,IReadOnlyList<string>? previouslyDerived=null)
+    public static LanguageSummary Derive(BuildFacts build,IReadOnlyList<ChoiceProficiencySource> grantedSources,bool allowUnresolved=false,IReadOnlyList<string>? existing=null,IReadOnlyList<string>? previouslyDerived=null,int originalChoiceCount=0)
     {
         ArgumentNullException.ThrowIfNull(build);ArgumentNullException.ThrowIfNull(grantedSources);
         if(grantedSources.Count>100||grantedSources.Any(source=>source is null||source.Kind!=ProficiencySourceKind.Language||string.IsNullOrWhiteSpace(source.SourceId)||source.SourceId.Length>200||string.IsNullOrWhiteSpace(source.Target)||source.Target.Length>200))throw new ArgumentException("Language sources must be bounded, named language grants.");
         var manual=Names(build.ManualLanguages);var previous=Names(previouslyDerived).ToHashSet(StringComparer.Ordinal);var shown=Names(existing);
+        var original = CharacterRulesEdition.FromSource(build.RulesEdition) == CharacterRulesEdition.Original;
+        var choiceCount = original ? originalChoiceCount : 2;
+        var available = original ? OriginalLanguages.Except(grantedSources.Select(source => source.Target), StringComparer.Ordinal).ToArray() : StandardLanguages;
         var issues=new List<string>();var selected=new List<string>();
         void Unresolved(string message,bool invalid=false){if(invalid&&!allowUnresolved)throw new ArgumentException(message);issues.Add(message);}
         if(build.OriginLanguages is {} choices)
@@ -25,13 +29,13 @@ public static class LanguageRules
             if(choices.Count>100)throw new ArgumentException("Origin language choices exceed their supported bound.");
             foreach(var text in choices)
             {
-                if(!StandardLanguages.Contains(text,StringComparer.Ordinal)){Unresolved("Choose origin languages only from the standard language list.",true);continue;}
-                if(selected.Contains(text,StringComparer.Ordinal)){Unresolved("Choose two different origin languages.",true);continue;}
+                if(!available.Contains(text,StringComparer.Ordinal)){Unresolved(original?"Choose an eligible origin language.":"Choose origin languages only from the standard language list.",true);continue;}
+                if(selected.Contains(text,StringComparer.Ordinal)){Unresolved(original?"Choose distinct origin languages.":"Choose two different origin languages.",true);continue;}
                 selected.Add(text);
             }
-            if(choices.Count>2)Unresolved("Choose no more than two origin languages.",true);
+            if(choices.Count>choiceCount)Unresolved(original?$"Choose no more than {choiceCount} origin languages.":"Choose no more than two origin languages.",true);
         }
-        if(selected.Count<2)Unresolved("Choose two standard origin languages; existing imported languages have been retained.");
+        if(selected.Count<choiceCount)Unresolved(original?$"Choose {choiceCount} origin languages; existing imported languages have been retained.":"Choose two standard origin languages; existing imported languages have been retained.");
         var sources=new List<ChoiceProficiencySource>{new("origin:common",ProficiencySourceKind.Language,"Common")};
         sources.AddRange(selected.Select(name=>new ChoiceProficiencySource("origin:languages",ProficiencySourceKind.Language,name)));sources.AddRange(grantedSources.Select(source=>source with{}));
         var derived=sources.Select(source=>source.Target).Distinct(StringComparer.Ordinal).ToArray();

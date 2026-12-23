@@ -9,12 +9,14 @@ public sealed class ActiveFeatureRules(RulesCatalogSnapshot catalog,ClassProgres
         var className=build.ClassName.Length>0?build.ClassName:facts.ClassName;var level=facts.Level;
         var cls=catalog.Class(className);var species=catalog.SpeciesNamed(facts.Species);var background=catalog.Background(facts.Background);
         var subclass=cls is null||level<cls.SubclassLevel?null:cls.Subclasses.FirstOrDefault(s=>s.Name==build.SubclassName||s.ShortName==build.SubclassName);
+        var original = CharacterRulesEdition.FromSource(facts.RulesEdition) == CharacterRulesEdition.Original;
+        var chosenSubrace=original?species?.Subraces.SingleOrDefault(subrace=>subrace.Name==ChoiceReading.TextOf(facts.SpeciesOptions.Get("subrace"))):null;
         var shortName=subclass?.ShortName??"";var subclassName=subclass?.Name??"";
         var progression=cls is null?null:ClassProgressionRules.AtLevel(classes,className,level,subclassName);
         var options=facts.ClassOptions;var speciesOptions=facts.SpeciesOptions??new Dictionary<string,ChoiceValue>();
         var issues=new List<BuildIssue>();var details=new List<ActiveFeatureDetail>();var defenses=new List<DamageDefense>();var senses=new List<CharacterSense>();
         var descriptions=new Dictionary<string,string>(StringComparer.Ordinal);
-        foreach(var pair in rules.FeatureDescriptions.Concat(species?.TraitDescriptions??new Dictionary<string,string>()).Concat(background?.FeatureDescriptions??new Dictionary<string,string>()).Concat(cls?.FeatureDescriptions??new Dictionary<string,string>()).Concat(subclass?.FeatureDescriptions??new Dictionary<string,string>()))descriptions[pair.Key]=pair.Value;
+        foreach(var pair in rules.FeatureDescriptions.Concat(species?.TraitDescriptions??new Dictionary<string,string>()).Concat(chosenSubrace?.TraitDescriptions??new Dictionary<string,string>()).Concat(background?.FeatureDescriptions??new Dictionary<string,string>()).Concat(cls?.FeatureDescriptions??new Dictionary<string,string>()).Concat(subclass?.FeatureDescriptions??new Dictionary<string,string>()))descriptions[pair.Key]=pair.Value;
         foreach(var feat in catalog.FeatRecords)if(feat.Name.Length>0&&feat.Description.Length>0)descriptions[feat.Name]=feat.Description;
         IReadOnlyList<CatalogRelatedFeature> Related(string name,string source)
         {
@@ -31,7 +33,13 @@ public sealed class ActiveFeatureRules(RulesCatalogSnapshot catalog,ClassProgres
         {
             if(range<=0)return;var existing=senses.FirstOrDefault(s=>s.Type==type);if(existing is null)senses.Add(new(){Type=type,Range=range,Sources=[source]});else senses[senses.IndexOf(existing)]=existing with{Range=Math.Max(range,existing.Range),Sources=[..existing.Sources.Append(source).Distinct()]};
         }
-        var speciesName=species?.Name??"";foreach(var name in species?.Traits??[])Feature(name,"species:"+speciesName);
+        var speciesName=species?.Name??"";var speciesTraits=(species?.Traits??[]).Concat(chosenSubrace?.Traits??[]).ToArray();foreach(var name in speciesTraits)Feature(name,"species:"+speciesName);
+        if (original)
+        {
+            if(speciesTraits.Contains("Darkvision"))Sense("Darkvision",60,"Species: "+speciesName);
+            if(speciesTraits.Contains("Dwarven Resilience"))Defense("Poison","Species: "+speciesName);
+            if(speciesTraits.Contains("Hellish Resistance"))Defense("Fire","Species: "+speciesName);
+        }
         Feature(background?.Feature??"","background:"+(background?.Name??""));
         var originInstances=NativeOriginFeatInstances.Derive(facts,background,species);var origins=originInstances.Select(instance=>instance.Name).ToList();foreach(var origin in originInstances)Feature(origin.Name,origin.SourceId);
         if(progression is not null){foreach(var feature in progression.FeaturesUpToLevel)Feature(feature,"class:"+className);foreach(var feature in progression.SubclassFeaturesUpToLevel)Feature(feature,"subclass:"+subclassName);}
@@ -94,6 +102,6 @@ public sealed class ActiveFeatureRules(RulesCatalogSnapshot catalog,ClassProgres
             Defense("Poisoned","Subclass: Nature's Ward","conditionImmunity");var terrain=configured.FirstOrDefault(c=>c.FeatureId=="structured_spell_choice")?.CurrentValue??"";
             var type=terrain switch{"Arid Land"=>"Fire","Polar Land"=>"Cold","Temperate Land"=>"Lightning","Tropical Land"=>"Poison",_=>""};if(type.Length>0)Defense(type,"Subclass: Nature's Ward · "+terrain);
         }
-        return new(){Features=details.Select(d=>d.Name).ToArray(),Details=details.AsReadOnly(),Defenses=defenses.AsReadOnly(),Senses=senses.AsReadOnly(),Proficiencies=build.ProficiencySources.Select(p=>p with{}).ToArray(),FeatureConfigurations=configured.AsReadOnly(),SpeciesTraits=(species?.Traits??[]).ToArray(),OriginFeats=origins.AsReadOnly(),Size=species?.Size??"",BackgroundFeature=background?.Feature??"",Issues=issues.AsReadOnly()};
+        return new(){Features=details.Select(d=>d.Name).ToArray(),Details=details.AsReadOnly(),Defenses=defenses.AsReadOnly(),Senses=senses.AsReadOnly(),Proficiencies=build.ProficiencySources.Select(p=>p with{}).ToArray(),FeatureConfigurations=configured.AsReadOnly(),SpeciesTraits=speciesTraits,OriginFeats=origins.AsReadOnly(),Size=species?.Size??"",BackgroundFeature=background?.Feature??"",Issues=issues.AsReadOnly()};
     }
 }

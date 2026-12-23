@@ -66,5 +66,12 @@ public sealed class OriginalClassCatalogTests
         Assert.IsTrue(choices.Describe(champion, 10).Definitions.Any(definition => definition.Key == "champion_additional_fighting_styles"));
         var clericChoices = choices.Describe(new() { ClassName = "Cleric", Level = 1 }, 1);
         Assert.IsFalse(clericChoices.Definitions.Any(definition => definition.Key == "divine_order"));
+        var resourceRules = new ClassResourceRules(catalog);
+        var standing = new StandingSummary { Modifiers = Enum.GetValues<Ability>().ToDictionary(ability => ability, _ => new Calculation(2, [])) };
+        ClassResourceSummary Resources(string name, int level) => resourceRules.Derive(new BuildFacts { ClassName = name, RulesEdition = "2014", Level = level }, new NativeBuildSummary { ClassName = name, Standing = standing }, new ActiveFeatureSummary());
+        Assert.AreEqual("long_rest", Resources("Barbarian", 3).Metadata.Single(pool => pool.Id == "rage").Recovery);
+        Assert.IsNull(Resources("Cleric", 6).Metadata.Single(pool => pool.Id == "channel-divinity").ShortRestRecoveryAmount);
+        Assert.AreEqual(5, Resources("Monk", 5).Metadata.Single(pool => pool.Id == "ki").Maximum);
+        Assert.AreEqual(2, Resources("Druid", 4).Metadata.Single(pool => pool.Id == "wild-shape").Maximum);
     }
 }

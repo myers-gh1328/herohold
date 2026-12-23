@@ -17,6 +17,7 @@ public static class DependentResourceRules
             ||maneuverSaveAbility is {} choice&&choice is not (Ability.Strength or Ability.Dexterity)
             ||feats is not null&&(feats.Count>100||feats.Any(name=>string.IsNullOrWhiteSpace(name)||name.Length>200)))throw new ArgumentException("Dependent resource inputs contain invalid bounded sources.");
         var progression=ClassProgressionRules.AtLevel(catalog,className,level,subclass);className=progression.ClassName;
+        var original=progression.Source is "SRD5.1" or "PHB";
         var shortName=level<catalog.Find(className).SubclassLevel?"":catalog.Find(className).SubclassNamed(progression.SubclassName)?.ShortName??"";var pb=CharacterCalculations.ProficiencyBonus(level);
         var values=new Dictionary<string,int>();var pools=new List<DependentPool>();
         int Modifier(Ability ability)=>modifiers[ability];
@@ -27,7 +28,7 @@ public static class DependentResourceRules
             values[key]=Math.Max(0,max);pools.Add(new(id,name,Math.Max(0,max),recovery));
         }
         if(className=="Bard")Pool("bardic_inspiration_uses","bardic-inspiration","Bardic Inspiration",Uses(Ability.Charisma),level>=5?RecoveryRest.Short:RecoveryRest.Long);
-        if(className=="Ranger")
+        if(className=="Ranger"&&!original)
         {
             if(level>=14)Pool("natures_veil_uses","natures-veil","Nature's Veil",Uses(Ability.Wisdom),RecoveryRest.Long);
             if(shortName=="Gloom Stalker")Pool("dreadful_strike_uses","dread","Dreadful Strike",Uses(Ability.Wisdom),RecoveryRest.Long);
@@ -48,6 +49,11 @@ public static class DependentResourceRules
         {
             var ability=maneuverSaveAbility??(Modifier(Ability.Strength)>=Modifier(Ability.Dexterity)?Ability.Strength:Ability.Dexterity);
             values["maneuver_save_dc"]=8+pb+Modifier(ability);
+        }
+        if(original&&className=="Paladin")
+        {
+            Pool("divine_sense_uses","divine-sense","Divine Sense",Math.Max(0,1+Modifier(Ability.Charisma)),RecoveryRest.Long);
+            if(level>=14)Pool("cleansing_touch_uses","cleansing-touch","Cleansing Touch",Uses(Ability.Charisma),RecoveryRest.Long);
         }
         if(progression.Spellcasting is {} casting)
         {values["spell_save_dc"]=8+pb+Modifier(casting.Ability);values["spell_attack_bonus"]=pb+Modifier(casting.Ability);}
