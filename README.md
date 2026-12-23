@@ -84,7 +84,7 @@ Full user-provided rules catalogs and the official character sheet stay local an
 | `data/parity/` | Golden rules snapshots used by `Herohold.Parity.Tests` |
 | `templates/pdf/5E_CharacterSheet_Fillable.pdf` | Fillable sheet used for PDF export |
 
-A fresh clone uses the included starter catalog. PDF export requires the optional sheet. The solution builds; tests that need these files are tagged `[TestCategory("RulesData")]`.
+A fresh clone uses the included starter catalog. Editable PDF import works without the optional export template. PDF export requires the optional sheet. The solution builds; tests that need these files are tagged `[TestCategory("RulesData")]`.
 
 ### Bring your own rules bundle
 

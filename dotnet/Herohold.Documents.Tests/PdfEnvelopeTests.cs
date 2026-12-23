@@ -30,6 +30,14 @@ public sealed class PdfEnvelopeTests
         Assert.AreEqual("payload_edition_mismatch", error.Code);
     }
     [TestMethod]
+    public void CompatibleEditableFormCanBeRecognizedWithoutAnInstalledExportTemplate()
+    {
+        var fields = new HashSet<string>(["CharacterName","ClassLevel","Race ","Background","STR","DEX","CON","INT","WIS","CHA","HPMax"], StringComparer.Ordinal);
+        Assert.AreEqual("compatible", PdfCodec.TemplateMatch(fields, null, 1));
+        fields.Remove("HPMax");
+        Assert.AreEqual("unsupported", PdfCodec.TemplateMatch(fields, null, 1));
+    }
+    [TestMethod]
     [DataRow("format_id","42","payload_unknown_format")]
     [DataRow("payload_version","\"1\"","payload_unsupported_version")]
     [DataRow("character_schema_version","true","payload_invalid_schema_version")]
