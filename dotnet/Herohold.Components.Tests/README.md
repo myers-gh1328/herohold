@@ -2,7 +2,7 @@
 
 These MSTest tests render the actual Razor components with
 [bUnit](https://bunit.dev/docs/getting-started/writing-tests.html). The project
-pins MIT-licensed [bUnit 2.6.2](https://www.nuget.org/packages/bunit/2.6.2).
+pins MIT-licensed [bUnit 2.16.3](https://www.nuget.org/packages/bunit/2.16.3).
 No browser, Python runtime, saved characters or network service
 is required.
 

@@ -4,7 +4,7 @@
 one disposable .NET worker per operation. Application code must use this seam for
 uploaded PDFs; `PdfCodec` is synchronous and belongs inside the worker.
 
-The dependency is pinned to MIT-licensed `Aspose.PDF.FOSS` 26.10.0. The existing
+The dependency is pinned to MIT-licensed `Aspose.PDF.FOSS` 26.12.0. The existing
 trusted editable character-sheet template and OFL-licensed Noto Sans TrueType font
 are embedded resources. Runtime generation does not need Python, installed fonts,
 network access, or repository-relative asset paths. Dependency/font notices ship

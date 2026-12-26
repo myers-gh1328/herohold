@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
-  <ItemGroup><PackageReference Include="Aspose.PDF.FOSS" Version="26.10.0"/><ProjectReference Include="../Herohold.Core/Herohold.Core.csproj"/></ItemGroup>
+  <ItemGroup><PackageReference Include="Aspose.PDF.FOSS" Version="26.12.0"/><ProjectReference Include="../Herohold.Core/Herohold.Core.csproj"/></ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Herohold.Documents.Tests" /></ItemGroup>
   <ItemGroup>
     <!-- The official sheet is local-only (git-ignored); PDF export reports it missing instead of failing the build. -->
